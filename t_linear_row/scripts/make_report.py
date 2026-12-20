@@ -12,7 +12,7 @@ VAL_PATH = os.path.join(PROJECT, "scripts", "validation_result.json")
 VAL = json.load(open(VAL_PATH)) if os.path.exists(VAL_PATH) else {}
 CLR_PATH = os.path.join(PROJECT, "scripts", "clearances_result.json")
 CLR = json.load(open(CLR_PATH)) if os.path.exists(CLR_PATH) else {}
-NOBJ = VAL.get("n_objects", 350)
+NOBJ = VAL.get("n_objects", 343)
 NFEAT = VAL.get("n_features", 169)
 
 def eur(x, n=1):
@@ -50,7 +50,7 @@ mod_names = {
     "E04 · Guías lineales Ø40": "E04 · 2 ejes cromados Ø40×863, travesaño inferior de guías y collares de fijación",
     "E05 · Resortes y topes": "E05 · 2 resortes helicoidales y topes superiores de poliuretano",
     "E06 · Subchasis de bancada": "E06 · Subchasis RHS 30×30×2, cartelas de rampa, zancas, tapas traseras, travesaños y 8 patines UHMW",
-    "E07 · Placas antideslizantes (bronce)": "E07 · Placas de aluminio 5052-H32 de 5 mm anodizado bronce, bandas de goma y pisadera",
+    "E07 · Placas antideslizantes (bronce)": "E07 · Placas de aluminio 5052-H32 de 5 mm anodizado bronce, bandas de goma y remaches",
     "E08 · Tornillería y rotulación": "E08 · Rotulación técnica, barras de acento y tornillería de placas",
     "E09 · Mástil fijo: bloqueo de altura": "E09 · Bloqueo de altura fijo en el nodo: carcasa Ø42, pasador Ø12,6, muelle, pomo naranja y escala",
 }
@@ -199,7 +199,7 @@ sec3 = f"""
 </td>
 </tr></table>
 <h3>3.5 · Bancada, rampa y estabilidad del usuario</h3>
-<p>La plataforma tiene <b>736 mm</b> de ancho y se apoya en un subchasis de RHS 30×30×2 mm que descansa, mediante 8 patines UHMW, sobre <b>dos vigas base laterales</b> RHS 100×50×3 mm (una por lado) apoyadas en dos patas delanteras de 60×60×3 mm; el hueco central entre las placas queda libre, sin viga central. La zona plana (430 mm de largo, cota 250 mm) permite colocar los pies a la anchura de la cadera; la <b>rampa a 45°</b> asciende hasta <b>510 mm</b> y actúa como tope de talones y respaldo de seguridad, evitando que el usuario se desplace hacia atrás al tirar. Las placas son de aluminio 5052-H32 de 5 mm anodizado bronce, con bandas de goma EPDM antideslizante y remaches embutidos. La pisadera central estriada sirve de referencia de centrado y de asidero para entrar o salir.</p>
+<p>La plataforma tiene <b>736 mm</b> de ancho y se apoya en un subchasis de RHS 30×30×2 mm que descansa, mediante 8 patines UHMW, sobre <b>dos vigas base laterales</b> RHS 100×50×3 mm (una por lado) apoyadas en dos patas delanteras de 60×60×3 mm; el hueco central entre las placas queda libre, sin viga central. La zona plana (430 mm de largo, cota 250 mm) permite colocar los pies a la anchura de la cadera; la <b>rampa a 45°</b> asciende hasta <b>510 mm</b> y actúa como tope de talones y respaldo de seguridad, evitando que el usuario se desplace hacia atrás al tirar. Las placas son de aluminio 5052-H32 de 5 mm anodizado bronce, con bandas de goma EPDM antideslizante y remaches embutidos. El hueco central entre ambas filas de placas (84 mm) queda totalmente libre, sin viga ni pedal central, de modo que no estorba al calzado ni al apoyo de los pies.</p>
 <h3>3.6 · Carga central y seguridad</h3>
 <p>El cuerno de carga está roscado/atornillado a la brida frontal del carrito y se extiende <b>366 mm</b> en dirección normal al riel (hacia delante y arriba, 30° sobre la horizontal), con Ø49.8 mm y 285 mm de longitud útil. Los discos se apilan contra el tope de goma de raíz y se bloquean con un collar de retención rápido anodizado naranja, un tornillo M8 y un pasador de seguridad Ø10. Esta disposición evita los pares de vuelco laterales del cuerno único lateral de la variante de la foto y deja libre el plano de paso del usuario.</p>
 <img class="full" src="../planos/LR60_04_Esquema_Biomecanico.png" />
@@ -257,7 +257,7 @@ sec5 = f"""
 <li><b>Chasis en escalera:</b> dos largueros RHS 100×50×3 mm separados 450 mm entre centros (ancho exterior 500 mm), unidos por dos semi-travesaños superiores RHS 100×50×3 mm (s = 896…946 mm) que enlazan con un <b>nodo guía central de 144×100×54 mm</b> con alojamiento de 78×78 mm para el poste, y por el travesaño inferior de guías RHS 80×50×3 mm. La rigidez a flexión en el plano del riel la aporta el canto de 100 mm orientado según la normal al riel.</li>
 <li><b>Dos cartelas laterales caladas de 6 mm</b>, una a cada lado, soldadas sobre la cara exterior de cada viga base lateral y del larguero del chasis (con ventana aligerada y el anagrama LR-60): arriostran el ángulo entre el larguero inclinado y la viga base sin invadir el volumen barrido por el carrito.</li>
 <li><b>Dos vigas base laterales RHS 100×50×3 mm</b>, una por cada lado en el mismo plano vertical que los largueros del chasis (y = ±225 mm), de 1,15 m cada una y con tapa frontal de 6 mm. Su extremo trasero se ingletea contra la cara frontal de los largueros y el delantero apoya sobre las patas delanteras 60×60×3 mm (88 mm de altura, con placas de anclaje de 140×110×8 mm y tacos EPDM). Sustituyen a la viga base central única: la unión entre la parte delantera (patas y rampa) y la trasera (chasis) se reparte entre los dos laterales y el hueco central entre las placas de la bancada queda libre. Placas traseras de 230×100×6 mm con dos anclajes M12 por lado. Huella total de anclaje 550 mm de ancho.</li>
-<li><b>Bancada:</b> subchasis de RHS 30×30×2 mm con dos largueros laterales y cuatro travesaños, apoyado sobre las dos vigas base laterales mediante 8 patines UHMW de 6 mm (dos por travesaño). Zancas laterales de rampa RHS 30×28×2 mm, travesaño frontal y tapas traseras de aluminio de 3 mm. Las placas de aluminio de 5 mm (dos planas y dos de rampa) descansan sobre los travesaños; la pisadera central estriada queda en el hueco abierto entre placas, soportada por dos placas soldadas al travesaño central.</li>
+<li><b>Bancada:</b> subchasis de RHS 30×30×2 mm con dos largueros laterales y cuatro travesaños, apoyado sobre las dos vigas base laterales mediante 8 patines UHMW de 6 mm (dos por travesaño). Zancas laterales de rampa RHS 30×28×2 mm, travesaño frontal y tapas traseras de aluminio de 3 mm. Las placas de aluminio de 5 mm (dos planas y dos de rampa) descansan sobre los travesaños y el hueco central entre ambas filas queda abierto, sin viga ni pedal central.</li>
 </ul>
 <h3>5.3 · Verificación de colisiones y recorridos</h3>
 <p>Se comprobaron las intersecciones volumétricas (operaciones booleanas comunes sobre los sólidos, umbral 5 mm³) con el script <code>scripts/validate_lr60.py</code>: (a) pares internos de la pala (poste, yugo y acolchado) en la posición nominal: <b>0 intersecciones</b>; (b) conjunto de pala (A30) frente a estructura fija (A00) en las 9 posiciones de pala × carro 0/180/360 mm: <b>0 intersecciones</b>; (c) carrito (A20) frente a estructura fija en 13 posiciones de carrera (0…360 mm cada 30 mm): <b>0 intersecciones</b> (los ejes pasan por taladros Ø42,5 y los retenes Ø33 no tocan el nodo guía); (d) carrito frente a pala en las 9 posiciones de pala × carro 0/90/180/270/360 mm: <b>0 intersecciones</b>. Los topes superiores de PU (s = 885…896 mm) quedan a 1 mm de los retenes del carrito en el fin de carrera y los resortes quedan a 2 mm por debajo del retén inferior en reposo.</p>
@@ -312,7 +312,7 @@ sec7 = f"""
 <tr><th>Archivo</th><th>Descripción</th></tr>
 <tr><td><code>TBarLinearRow_LR60.FCStd</code></td><td>Modelo nativo FreeCAD 26.3, coloreado, con spreadsheet, expresiones y disco demo oculto.</td></tr>
 <tr><td><code>entrega/LR60_Linear_Row.FCStd</code></td><td>Copia del modelo nativo en la carpeta de entrega.</td></tr>
-<tr><td><code>entrega/LR60_Linear_Row_ENSAMBLE.step</code></td><td>Exportación STEP del conjunto principal (sin disco demo) con 162 sólidos/compuestos.</td></tr>
+<tr><td><code>entrega/LR60_Linear_Row_ENSAMBLE.step</code></td><td>Exportación STEP del conjunto principal (sin disco demo) con 159 sólidos/compuestos.</td></tr>
 <tr><td><code>entrega/LR60_Disco_Demo_20kg.step</code></td><td>Exportación STEP del disco bumper demo de 20 kg.</td></tr>
 <tr><td><code>entrega/Memoria_LR60.pdf / .html</code></td><td>Esta memoria de diseño.</td></tr>
 <tr><td><code>planos/LR60_01…03_*.png</code> y <code>planos/LR60_Planos_y_Biomecanica.pdf</code></td><td>Planos cotizados (lateral, frontal, planta) y hoja de biomecánica.</td></tr>

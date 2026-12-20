@@ -594,25 +594,6 @@ def build_footplates():
     lip = lip.cut(make_box(P["front_extent_x"], P["front_extent_x"] + 300.0, -700.0, 700.0, -200.0, 900.0))
     add(E07, "E07_Cantonera_Rampa", "Cantonera protectora de rampa · goma", lip, "rubber")
 
-    # central ribbed tab/lever in the gap
-    x_tab = xh - 165.0
-    z_tab = 262.0
-    tab_ang = math.radians(14.0)
-    xd = Vector(math.cos(tab_ang), 0, math.sin(tab_ang))
-    zd = Vector(-math.sin(tab_ang), 0, math.cos(tab_ang))
-    tab = rounded_plate(150.0, 74.0, 10.0, r=10.0).translate(Vector(0, 0, -10.0))
-    add(E07, "E07_Pisadera_Central", "Pisadera / asidero central estriado", local_to_world(tab, xd, Vector(0, 1, 0), zd, Vector(x_tab, 0, z_tab + 14.0)), "bronze_dk")
-    ribs = []
-    for k in range(-3, 4):
-        rib = rounded_plate(112.0, 6.0, 3.0, r=2.5)
-        ribs.append(local_to_world(rib, xd, Vector(0, 1, 0), zd, Vector(x_tab - 4.0, k * 10.0, z_tab + 14.0)))
-    add_compound(E07, "E07_Nervios_Pisadera", "Nervios de la pisadera central", ribs, "bronze")
-    cheeks = []
-    for sg in (-1.0, 1.0):
-        yc0 = sg * (gap / 2.0 + 6.0)
-        cheeks.append(make_box(x_tab - 78.0, x_tab + 78.0, yc0 - 5.0, yc0 + 5.0, 214.0, 248.0))
-    add_compound(E06, "E06_Soporte_Pisadera", "Soporte de la pisadera central · 2 placas 10 mm", cheeks, "frame")
-
 
 # ============================================================================
 # 5b. BRANDING / TECHNICAL LABELS

@@ -72,20 +72,17 @@ render("side_loaded", (0, -1, 0), 2800, 1800)
 set_pose(0, 0, False)
 
 # ---------------- stroke animation frames (fixed framing) ----------------
-# fix camera framing once at rest pose
+# Camera framing is fixed at rest; after every pose change fitAll() is called again (keeping the same
+# orientation) so the near/far clip planes are refreshed — otherwise the first grab after a pose change
+# can be clipped by Coin3D. The scene bounding box is pose-independent, so framing stays constant.
 set_pose(0, 0, False)
 v.setCameraOrientation(rot_look((-1.15, -1.10, 0.62)))
 v.fitAll()
 Gui.updateGui(); Gui.updateGui()
-# warm-up: nudge the carriage away and back to rest so the first grab redraws the full scene
-sh.set("B20", "30"); doc.recompute(); Gui.updateGui()
-sh.set("B20", "0"); doc.recompute(); Gui.updateGui(); Gui.updateGui()
-v.setCameraOrientation(rot_look((-1.15, -1.10, 0.62)))
-v.saveImage(os.path.join(RAW, "frame_00.png"), 1000, 760, "White")   # warm-up grab (overwritten in loop)
 for i, car in enumerate(range(0, 361, 30)):
     sh.set("B20", str(car)); doc.recompute(); Gui.updateGui()
-    # force the 3D view to redraw the new pose before grabbing the frame
     v.setCameraOrientation(rot_look((-1.15, -1.10, 0.62)))
+    v.fitAll(); Gui.updateGui()
     v.saveImage(os.path.join(RAW, "frame_%02d.png" % i), 1000, 760, "White")
     print("frame", i, "car", car, "A20", doc.getObject("A20_Carrito_Movil").Placement.Base)
 print("stroke frames rendered")

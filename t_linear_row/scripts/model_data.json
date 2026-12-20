@@ -99,7 +99,7 @@
    "width": 1100.0,
    "height": 1241.1492396710146
   },
-  "machine_mass_kg": 125.57062481830701,
+  "machine_mass_kg": 124.40271631632892,
   "demo_plate_mass_kg": 10.532709518912704,
   "module_mass_kg": {
    "E01 \u00b7 Chasis inclinado 100\u00d750\u00d73": 17.480303682375762,
@@ -108,8 +108,8 @@
    "E04 \u00b7 Gu\u00edas lineales \u00d840": 20.78919890326415,
    "E05 \u00b7 Resortes y topes": 2.1049161505339935,
    "E03 \u00b7 Vigas base laterales y cartelas": 23.542121243780144,
-   "E06 \u00b7 Subchasis de bancada": 16.57299460830862,
-   "E07 \u00b7 Placas antideslizantes (bronce)": 8.299173271151039,
+   "E06 \u00b7 Subchasis de bancada": 15.74026660830862,
+   "E07 \u00b7 Placas antideslizantes (bronce)": 7.963992769172953,
    "A21 \u00b7 Cuerpo del carrito": 6.424776343382099,
    "A22 \u00b7 Sistema de asas (3 pares)": 9.054129251062806,
    "A23 \u00b7 Cuerno de carga central": 3.685260521218911,
@@ -1446,60 +1446,6 @@
     374.0000001,
     498.3327380104219,
     512.4748738341528
-   ]
-  },
-  {
-   "module": "E07 \u00b7 Placas antideslizantes (bronce)",
-   "name": "E07_Pisadera_Central",
-   "label": "Pisadera / asidero central estriado",
-   "color": "bronze_dk",
-   "material": "Aluminio 5052 \u00b7 anodizado bronce oscuro",
-   "volume_mm3": 110141.59262399226,
-   "mass_kg": 0.29738230008477906,
-   "visible": true,
-   "bbox": [
-    956.8827786090169,
-    1104.8463567064132,
-    -37.0000001,
-    37.0000001,
-    248.15290046726494,
-    294.14414226997513
-   ]
-  },
-  {
-   "module": "E07 \u00b7 Placas antideslizantes (bronce)",
-   "name": "E07_Nervios_Pisadera",
-   "label": "Nervios de la pisadera central",
-   "color": "bronze",
-   "material": "Aluminio 5052 \u00b7 anodizado bronce titanio",
-   "volume_mm3": 13999.334034558338,
-   "mass_kg": 0.037798201893307515,
-   "visible": true,
-   "bbox": [
-    970.5926317214618,
-    1079.9915189511726,
-    -33.0000001,
-    33.0000001,
-    262.4523737464186,
-    292.45851343240946
-   ]
-  },
-  {
-   "module": "E06 \u00b7 Subchasis de bancada",
-   "name": "E06_Soporte_Pisadera",
-   "label": "Soporte de la pisadera central \u00b7 2 placas 10 mm",
-   "color": "frame",
-   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
-   "volume_mm3": 106080.00000000003,
-   "mass_kg": 0.8327280000000001,
-   "visible": true,
-   "bbox": [
-    951.6549580797167,
-    1107.6549582797168,
-    -53.0000001,
-    53.0000001,
-    213.9999999,
-    248.0000001
    ]
   },
   {

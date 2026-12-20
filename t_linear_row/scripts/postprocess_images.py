@@ -132,7 +132,7 @@ make_card("user_side.png", "LR60_Detalle_Pala_Mastil.png", "Detalle · pala acol
           "Pala 330 mm de alto · 300 mm abajo / 240 mm arriba · 90 mm de espesor · canal esternal 42×12 mm",
           crop=det_pad, canvas_w=1800, canvas_h=1400, img_box=(70, 160, 1660, 1170))
 make_card("user_side.png", "LR60_Detalle_Bancada.png", "Detalle · bancada y rampa",
-          "Placas de aluminio anodizado bronce de 5 mm · bandas de goma · rampa a 45° (510 mm) · pisadera central",
+          "Placas de aluminio anodizado bronce de 5 mm · bandas de goma · rampa a 45° (510 mm) · hueco central libre",
           crop=det_base, canvas_w=1900, canvas_h=1400, img_box=(70, 160, 1760, 1170))
 
 # ---------------------------------------------------------------------------
@@ -449,7 +449,6 @@ def tlabel(text, X, Y, tx, ty, f=None):
     d.ellipse((PXT(X) - 5, PYT(Y) - 5, PXT(X) + 5, PYT(Y) + 5), fill=NAVY)
     d.text((PXT(tx), PYT(ty)), text, font=f, fill=NAVY, anchor="mm")
 tlabel("Rampa 45° · 510 mm", 1300, 220, 1210, 800)
-tlabel("Pisadera central", 1010, 0, 1010, -760)
 tlabel("Cuerno Ø49.8 × 366", 10, 0, 250, 760)
 tlabel("Barra pronada 1100", 560, 330, 480, 760)
 top_plan = canvas

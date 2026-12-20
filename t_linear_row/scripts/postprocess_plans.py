@@ -233,7 +233,6 @@ def tcallout(text, X, Y, tx, ty, anchor="mm", f=None):
 tcallout("Cuerno Ø49.8 × 366 mm", 5, 0, -80, 655)
 tcallout("Asas (3 pares)", 760, 260, 520, 655)
 tcallout("Rampa 45° · 510 mm", 1295, 150, 1330, 655)
-tcallout("Pisadera central", 1010, 0, 1010, -620)
 tcallout("Pala 300–240 mm", 475, 120, 900, 655)
 top_plan = canvas; top_plan.save(os.path.join(PLANOS, "LR60_03_Planta_Cotizada.png"), optimize=True)
 print("top plan", top_plan.size)

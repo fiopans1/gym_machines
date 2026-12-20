@@ -11,7 +11,7 @@ https://gymfactory.eu/product/l7yx-t-bar-linear-row/
 | Huella de anclaje | 550 mm | **550 mm** |
 | Perfil principal | 100×50×3 mm | **RHS 100×50×3 S355** |
 | Carga nominal | 250 kg | **250 kg** (referencia) |
-| Peso | 88 kg (fabricante) | **125,6 kg** calculados (+ disco demo 10,5 kg) |
+| Peso | 88 kg (fabricante) | **124,4 kg** calculados (+ disco demo 10,5 kg) |
 
 El incremento de masa es consecuencia directa del sobredimensionado consciente: ejes de guía Ø40 mm con 4 cojinetes sellados LM40UU, subchasis de bancada reforzado, placas de 5 mm y herrajes completos.
 
@@ -19,7 +19,7 @@ El incremento de masa es consecuencia directa del sobredimensionado consciente: 
 
 - `TBarLinearRow_LR60.FCStd` — modelo nativo (copia también en `entrega/LR60_Linear_Row.FCStd`).
 - `entrega/Memoria_LR60.pdf` — memoria de diseño y biomecánica (15 páginas; fuente HTML en `entrega/Memoria_LR60.html`).
-- `entrega/LR60_Linear_Row_ENSAMBLE.step` — conjunto principal en STEP (sin disco demo, 162 sólidos/compuestos).
+- `entrega/LR60_Linear_Row_ENSAMBLE.step` — conjunto principal en STEP (sin disco demo, 159 sólidos/compuestos).
 - `entrega/LR60_Disco_Demo_20kg.step` — disco bumper demo de 20 kg.
 - `planos/` — planos cotizados (lateral, frontal, planta), esquema biomecánico y PDF `LR60_Planos_y_Biomecanica.pdf`.
 - `entrega/img/` — renders de presentación, detalles, comparativa de poses y animación `LR60_Recorrido.gif` (carrera de 360 mm).
@@ -34,7 +34,7 @@ El incremento de masa es consecuencia directa del sobredimensionado consciente: 
 - **Guías lineales sobredimensionadas**: 2 ejes cromados Ø40 mm con 4 cojinetes LM40UU, apoyados en el travesaño inferior y en los semi-travesaños superiores (luz 846 mm); deflexión calculada de 0,20 mm con 150 kg de discos (FS dinámico del cojinete 4,2).
 - **Tres pares de agarre**: barra pronada ancha de 1100 mm, empuñaduras semi-pronadas a ±20° y empuñaduras neutras verticales, con mangos huecos de inox 304 moleteado.
 - **Resortes calculados**: 2 × Ø58,2 × Ø4,2 mm, 11 espiras activas, k ≈ 3,56 N/mm total, precarga ≈ 167 N (equilibra el peso del carrito en reposo); topes superiores de PU de 9 mm a 1 mm de los retenes en fin de carrera.
-- **Bancada y base con dos vigas laterales (sin viga central)**: se ha eliminado la viga base central que unía la parte delantera y la trasera por el medio; en su lugar hay **dos vigas base laterales RHS 100×50×3 mm** (una por lado, en el plano de los largueros del chasis, y=±225 mm), ingleteadas contra la cara frontal de los largueros y apoyadas en las patas delanteras de 60×60×3 mm. El subchasis de la bancada (736 mm de ancho, RHS 30×30×2 mm) descansa sobre ambas vigas mediante 8 patines UHMW, de modo que el hueco central entre placas queda libre. Dos cartelas laterales caladas de 6 mm arriostran cada ángulo larguero–viga. Placas de aluminio 5052-H32 de 5 mm anodizado bronce con bandas EPDM, rampa a 45° hasta 510 mm, pisadera central estriada y 4 anclajes M12.
+- **Bancada y base con dos vigas laterales (sin viga central)**: se ha eliminado la viga base central que unía la parte delantera y la trasera por el medio; en su lugar hay **dos vigas base laterales RHS 100×50×3 mm** (una por lado, en el plano de los largueros del chasis, y=±225 mm), ingleteadas contra la cara frontal de los largueros y apoyadas en las patas delanteras de 60×60×3 mm. El subchasis de la bancada (736 mm de ancho, RHS 30×30×2 mm) descansa sobre ambas vigas mediante 8 patines UHMW, de modo que el hueco central entre placas queda libre. Dos cartelas laterales caladas de 6 mm arriostran cada ángulo larguero–viga. Placas de aluminio 5052-H32 de 5 mm anodizado bronce con bandas EPDM, rampa a 45° hasta 510 mm, hueco central entre placas libre (sin viga ni pedal central) y 4 anclajes M12.
 - **Verificación de colisiones (sin intersecciones)**: validación booleana en las 9 posiciones de pala × carro 0/180/360 mm, en 13 posiciones de carrito y en las 9 × 5 combinaciones carrito–pala: 0 intersecciones; el poste entra por una abertura de 84×84 mm en la pared superior del carrito en el ajuste más bajo. Holgura mínima: 2,2 mm (barra lateral–arco de asa en pala −120 / carro 360). Detalle en `scripts/validation_result.json` y `scripts/clearances_result.json`.
 
 ## Uso del archivo FreeCAD
