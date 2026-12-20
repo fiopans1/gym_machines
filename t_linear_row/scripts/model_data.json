@@ -1,0 +1,3500 @@
+{
+ "params": {
+  "overall_length": 1654.0,
+  "overall_width": 1100.0,
+  "overall_height": 1241.0,
+  "frame_width": 550.0,
+  "rail_angle_deg": 60.0,
+  "s_beam_build0": -20.0,
+  "s_beam_build1": 1040.0,
+  "s_top_cut": 946.0,
+  "z_top_frame": 820.0,
+  "z_foot_top": 20.0,
+  "top_cross_s0": 896.0,
+  "top_cross_s1": 946.0,
+  "top_cross_y0": 72.0,
+  "hub_s0": 884.0,
+  "hub_s1": 938.0,
+  "hub_bore": 78.0,
+  "beam_y": 225.0,
+  "beam_w": 50.0,
+  "beam_h": 100.0,
+  "beam_t": 3.0,
+  "shaft_y": 105.0,
+  "shaft_r": 20.0,
+  "shaft_s0": 50.0,
+  "shaft_s1": 913.0,
+  "s_c_rest": 420.0,
+  "stroke": 360.0,
+  "box_half_s": 100.0,
+  "box_m0": -65.0,
+  "box_m1": 65.0,
+  "box_half_y": 165.0,
+  "lower_cross_s": 50.0,
+  "upper_cross_s": 950.0,
+  "bumper_s0": 885.0,
+  "bumper_s1": 896.0,
+  "carriage_hole": 84.0,
+  "spring_s0": 95.0,
+  "spring_s1": 300.0,
+  "handle_h": 150.0,
+  "handle_d": 120.0,
+  "arch_apex_h": 370.0,
+  "pad_center_x": 475.0,
+  "pad_top_z": 1241.0,
+  "pad_len": 330.0,
+  "pad_w_bot": 300.0,
+  "pad_w_top": 240.0,
+  "pad_th": 90.0,
+  "pad_angle_deg": 49.0,
+  "pad_radius": 38.0,
+  "pad_relief_w": 42.0,
+  "pad_relief_d": 12.0,
+  "pad_slide_step": 20.0,
+  "pad_slide_kmin": -6,
+  "pad_slide_kmax": 2,
+  "s_post_nom": 1100.0,
+  "post_len": 230.0,
+  "crown_len": 34.0,
+  "s_lock": 912.0,
+  "base_x0": 140.0,
+  "base_x1": 1300.0,
+  "base_y": 225.0,
+  "base_z0": 108.0,
+  "base_z1": 208.0,
+  "base_w": 50.0,
+  "platform_x0": 760.0,
+  "platform_top_z": 250.0,
+  "ramp_top_z": 510.0,
+  "ramp_angle_deg": 45.0,
+  "plate_w": 326.0,
+  "plate_gap": 84.0,
+  "plate_t": 5.0,
+  "platform_frame_z0": 214.0,
+  "platform_frame_z1": 244.0,
+  "front_leg_x": 1235.0,
+  "front_leg_y": 220.0,
+  "horn_m_root": -87.0,
+  "horn_len": 366.0,
+  "horn_od": 49.8,
+  "horn_load_len": 285.0,
+  "pad_top_actual": 1246.9,
+  "horn_tip_x": -195.80950791435066,
+  "horn_tip_z": 590.2306695894642,
+  "horn_root_x": 134.6557898707539,
+  "horn_root_z": 407.2306695894642,
+  "front_extent_x": 1458.1904920856493,
+  "ramp_tip_surface_x": 1454.6549581797167,
+  "platform_hinge_x": 1194.6549581797167,
+  "platform_ramp_len": 367.6955262170047,
+  "s_c_top": 780.0,
+  "extents": {
+   "xmin": -195.8095079143506,
+   "xmax": 1458.1904921856496,
+   "ymin": -550.0,
+   "ymax": 550.0,
+   "zmin": -1e-07,
+   "zmax": 1241.1492395710145,
+   "length": 1654.0000001000003,
+   "width": 1100.0,
+   "height": 1241.1492396710146
+  },
+  "machine_mass_kg": 125.57062481830701,
+  "demo_plate_mass_kg": 10.532709518912704,
+  "module_mass_kg": {
+   "E01 \u00b7 Chasis inclinado 100\u00d750\u00d73": 17.480303682375762,
+   "E02 \u00b7 Base, patas y anclajes": 6.942391052980147,
+   "E08 \u00b7 Torniller\u00eda y rotulaci\u00f3n": 0.37534964895062467,
+   "E04 \u00b7 Gu\u00edas lineales \u00d840": 20.78919890326415,
+   "E05 \u00b7 Resortes y topes": 2.1049161505339935,
+   "E03 \u00b7 Vigas base laterales y cartelas": 23.542121243780144,
+   "E06 \u00b7 Subchasis de bancada": 16.57299460830862,
+   "E07 \u00b7 Placas antideslizantes (bronce)": 8.299173271151039,
+   "A21 \u00b7 Cuerpo del carrito": 6.424776343382099,
+   "A22 \u00b7 Sistema de asas (3 pares)": 9.054129251062806,
+   "A23 \u00b7 Cuerno de carga central": 3.685260521218911,
+   "E09 \u00b7 M\u00e1stil fijo: bloqueo de altura": 0.47937269039089714,
+   "A31 \u00b7 Poste telesc\u00f3pico de altura": 0.9704478013078616,
+   "A32 \u00b7 Yugo lateral de pala (corona, brazos y 2 barras laterales)": 5.865380713793536,
+   "A33 \u00b7 Pala acolchada": 2.9848089358064076
+  },
+  "moving_mass_kg": 19.164166115663818,
+  "initial_resistance_kg_eq": 16.596654698509813,
+  "calc": {
+   "normal_per_bearing_150kg_N": 207.43755869933275,
+   "normal_per_bearing_250kg_N": 306.5625,
+   "shaft_defl_150kg_mm": 0.1983161493639617,
+   "shaft_defl_250kg_mm": 0.29308238546863047,
+   "bearing_dyn_rating_N": 2160.0,
+   "bearing_static_rating_N": 4020.0,
+   "bearing_dyn_SF_150kg_2p5g": 4.165108794267637,
+   "bearing_static_SF_150kg": 19.379325639995255,
+   "bearing_dyn_SF_250kg_2p5g": 2.818348623853211,
+   "bearing_static_SF_250kg": 13.113149847094801
+  }
+ },
+ "registry": [
+  {
+   "module": "E01 \u00b7 Chasis inclinado 100\u00d750\u00d73",
+   "name": "E01_Larguero_L",
+   "label": "Larguero inclinado L \u00b7 RHS 100\u00d750\u00d73",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 796683.7882072541,
+   "mass_kg": 6.253967737426945,
+   "visible": true,
+   "bbox": [
+    -46.188021635170266,
+    531.1622477544558,
+    -250.0000001,
+    -199.9999999,
+    19.9999998999999,
+    820.0000001000001
+   ]
+  },
+  {
+   "module": "E01 \u00b7 Chasis inclinado 100\u00d750\u00d73",
+   "name": "E01_Tapa_Sup_L",
+   "label": "Tapa superior larguero L",
+   "color": "frame_edge",
+   "material": "Acero S355 \u00b7 pintura epoxi negra",
+   "volume_mm3": 17500.0,
+   "mass_kg": 0.137375,
+   "visible": true,
+   "bbox": [
+    423.42722063549326,
+    523.4272208354932,
+    -250.0000001,
+    -199.9999999,
+    816.9999999,
+    820.5000001
+   ]
+  },
+  {
+   "module": "E01 \u00b7 Chasis inclinado 100\u00d750\u00d73",
+   "name": "E01_Larguero_R",
+   "label": "Larguero inclinado R \u00b7 RHS 100\u00d750\u00d73",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 796683.7882072399,
+   "mass_kg": 6.253967737426833,
+   "visible": true,
+   "bbox": [
+    -46.188021635170266,
+    531.1622477544558,
+    199.9999999,
+    250.0000001,
+    19.9999998999999,
+    820.0000001000001
+   ]
+  },
+  {
+   "module": "E01 \u00b7 Chasis inclinado 100\u00d750\u00d73",
+   "name": "E01_Tapa_Sup_R",
+   "label": "Tapa superior larguero R",
+   "color": "frame_edge",
+   "material": "Acero S355 \u00b7 pintura epoxi negra",
+   "volume_mm3": 17500.0,
+   "mass_kg": 0.137375,
+   "visible": true,
+   "bbox": [
+    423.42722063549326,
+    523.4272208354932,
+    199.9999999,
+    250.0000001,
+    816.9999999,
+    820.5000001
+   ]
+  },
+  {
+   "module": "E01 \u00b7 Chasis inclinado 100\u00d750\u00d73",
+   "name": "E01_Travesano_Superior_L",
+   "label": "Semi-travesa\u00f1o superior L \u00b7 RHS 100\u00d750\u00d73 con paso de eje \u00d842,5",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 93766.32600409276,
+   "mass_kg": 0.7360656591321281,
+   "visible": true,
+   "bbox": [
+    405.4307805183469,
+    515.5692194816531,
+    -200.0000001,
+    -71.9999999,
+    751.6908124984259,
+    820.0000001
+   ]
+  },
+  {
+   "module": "E01 \u00b7 Chasis inclinado 100\u00d750\u00d73",
+   "name": "E01_Travesano_Superior_R",
+   "label": "Semi-travesa\u00f1o superior R \u00b7 RHS 100\u00d750\u00d73 con paso de eje \u00d842,5",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 93766.41439011868,
+   "mass_kg": 0.7360663529624315,
+   "visible": true,
+   "bbox": [
+    405.4307805183469,
+    515.5692194816531,
+    71.9999999,
+    200.0000001,
+    751.6908124984259,
+    820.0000001
+   ]
+  },
+  {
+   "module": "E01 \u00b7 Chasis inclinado 100\u00d750\u00d73",
+   "name": "E01_Nodo_Central_Mastil",
+   "label": "Nodo central gu\u00eda del m\u00e1stil \u00b7 bloque 144\u00d7100\u00d754 con alojamiento 78\u00d778",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 410889.9612009462,
+   "mass_kg": 3.225486195427427,
+   "visible": true,
+   "bbox": [
+    399.79680592213145,
+    511.2031940778687,
+    -72.00000010000001,
+    72.00000010000001,
+    741.664533056797,
+    820.0000001000001
+   ]
+  },
+  {
+   "module": "E02 \u00b7 Base, patas y anclajes",
+   "name": "E02_Piso_Trasero_L",
+   "label": "Pletina de anclaje trasera L \u00b7 230\u00d7100\u00d76",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 135159.27169568618,
+   "mass_kg": 1.0610002828111365,
+   "visible": true,
+   "bbox": [
+    -105.0000001,
+    125.00000010000001,
+    -275.0000001,
+    -174.9999999,
+    13.999999899999999,
+    20.000000100000005
+   ]
+  },
+  {
+   "module": "E02 \u00b7 Base, patas y anclajes",
+   "name": "E02_Goma_Trasera_L",
+   "label": "Base antivibraci\u00f3n trasera L",
+   "color": "rubber",
+   "material": "Caucho EPDM 70 Shore A",
+   "volume_mm3": 233956.67209827865,
+   "mass_kg": 0.26905017291302047,
+   "visible": true,
+   "bbox": [
+    -99.0000001,
+    119.00000010000001,
+    -270.0000001000001,
+    -179.9999999,
+    -1e-07,
+    12.000000100000001
+   ]
+  },
+  {
+   "module": "E02 \u00b7 Base, patas y anclajes",
+   "name": "E02_Cartela_Pie_L",
+   "label": "Cartela de pie L \u00b7 8 mm",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 69919.99999999999,
+   "mass_kg": 0.5488719999999998,
+   "visible": true,
+   "bbox": [
+    -44.00000010000001,
+    108.0000001,
+    -258.0000001,
+    -249.9999999,
+    19.99999989999999,
+    135.0000001
+   ]
+  },
+  {
+   "module": "E08 \u00b7 Torniller\u00eda y rotulaci\u00f3n",
+   "name": "E08_Perno_Anclaje_L_A",
+   "label": "Perno de anclaje M12 L-A",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 5065.718499073208,
+   "mass_kg": 0.03976589021772468,
+   "visible": true,
+   "bbox": [
+    -75.30000009999999,
+    -48.6999999,
+    -238.3000001,
+    -211.6999999,
+    20.0,
+    31.100000100000003
+   ]
+  },
+  {
+   "module": "E08 \u00b7 Torniller\u00eda y rotulaci\u00f3n",
+   "name": "E08_Perno_Anclaje_L_B",
+   "label": "Perno de anclaje M12 L-B",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 5065.7184990732085,
+   "mass_kg": 0.039765890217724684,
+   "visible": true,
+   "bbox": [
+    64.69999990000001,
+    91.30000009999999,
+    -238.3000001,
+    -211.6999999,
+    20.0,
+    31.100000100000003
+   ]
+  },
+  {
+   "module": "E02 \u00b7 Base, patas y anclajes",
+   "name": "E02_Piso_Trasero_R",
+   "label": "Pletina de anclaje trasera R \u00b7 230\u00d7100\u00d76",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 135159.27169568615,
+   "mass_kg": 1.0610002828111362,
+   "visible": true,
+   "bbox": [
+    -105.0000001,
+    125.00000010000001,
+    174.9999999,
+    275.0000001000001,
+    13.999999899999999,
+    20.000000100000005
+   ]
+  },
+  {
+   "module": "E02 \u00b7 Base, patas y anclajes",
+   "name": "E02_Goma_Trasera_R",
+   "label": "Base antivibraci\u00f3n trasera R",
+   "color": "rubber",
+   "material": "Caucho EPDM 70 Shore A",
+   "volume_mm3": 233956.67209827865,
+   "mass_kg": 0.26905017291302047,
+   "visible": true,
+   "bbox": [
+    -99.0000001,
+    119.00000010000001,
+    179.9999999,
+    270.0000001000001,
+    -1e-07,
+    12.000000100000001
+   ]
+  },
+  {
+   "module": "E02 \u00b7 Base, patas y anclajes",
+   "name": "E02_Cartela_Pie_R",
+   "label": "Cartela de pie R \u00b7 8 mm",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 69919.99999999999,
+   "mass_kg": 0.5488719999999998,
+   "visible": true,
+   "bbox": [
+    -44.00000010000001,
+    108.0000001,
+    249.9999999,
+    258.0000001,
+    19.99999989999999,
+    135.0000001
+   ]
+  },
+  {
+   "module": "E08 \u00b7 Torniller\u00eda y rotulaci\u00f3n",
+   "name": "E08_Perno_Anclaje_R_A",
+   "label": "Perno de anclaje M12 R-A",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 5065.718499073208,
+   "mass_kg": 0.03976589021772468,
+   "visible": true,
+   "bbox": [
+    -75.30000009999999,
+    -48.6999999,
+    211.6999999,
+    238.3000001,
+    20.0,
+    31.100000100000003
+   ]
+  },
+  {
+   "module": "E08 \u00b7 Torniller\u00eda y rotulaci\u00f3n",
+   "name": "E08_Perno_Anclaje_R_B",
+   "label": "Perno de anclaje M12 R-B",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 5065.7184990732085,
+   "mass_kg": 0.039765890217724684,
+   "visible": true,
+   "bbox": [
+    64.69999990000001,
+    91.30000009999999,
+    211.6999999,
+    238.3000001,
+    20.0,
+    31.100000100000003
+   ]
+  },
+  {
+   "module": "E04 \u00b7 Gu\u00edas lineales \u00d840",
+   "name": "E04_Travesano_Inferior",
+   "label": "Travesa\u00f1o inferior de gu\u00edas \u00b7 RHS 80\u00d750\u00d73",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 299087.9999999999,
+   "mass_kg": 2.347840799999999,
+   "visible": true,
+   "bbox": [
+    -22.14101625137754,
+    72.14101625137755,
+    -201.0000001,
+    201.0000001,
+    1.6506349946109613,
+    84.9519053838329
+   ]
+  },
+  {
+   "module": "E04 \u00b7 Gu\u00edas lineales \u00d840",
+   "name": "E04_Eje_L",
+   "label": "Eje gu\u00eda L \u00b7 \u00d840\u00d7863 cromado duro",
+   "color": "chrome",
+   "material": "Eje 42CrMo4 \u00b7 cromado duro",
+   "volume_mm3": 1084202.1092638436,
+   "mass_kg": 8.510986557721171,
+   "visible": true,
+   "bbox": [
+    8.429491924311233,
+    473.07050807568896,
+    -125.0,
+    -85.0,
+    34.05127018922193,
+    799.9311936551925
+   ]
+  },
+  {
+   "module": "E04 \u00b7 Gu\u00edas lineales \u00d840",
+   "name": "E04_Collar_L_Inf",
+   "label": "Collar de fijaci\u00f3n de eje L Inf \u00b7 \u00d864",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 54360.140074346025,
+   "mass_kg": 0.42672709958361627,
+   "visible": true,
+   "bbox": [
+    2.287187078897972,
+    71.71281292110206,
+    -137.0,
+    -73.0,
+    35.961524227066306,
+    92.2102355330306
+   ]
+  },
+  {
+   "module": "E04 \u00b7 Gu\u00edas lineales \u00d840",
+   "name": "E04_Prisonero_L_Inf",
+   "label": "Prisionero M8 collar L Inf",
+   "color": "bolt",
+   "material": "Acero inox A4-70 \u00b7 torniller\u00eda",
+   "volume_mm3": 1100.742714554112,
+   "mass_kg": 0.008640830309249777,
+   "visible": true,
+   "bbox": [
+    29.399999900000005,
+    44.60000010000001,
+    -144.20000009999998,
+    -137.0,
+    56.48587978004845,
+    71.68587998004844
+   ]
+  },
+  {
+   "module": "E04 \u00b7 Gu\u00edas lineales \u00d840",
+   "name": "E04_Collar_L_Sup",
+   "label": "Collar de retenci\u00f3n superior L \u00b7 \u00d864 (alojado en travesa\u00f1o)",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 34945.80433350816,
+   "mass_kg": 0.27432456401803906,
+   "visible": true,
+   "bbox": [
+    427.28718707889806,
+    491.71281292110217,
+    -137.0,
+    -73.0,
+    772.0831174438391,
+    819.671574711959
+   ]
+  },
+  {
+   "module": "E05 \u00b7 Resortes y topes",
+   "name": "E05_Asiento_Resorte_L",
+   "label": "Arandela asiento resorte L",
+   "color": "steel",
+   "material": "Acero aleado \u00b7 niquelado",
+   "volume_mm3": 11748.928205895107,
+   "mass_kg": 0.09222908641627658,
+   "visible": true,
+   "bbox": [
+    15.555136271329093,
+    76.94486372867092,
+    -139.0,
+    -71.0,
+    60.94228634059948,
+    99.27241335952168
+   ]
+  },
+  {
+   "module": "E05 \u00b7 Resortes y topes",
+   "name": "E05_Resorte_L",
+   "label": "Resorte helicoidal L \u00b7 \u00d862\u00d7\u00d84.2 naranja",
+   "color": "spring",
+   "material": "Resorte SiCr \u00d84.2 \u00b7 epoxi naranja",
+   "volume_mm3": 119411.73872312951,
+   "mass_kg": 0.9373821489765666,
+   "visible": true,
+   "bbox": [
+    19.91731399782017,
+    177.58268600217988,
+    -136.2000001,
+    -73.79999989999999,
+    64.57241325952167,
+    277.50762123533167
+   ]
+  },
+  {
+   "module": "E05 \u00b7 Resortes y topes",
+   "name": "E05_Tope_Superior_L",
+   "label": "Tope superior PU L \u00b7 11 mm (92 Shore A)",
+   "color": "pu_orange",
+   "material": "Poliuretano 92 Shore A \u00b7 naranja",
+   "volume_mm3": 19039.03322845839,
+   "mass_kg": 0.022846839874150066,
+   "visible": true,
+   "bbox": [
+    415.65321248268253,
+    474.8467875173177,
+    -136.0,
+    -74.0,
+    750.9324823492282,
+    791.458761790857
+   ]
+  },
+  {
+   "module": "E04 \u00b7 Gu\u00edas lineales \u00d840",
+   "name": "E04_Eje_R",
+   "label": "Eje gu\u00eda R \u00b7 \u00d840\u00d7863 cromado duro",
+   "color": "chrome",
+   "material": "Eje 42CrMo4 \u00b7 cromado duro",
+   "volume_mm3": 1084202.1092638436,
+   "mass_kg": 8.510986557721171,
+   "visible": true,
+   "bbox": [
+    8.429491924311233,
+    473.07050807568896,
+    85.0,
+    125.0,
+    34.05127018922193,
+    799.9311936551925
+   ]
+  },
+  {
+   "module": "E04 \u00b7 Gu\u00edas lineales \u00d840",
+   "name": "E04_Collar_R_Inf",
+   "label": "Collar de fijaci\u00f3n de eje R Inf \u00b7 \u00d864",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 54360.140074346025,
+   "mass_kg": 0.42672709958361627,
+   "visible": true,
+   "bbox": [
+    2.287187078897972,
+    71.71281292110206,
+    73.0,
+    137.0,
+    35.961524227066306,
+    92.2102355330306
+   ]
+  },
+  {
+   "module": "E04 \u00b7 Gu\u00edas lineales \u00d840",
+   "name": "E04_Prisonero_R_Inf",
+   "label": "Prisionero M8 collar R Inf",
+   "color": "bolt",
+   "material": "Acero inox A4-70 \u00b7 torniller\u00eda",
+   "volume_mm3": 1100.7427145541121,
+   "mass_kg": 0.008640830309249779,
+   "visible": true,
+   "bbox": [
+    29.399999900000005,
+    44.60000010000001,
+    137.0,
+    144.20000009999998,
+    56.48587978004845,
+    71.68587998004844
+   ]
+  },
+  {
+   "module": "E04 \u00b7 Gu\u00edas lineales \u00d840",
+   "name": "E04_Collar_R_Sup",
+   "label": "Collar de retenci\u00f3n superior R \u00b7 \u00d864 (alojado en travesa\u00f1o)",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 34945.80433350816,
+   "mass_kg": 0.27432456401803906,
+   "visible": true,
+   "bbox": [
+    427.28718707889806,
+    491.71281292110217,
+    73.0,
+    137.0,
+    772.0831174438391,
+    819.671574711959
+   ]
+  },
+  {
+   "module": "E05 \u00b7 Resortes y topes",
+   "name": "E05_Asiento_Resorte_R",
+   "label": "Arandela asiento resorte R",
+   "color": "steel",
+   "material": "Acero aleado \u00b7 niquelado",
+   "volume_mm3": 11748.928205895107,
+   "mass_kg": 0.09222908641627658,
+   "visible": true,
+   "bbox": [
+    15.555136271329093,
+    76.94486372867092,
+    71.0,
+    139.0,
+    60.94228634059948,
+    99.27241335952168
+   ]
+  },
+  {
+   "module": "E05 \u00b7 Resortes y topes",
+   "name": "E05_Resorte_R",
+   "label": "Resorte helicoidal R \u00b7 \u00d862\u00d7\u00d84.2 naranja",
+   "color": "spring",
+   "material": "Resorte SiCr \u00d84.2 \u00b7 epoxi naranja",
+   "volume_mm3": 119411.73872313043,
+   "mass_kg": 0.9373821489765738,
+   "visible": true,
+   "bbox": [
+    19.91731399782017,
+    177.58268600217988,
+    73.79999989999999,
+    136.2000001,
+    64.57241325952167,
+    277.50762123533167
+   ]
+  },
+  {
+   "module": "E05 \u00b7 Resortes y topes",
+   "name": "E05_Tope_Superior_R",
+   "label": "Tope superior PU R \u00b7 11 mm (92 Shore A)",
+   "color": "pu_orange",
+   "material": "Poliuretano 92 Shore A \u00b7 naranja",
+   "volume_mm3": 19039.033228458393,
+   "mass_kg": 0.02284683987415007,
+   "visible": true,
+   "bbox": [
+    415.65321248268253,
+    474.8467875173177,
+    74.0,
+    136.0,
+    750.9324823492282,
+    791.458761790857
+   ]
+  },
+  {
+   "module": "E03 \u00b7 Vigas base laterales y cartelas",
+   "name": "E03_Viga_Base_L",
+   "label": "Viga base lateral L \u00b7 RHS 100\u00d750\u00d73 (sin viga central)",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 992700.9683204707,
+   "mass_kg": 7.792702601315694,
+   "visible": true,
+   "bbox": [
+    120.08885589144211,
+    1300.0000001000003,
+    -250.0000001,
+    -199.99999989999944,
+    107.9999999,
+    208.0000001
+   ]
+  },
+  {
+   "module": "E03 \u00b7 Vigas base laterales y cartelas",
+   "name": "E03_Tapa_Frontal_L",
+   "label": "Tapa frontal viga base L \u00b7 6 mm",
+   "color": "frame_edge",
+   "material": "Acero S355 \u00b7 pintura epoxi negra",
+   "volume_mm3": 30000.0,
+   "mass_kg": 0.2355,
+   "visible": true,
+   "bbox": [
+    1297.9999999,
+    1304.0000001,
+    -250.0000001,
+    -199.9999999,
+    107.9999999,
+    208.0000001
+   ]
+  },
+  {
+   "module": "E03 \u00b7 Vigas base laterales y cartelas",
+   "name": "E03_Viga_Base_R",
+   "label": "Viga base lateral R \u00b7 RHS 100\u00d750\u00d73 (sin viga central)",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 992700.9684668094,
+   "mass_kg": 7.792702602464453,
+   "visible": true,
+   "bbox": [
+    120.08885589144212,
+    1300.0000001000003,
+    199.99999989999998,
+    250.00000010000053,
+    107.9999999,
+    208.0000001
+   ]
+  },
+  {
+   "module": "E03 \u00b7 Vigas base laterales y cartelas",
+   "name": "E03_Tapa_Frontal_R",
+   "label": "Tapa frontal viga base R \u00b7 6 mm",
+   "color": "frame_edge",
+   "material": "Acero S355 \u00b7 pintura epoxi negra",
+   "volume_mm3": 30000.0,
+   "mass_kg": 0.2355,
+   "visible": true,
+   "bbox": [
+    1297.9999999,
+    1304.0000001,
+    199.9999999,
+    250.0000001,
+    107.9999999,
+    208.0000001
+   ]
+  },
+  {
+   "module": "E03 \u00b7 Vigas base laterales y cartelas",
+   "name": "E03_Travesano_Trasero",
+   "label": "Travesa\u00f1o trasero inferior del chasis \u00b7 RHS 100\u00d750\u00d73",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 345600.00000000023,
+   "mass_kg": 2.7129600000000016,
+   "visible": true,
+   "bbox": [
+    74.1987297107781,
+    185.80127028922195,
+    -200.0000001,
+    200.0000001,
+    178.51596978934307,
+    271.81724017856504
+   ]
+  },
+  {
+   "module": "E03 \u00b7 Vigas base laterales y cartelas",
+   "name": "E03_Cartela_Lateral_L",
+   "label": "Cartela lateral calada L \u00b7 6 mm",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 303997.2,
+   "mass_kg": 2.38637802,
+   "visible": true,
+   "bbox": [
+    166.3,
+    724.0,
+    -256.0,
+    -250.0,
+    208.0,
+    430.0
+   ]
+  },
+  {
+   "module": "E03 \u00b7 Vigas base laterales y cartelas",
+   "name": "E03_Cartela_Lateral_R",
+   "label": "Cartela lateral calada R \u00b7 6 mm",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 303997.2,
+   "mass_kg": 2.38637802,
+   "visible": true,
+   "bbox": [
+    166.3,
+    724.0,
+    250.0,
+    256.0,
+    208.0,
+    430.0
+   ]
+  },
+  {
+   "module": "E06 \u00b7 Subchasis de bancada",
+   "name": "E06_Travesano_Patas",
+   "label": "Travesa\u00f1o de patas delanteras \u00b7 30\u00d730\u00d72",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 84855.78221563513,
+   "mass_kg": 0.6661178903927357,
+   "visible": true,
+   "bbox": [
+    1219.9999998999997,
+    1250.0000001,
+    -190.00000010000002,
+    190.00000010000002,
+    57.9999999,
+    88.00000010000001
+   ]
+  },
+  {
+   "module": "E02 \u00b7 Base, patas y anclajes",
+   "name": "E02_Pata_Delantera_L",
+   "label": "Pata delantera L \u00b7 60\u00d760\u00d73 (88 mm)",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 60054.32862756843,
+   "mass_kg": 0.47142647972641216,
+   "visible": true,
+   "bbox": [
+    1204.9999999,
+    1265.0000001,
+    -250.0000001,
+    -189.99999989999998,
+    19.9999999,
+    108.0000001
+   ]
+  },
+  {
+   "module": "E02 \u00b7 Base, patas y anclajes",
+   "name": "E02_Piso_Delantero_L",
+   "label": "Pletina de anclaje delantera L \u00b7 140\u00d7110\u00d78",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 120051.73487585569,
+   "mass_kg": 0.9424061187754671,
+   "visible": true,
+   "bbox": [
+    1164.9999999,
+    1305.0000001,
+    -275.0000001,
+    -164.9999999,
+    11.999999899999999,
+    20.000000100000005
+   ]
+  },
+  {
+   "module": "E02 \u00b7 Base, patas y anclajes",
+   "name": "E02_Goma_Delantera_L",
+   "label": "Base antivibraci\u00f3n delantera L",
+   "color": "rubber",
+   "material": "Caucho EPDM 70 Shore A",
+   "volume_mm3": 155165.6280556849,
+   "mass_kg": 0.17844047226403764,
+   "visible": true,
+   "bbox": [
+    1169.9999999,
+    1300.0000001,
+    -270.0000001,
+    -169.9999999,
+    -1e-07,
+    12.000000100000001
+   ]
+  },
+  {
+   "module": "E08 \u00b7 Torniller\u00eda y rotulaci\u00f3n",
+   "name": "E08_Perno_Anclaje_Del_L_A",
+   "label": "Perno de anclaje M12 del. L-A",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 3306.725280359578,
+   "mass_kg": 0.025957793450822685,
+   "visible": true,
+   "bbox": [
+    1191.5999998999998,
+    1214.4000001000002,
+    -231.4000001,
+    -208.5999999,
+    20.0,
+    29.800000100000002
+   ]
+  },
+  {
+   "module": "E08 \u00b7 Torniller\u00eda y rotulaci\u00f3n",
+   "name": "E08_Perno_Anclaje_Del_L_B",
+   "label": "Perno de anclaje M12 del. L-B",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 3306.7252803595784,
+   "mass_kg": 0.025957793450822688,
+   "visible": true,
+   "bbox": [
+    1255.5999998999998,
+    1278.4000001000002,
+    -231.4000001,
+    -208.5999999,
+    20.0,
+    29.800000100000002
+   ]
+  },
+  {
+   "module": "E02 \u00b7 Base, patas y anclajes",
+   "name": "E02_Pata_Delantera_R",
+   "label": "Pata delantera R \u00b7 60\u00d760\u00d73 (88 mm)",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 60054.32862756843,
+   "mass_kg": 0.47142647972641216,
+   "visible": true,
+   "bbox": [
+    1204.9999999,
+    1265.0000001,
+    189.99999989999998,
+    250.0000001,
+    19.9999999,
+    108.0000001
+   ]
+  },
+  {
+   "module": "E02 \u00b7 Base, patas y anclajes",
+   "name": "E02_Piso_Delantero_R",
+   "label": "Pletina de anclaje delantera R \u00b7 140\u00d7110\u00d78",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 120051.73487585569,
+   "mass_kg": 0.9424061187754671,
+   "visible": true,
+   "bbox": [
+    1164.9999999,
+    1305.0000001,
+    164.9999999,
+    275.0000001,
+    11.999999899999999,
+    20.000000100000005
+   ]
+  },
+  {
+   "module": "E02 \u00b7 Base, patas y anclajes",
+   "name": "E02_Goma_Delantera_R",
+   "label": "Base antivibraci\u00f3n delantera R",
+   "color": "rubber",
+   "material": "Caucho EPDM 70 Shore A",
+   "volume_mm3": 155165.6280556849,
+   "mass_kg": 0.17844047226403764,
+   "visible": true,
+   "bbox": [
+    1169.9999999,
+    1300.0000001,
+    169.9999999,
+    270.0000001,
+    -1e-07,
+    12.000000100000001
+   ]
+  },
+  {
+   "module": "E08 \u00b7 Torniller\u00eda y rotulaci\u00f3n",
+   "name": "E08_Perno_Anclaje_Del_R_A",
+   "label": "Perno de anclaje M12 del. R-A",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 3306.725280359578,
+   "mass_kg": 0.025957793450822685,
+   "visible": true,
+   "bbox": [
+    1191.5999998999998,
+    1214.4000001000002,
+    208.5999999,
+    231.4000001,
+    20.0,
+    29.800000100000002
+   ]
+  },
+  {
+   "module": "E08 \u00b7 Torniller\u00eda y rotulaci\u00f3n",
+   "name": "E08_Perno_Anclaje_Del_R_B",
+   "label": "Perno de anclaje M12 del. R-B",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 3306.7252803595784,
+   "mass_kg": 0.025957793450822688,
+   "visible": true,
+   "bbox": [
+    1255.5999998999998,
+    1278.4000001000002,
+    208.5999999,
+    231.4000001,
+    20.0,
+    29.800000100000002
+   ]
+  },
+  {
+   "module": "E06 \u00b7 Subchasis de bancada",
+   "name": "E06_Larguero_Bancada_L",
+   "label": "Larguero de bancada L \u00b7 RHS 30\u00d730\u00d72",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 130556.19421734083,
+   "mass_kg": 1.0248661246061255,
+   "visible": true,
+   "bbox": [
+    734.9999998999999,
+    1319.654958279717,
+    -408.0000001000001,
+    -377.9999998999999,
+    213.99999989999998,
+    244.00000010000002
+   ]
+  },
+  {
+   "module": "E06 \u00b7 Subchasis de bancada",
+   "name": "E06_Larguero_Bancada_R",
+   "label": "Larguero de bancada R \u00b7 RHS 30\u00d730\u00d72",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 130556.19421734089,
+   "mass_kg": 1.024866124606126,
+   "visible": true,
+   "bbox": [
+    734.9999998999999,
+    1319.654958279717,
+    377.9999999,
+    408.0000001,
+    213.99999989999998,
+    244.00000010000002
+   ]
+  },
+  {
+   "module": "E06 \u00b7 Subchasis de bancada",
+   "name": "E06_Travesano_1",
+   "label": "Travesa\u00f1o bancada #1 \u00b7 RHS 30\u00d730\u00d72",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 168818.34567110677,
+   "mass_kg": 1.325224013518188,
+   "visible": true,
+   "bbox": [
+    759.9999998999998,
+    790.0000001000001,
+    -378.0000001,
+    378.0000001,
+    213.99999989999998,
+    244.00000010000002
+   ]
+  },
+  {
+   "module": "E06 \u00b7 Subchasis de bancada",
+   "name": "E06_Travesano_2",
+   "label": "Travesa\u00f1o bancada #2 \u00b7 RHS 30\u00d730\u00d72",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 168818.3456711056,
+   "mass_kg": 1.325224013518179,
+   "visible": true,
+   "bbox": [
+    1014.9999998999998,
+    1045.0000001000003,
+    -378.0000001,
+    378.0000001,
+    213.99999989999998,
+    244.00000010000002
+   ]
+  },
+  {
+   "module": "E06 \u00b7 Subchasis de bancada",
+   "name": "E06_Travesano_3",
+   "label": "Travesa\u00f1o bancada #3 \u00b7 RHS 30\u00d730\u00d72",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 168818.34567110642,
+   "mass_kg": 1.3252240135181852,
+   "visible": true,
+   "bbox": [
+    1219.9999998999997,
+    1250.0000001,
+    -378.0000001,
+    378.0000001,
+    213.99999989999998,
+    244.00000010000002
+   ]
+  },
+  {
+   "module": "E06 \u00b7 Subchasis de bancada",
+   "name": "E06_Travesano_4",
+   "label": "Travesa\u00f1o bancada #4 \u00b7 RHS 30\u00d730\u00d72",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 168818.3456711062,
+   "mass_kg": 1.3252240135181834,
+   "visible": true,
+   "bbox": [
+    1264.6549580797166,
+    1294.6549582797168,
+    -378.0000001,
+    378.0000001,
+    213.99999989999998,
+    244.00000010000002
+   ]
+  },
+  {
+   "module": "E06 \u00b7 Subchasis de bancada",
+   "name": "E06_Cartela_Rampa_L",
+   "label": "Cartela soporte rampa L \u00b7 6 mm",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 61380.0,
+   "mass_kg": 0.48183299999999996,
+   "visible": true,
+   "bbox": [
+    1184.6549580797166,
+    1350.6549582797168,
+    -188.0000001,
+    -181.9999999,
+    243.9999999,
+    393.0000001
+   ]
+  },
+  {
+   "module": "E06 \u00b7 Subchasis de bancada",
+   "name": "E06_Cartela_Rampa_R",
+   "label": "Cartela soporte rampa R \u00b7 6 mm",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 61380.0,
+   "mass_kg": 0.48183299999999996,
+   "visible": true,
+   "bbox": [
+    1184.6549580797166,
+    1350.6549582797168,
+    181.9999999,
+    188.0000001,
+    243.9999999,
+    393.0000001
+   ]
+  },
+  {
+   "module": "E06 \u00b7 Subchasis de bancada",
+   "name": "E06_Bisagra_Rampa",
+   "label": "Tubo bisagra de rampa \u00b7 \u00d840\u00d74",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 338387.22790346376,
+   "mass_kg": 2.65633973904219,
+   "visible": true,
+   "bbox": [
+    1174.6549581797167,
+    1214.6549581797167,
+    -374.0,
+    374.0,
+    220.0,
+    260.0
+   ]
+  },
+  {
+   "module": "E06 \u00b7 Subchasis de bancada",
+   "name": "E06_Zanca_Rampa_L",
+   "label": "Zanca lateral de rampa L \u00b7 RHS 30\u00d728\u00d72",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 73553.92711499709,
+   "mass_kg": 0.577398327852727,
+   "visible": true,
+   "bbox": [
+    1197.4833852044626,
+    1458.1904921856494,
+    -391.0000001,
+    -360.9999999,
+    224.5441557772843,
+    485.95836953965744
+   ]
+  },
+  {
+   "module": "E06 \u00b7 Subchasis de bancada",
+   "name": "E06_Tapa_Trasera_Rampa_L",
+   "label": "Tapa trasera de rampa L \u00b7 aluminio 3 mm",
+   "color": "alu_graphite",
+   "material": "Aluminio 6061-T6 \u00b7 anodizado grafito",
+   "volume_mm3": 335450.1829425714,
+   "mass_kg": 0.9057154939449428,
+   "visible": true,
+   "bbox": [
+    1202.4331326727684,
+    1451.8265311549708,
+    -281.0000001000001,
+    39.0000001,
+    248.58578633762687,
+    497.9791848198288
+   ]
+  },
+  {
+   "module": "E06 \u00b7 Subchasis de bancada",
+   "name": "E06_Zanca_Rampa_R",
+   "label": "Zanca lateral de rampa R \u00b7 RHS 30\u00d728\u00d72",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 73553.92711499709,
+   "mass_kg": 0.577398327852727,
+   "visible": true,
+   "bbox": [
+    1197.4833852044626,
+    1458.1904921856494,
+    360.9999999,
+    391.0000001,
+    224.5441557772843,
+    485.95836953965744
+   ]
+  },
+  {
+   "module": "E06 \u00b7 Subchasis de bancada",
+   "name": "E06_Tapa_Trasera_Rampa_R",
+   "label": "Tapa trasera de rampa R \u00b7 aluminio 3 mm",
+   "color": "alu_graphite",
+   "material": "Aluminio 6061-T6 \u00b7 anodizado grafito",
+   "volume_mm3": 335450.1829425697,
+   "mass_kg": 0.9057154939449382,
+   "visible": true,
+   "bbox": [
+    1202.4331326727684,
+    1451.8265311549708,
+    44.9999999,
+    365.0000001000001,
+    248.58578633762687,
+    497.9791848198288
+   ]
+  },
+  {
+   "module": "E06 \u00b7 Subchasis de bancada",
+   "name": "E06_Travesano_Rampa",
+   "label": "Travesa\u00f1o frontal de rampa \u00b7 RHS 30\u00d728\u00d72",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 119012.36076348701,
+   "mass_kg": 0.934247031993373,
+   "visible": true,
+   "bbox": [
+    1428.1576926007638,
+    1458.1904921856494,
+    -364.0000001000001,
+    364.0000001000001,
+    453.80424961121184,
+    491.242431583014
+   ]
+  },
+  {
+   "module": "E06 \u00b7 Subchasis de bancada",
+   "name": "E06_Patines_UHMW",
+   "label": "Patines UHMW sobre vigas base laterales (\u00d78)",
+   "color": "uhmw",
+   "material": "UHMW-PE \u00b7 patines de deslizamiento",
+   "volume_mm3": 216000.0,
+   "mass_kg": 0.20304,
+   "visible": true,
+   "bbox": [
+    729.9999999,
+    1300.0000001,
+    -250.0000001,
+    250.0000001,
+    207.9999999,
+    214.0000001
+   ]
+  },
+  {
+   "module": "E07 \u00b7 Placas antideslizantes (bronce)",
+   "name": "E07_Placa_Plana_L",
+   "label": "Placa antideslizante plana L \u00b7 5052 bronce",
+   "color": "bronze",
+   "material": "Aluminio 5052 \u00b7 anodizado bronce titanio",
+   "volume_mm3": 701538.3781151001,
+   "mass_kg": 1.8941536209107703,
+   "visible": true,
+   "bbox": [
+    759.9999998999999,
+    1190.6549582797168,
+    -368.0000001,
+    -41.99999989999999,
+    244.99999989999998,
+    250.00000010000002
+   ]
+  },
+  {
+   "module": "E07 \u00b7 Placas antideslizantes (bronce)",
+   "name": "E07_Placa_Rampa_L",
+   "label": "Placa antideslizante inclinada L \u00b7 45\u00b0",
+   "color": "bronze",
+   "material": "Aluminio 5052 \u00b7 anodizado bronce titanio",
+   "volume_mm3": 598914.5040222693,
+   "mass_kg": 1.617069160860127,
+   "visible": true,
+   "bbox": [
+    1194.6549580797164,
+    1458.1904921856496,
+    -368.0000001,
+    -41.9999999,
+    246.46446599406724,
+    510.0000001
+   ]
+  },
+  {
+   "module": "E07 \u00b7 Placas antideslizantes (bronce)",
+   "name": "E07_Placa_Plana_R",
+   "label": "Placa antideslizante plana R \u00b7 5052 bronce",
+   "color": "bronze",
+   "material": "Aluminio 5052 \u00b7 anodizado bronce titanio",
+   "volume_mm3": 701538.3781150974,
+   "mass_kg": 1.894153620910763,
+   "visible": true,
+   "bbox": [
+    759.9999998999999,
+    1190.6549582797168,
+    41.9999999,
+    368.0000001,
+    244.99999989999998,
+    250.00000010000002
+   ]
+  },
+  {
+   "module": "E07 \u00b7 Placas antideslizantes (bronce)",
+   "name": "E07_Placa_Rampa_R",
+   "label": "Placa antideslizante inclinada R \u00b7 45\u00b0",
+   "color": "bronze",
+   "material": "Aluminio 5052 \u00b7 anodizado bronce titanio",
+   "volume_mm3": 598914.5040222676,
+   "mass_kg": 1.6170691608601226,
+   "visible": true,
+   "bbox": [
+    1194.6549580797164,
+    1458.1904921856496,
+    41.9999999,
+    368.0000001,
+    246.46446599406724,
+    510.0000001
+   ]
+  },
+  {
+   "module": "E07 \u00b7 Placas antideslizantes (bronce)",
+   "name": "E07_Bandas_Goma_Plana",
+   "label": "Bandas de goma antideslizante \u00b7 placas planas",
+   "color": "rubber",
+   "material": "Caucho EPDM 70 Shore A",
+   "volume_mm3": 402585.02967619785,
+   "mass_kg": 0.46297278412762755,
+   "visible": true,
+   "bbox": [
+    807.9999998999999,
+    1142.6549582797168,
+    -346.0000001,
+    346.0000001,
+    249.9999999,
+    252.60000010000002
+   ]
+  },
+  {
+   "module": "E07 \u00b7 Placas antideslizantes (bronce)",
+   "name": "E07_Bandas_Goma_Rampa",
+   "label": "Bandas de goma antideslizante \u00b7 rampa",
+   "color": "rubber",
+   "material": "Caucho EPDM 70 Shore A",
+   "volume_mm3": 345933.17087264673,
+   "mass_kg": 0.3978231465035437,
+   "visible": true,
+   "bbox": [
+    1221.1007516960938,
+    1426.370687032255,
+    -346.0000001,
+    346.0000001,
+    278.2842711474618,
+    483.5542064836232
+   ]
+  },
+  {
+   "module": "E08 \u00b7 Torniller\u00eda y rotulaci\u00f3n",
+   "name": "E08_Remaches_Placas",
+   "label": "Remaches embutidos placas antideslizantes",
+   "color": "stainless",
+   "material": "Acero inoxidable 304 \u00b7 cepillado",
+   "volume_mm3": 4302.838176236778,
+   "mass_kg": 0.03399242159227055,
+   "visible": true,
+   "bbox": [
+    774.9999999,
+    1443.9069351056812,
+    -358.0000001,
+    358.0000001,
+    250.0,
+    501.797561438236
+   ]
+  },
+  {
+   "module": "E07 \u00b7 Placas antideslizantes (bronce)",
+   "name": "E07_Cantonera_Rampa",
+   "label": "Cantonera protectora de rampa \u00b7 goma",
+   "color": "rubber",
+   "material": "Caucho EPDM 70 Shore A",
+   "volume_mm3": 70218.4999999993,
+   "mass_kg": 0.08075127499999919,
+   "visible": true,
+   "bbox": [
+    1446.5232300960713,
+    1458.1904921856494,
+    -374.0000001,
+    374.0000001,
+    498.3327380104219,
+    512.4748738341528
+   ]
+  },
+  {
+   "module": "E07 \u00b7 Placas antideslizantes (bronce)",
+   "name": "E07_Pisadera_Central",
+   "label": "Pisadera / asidero central estriado",
+   "color": "bronze_dk",
+   "material": "Aluminio 5052 \u00b7 anodizado bronce oscuro",
+   "volume_mm3": 110141.59262399226,
+   "mass_kg": 0.29738230008477906,
+   "visible": true,
+   "bbox": [
+    956.8827786090169,
+    1104.8463567064132,
+    -37.0000001,
+    37.0000001,
+    248.15290046726494,
+    294.14414226997513
+   ]
+  },
+  {
+   "module": "E07 \u00b7 Placas antideslizantes (bronce)",
+   "name": "E07_Nervios_Pisadera",
+   "label": "Nervios de la pisadera central",
+   "color": "bronze",
+   "material": "Aluminio 5052 \u00b7 anodizado bronce titanio",
+   "volume_mm3": 13999.334034558338,
+   "mass_kg": 0.037798201893307515,
+   "visible": true,
+   "bbox": [
+    970.5926317214618,
+    1079.9915189511726,
+    -33.0000001,
+    33.0000001,
+    262.4523737464186,
+    292.45851343240946
+   ]
+  },
+  {
+   "module": "E06 \u00b7 Subchasis de bancada",
+   "name": "E06_Soporte_Pisadera",
+   "label": "Soporte de la pisadera central \u00b7 2 placas 10 mm",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 106080.00000000003,
+   "mass_kg": 0.8327280000000001,
+   "visible": true,
+   "bbox": [
+    951.6549580797167,
+    1107.6549582797168,
+    -53.0000001,
+    53.0000001,
+    213.9999999,
+    248.0000001
+   ]
+  },
+  {
+   "module": "A21 \u00b7 Cuerpo del carrito",
+   "name": "A21_Caja_Carrito",
+   "label": "Caja portaejes del carrito \u00b7 aluminio 6061-T6 (6 mm) anodizado grafito",
+   "color": "alu_graphite",
+   "material": "Aluminio 6061-T6 \u00b7 anodizado grafito",
+   "volume_mm3": 1448875.9622865154,
+   "mass_kg": 3.9119650981735914,
+   "visible": true,
+   "bbox": [
+    107.00257728807148,
+    312.9974227119287,
+    -165.00000010000002,
+    165.00000010000002,
+    247.9223577450803,
+    479.5389814338482
+   ]
+  },
+  {
+   "module": "A21 \u00b7 Cuerpo del carrito",
+   "name": "A21_Placa_Frontal",
+   "label": "Placa frontal 184\u00d7310\u00d78 \u00b7 aluminio grafito",
+   "color": "alu_graphite_lt",
+   "material": "Aluminio 6061-T6 \u00b7 mecanizado grafito",
+   "volume_mm3": 454974.0172378459,
+   "mass_kg": 1.228429846542184,
+   "visible": true,
+   "bbox": [
+    100.78014542373603,
+    199.70834885401155,
+    -155.00000010000002,
+    155.00000010000002,
+    316.5563323412958,
+    479.9050068376326
+   ]
+  },
+  {
+   "module": "A21 \u00b7 Cuerpo del carrito",
+   "name": "A21_Tornillos_Frontal",
+   "label": "Tornillos M10 placa frontal (\u00d712)",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 3847.8791210568793,
+   "mass_kg": 0.0302058511002965,
+   "visible": true,
+   "bbox": [
+    102.95001840481382,
+    186.28014552373605,
+    -141.0000001,
+    141.0000001,
+    331.81466269049355,
+    471.1466765884349
+   ]
+  },
+  {
+   "module": "A21 \u00b7 Cuerpo del carrito",
+   "name": "A21_Ventanas_Traseras",
+   "label": "Paneles traseros del carrito (3 ventanas)",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 88969.91114911309,
+   "mass_kg": 0.6984138025205378,
+   "visible": true,
+   "bbox": [
+    227.9256257422041,
+    306.3897275573419,
+    -109.0000001,
+    109.00000010000001,
+    264.7787642056312,
+    396.6825749732971
+   ]
+  },
+  {
+   "module": "A21 \u00b7 Cuerpo del carrito",
+   "name": "A21_Tornillos_Traseros",
+   "label": "Tornillos M8 tapa trasera",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 1313.4094066540965,
+   "mass_kg": 0.010310263842234657,
+   "visible": true,
+   "bbox": [
+    224.29165124598853,
+    311.75575296112635,
+    -146.0000001,
+    146.0000001,
+    256.48453557157137,
+    403.97680350735703
+   ]
+  },
+  {
+   "module": "A21 \u00b7 Cuerpo del carrito",
+   "name": "A21_Retenes_Eje",
+   "label": "Cojinetes / retenes de eje del carrito (\u00d74)",
+   "color": "alu_dark",
+   "material": "Aluminio 6061-T6 \u00b7 anodizado negro",
+   "volume_mm3": 85063.01932565858,
+   "mass_kg": 0.22967015217927816,
+   "visible": true,
+   "bbox": [
+    128.42116167511355,
+    290.57883832488653,
+    -138.0,
+    138.0,
+    255.4319767883137,
+    470.2973115830458
+   ]
+  },
+  {
+   "module": "A21 \u00b7 Cuerpo del carrito",
+   "name": "A21_Tornillos_Retenes",
+   "label": "Tornillos M4 retenes de eje (\u00d716)",
+   "color": "bolt",
+   "material": "Acero inox A4-70 \u00b7 torniller\u00eda",
+   "volume_mm3": 336.36455668935645,
+   "mass_kg": 0.002640461770011448,
+   "visible": true,
+   "bbox": [
+    129.28622508457462,
+    183.41377481542543,
+    -135.5000001,
+    135.5000001,
+    254.43031063847417,
+    287.1819767883137
+   ]
+  },
+  {
+   "module": "A21 \u00b7 Cuerpo del carrito",
+   "name": "A21_Tapa_Lateral_L",
+   "label": "Tapa lateral del carrito L \u00b7 4 mm",
+   "color": "alu_dark",
+   "material": "Aluminio 6061-T6 \u00b7 anodizado negro",
+   "volume_mm3": 55921.5573529985,
+   "mass_kg": 0.15098820485309594,
+   "visible": true,
+   "bbox": [
+    136.15321238268243,
+    283.84678761731766,
+    -170.00000010000002,
+    -165.99999989999998,
+    275.6088912245535,
+    451.852447954375
+   ]
+  },
+  {
+   "module": "A21 \u00b7 Cuerpo del carrito",
+   "name": "A21_Tornillos_Lat_L",
+   "label": "Tornillos M6 tapa lateral del carrito",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 277.0472967160949,
+   "mass_kg": 0.002174821279221345,
+   "visible": true,
+   "bbox": [
+    155.2153902091735,
+    264.7846097908266,
+    -175.0000001,
+    -172.0,
+    295.037094454829,
+    432.4242447240994
+   ]
+  },
+  {
+   "module": "A21 \u00b7 Cuerpo del carrito",
+   "name": "A21_Tapa_Lateral_R",
+   "label": "Tapa lateral del carrito R \u00b7 4 mm",
+   "color": "alu_dark",
+   "material": "Aluminio 6061-T6 \u00b7 anodizado negro",
+   "volume_mm3": 55921.55735299865,
+   "mass_kg": 0.15098820485309636,
+   "visible": true,
+   "bbox": [
+    136.15321238268243,
+    283.84678761731766,
+    165.99999989999998,
+    170.00000010000002,
+    275.6088912245535,
+    451.852447954375
+   ]
+  },
+  {
+   "module": "A21 \u00b7 Cuerpo del carrito",
+   "name": "A21_Tornillos_Lat_R",
+   "label": "Tornillos M6 tapa lateral del carrito",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 277.0472967160949,
+   "mass_kg": 0.002174821279221345,
+   "visible": true,
+   "bbox": [
+    155.2153902091735,
+    264.7846097908266,
+    172.0,
+    175.0000001,
+    295.037094454829,
+    432.4242447240994
+   ]
+  },
+  {
+   "module": "A21 \u00b7 Cuerpo del carrito",
+   "name": "A21_Acentos_Naranja",
+   "label": "L\u00ednea de acento naranja \u00b7 tapas del carrito",
+   "color": "accent",
+   "material": "Aluminio 6061 \u00b7 anodizado naranja intenso",
+   "volume_mm3": 2524.0055516034913,
+   "mass_kg": 0.006814814989329426,
+   "visible": true,
+   "bbox": [
+    213.11438453199068,
+    253.65098727236915,
+    -174.00000010000002,
+    174.00000010000002,
+    318.4325680000651,
+    382.02877117886334
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_Poste_Soporte_R",
+   "label": "Poste tubular de asas R \u00b7 \u00d832 negro",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 90278.20104742714,
+   "mass_kg": 0.7086838782223029,
+   "visible": true,
+   "bbox": [
+    115.62580174637127,
+    221.2133780907951,
+    100.0,
+    169.90379560695143,
+    358.51785666836207,
+    601.4139166051716
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_Brida_Poste_R_86",
+   "label": "Brida de anclaje de poste al carrito",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 7257.079029792425,
+   "mass_kg": 0.05696807038387053,
+   "visible": true,
+   "bbox": [
+    123.95001850481385,
+    153.87822173508937,
+    93.0,
+    139.0,
+    366.68772964944,
+    410.5248982235242
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_Brida_Poste_R_196",
+   "label": "Brida de anclaje de poste al carrito",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 7257.079029792428,
+   "mass_kg": 0.056968070383870556,
+   "visible": true,
+   "bbox": [
+    178.95001850481387,
+    208.87822173508937,
+    93.0,
+    139.0,
+    461.9505240657282,
+    505.7876926398124
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_Poste_Soporte_L",
+   "label": "Poste tubular de asas L \u00b7 \u00d832 negro",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 90278.20104742717,
+   "mass_kg": 0.7086838782223032,
+   "visible": true,
+   "bbox": [
+    115.62580174637127,
+    221.2133780907951,
+    -169.90379560695143,
+    -100.0,
+    358.51785666836207,
+    601.4139166051716
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_Brida_Poste_L_86",
+   "label": "Brida de anclaje de poste al carrito",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 7257.079029792425,
+   "mass_kg": 0.05696807038387053,
+   "visible": true,
+   "bbox": [
+    123.95001850481385,
+    153.87822173508937,
+    -139.0,
+    -93.0,
+    366.68772964944,
+    410.5248982235242
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_Brida_Poste_L_196",
+   "label": "Brida de anclaje de poste al carrito",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 7257.079029792427,
+   "mass_kg": 0.05696807038387055,
+   "visible": true,
+   "bbox": [
+    178.95001850481387,
+    208.87822173508937,
+    -139.0,
+    -93.0,
+    461.9505240657282,
+    505.7876926398124
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_Barra_Ancha_Alma",
+   "label": "Barra ancha \u00b7 tubo central \u00d832\u00d74 negro (700 mm)",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 246300.86404143943,
+   "mass_kg": 1.9334617827252993,
+   "visible": true,
+   "bbox": [
+    108.78530029987891,
+    140.7853002998789,
+    -350.0,
+    350.0,
+    570.13448015713,
+    602.13448015713
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_EMP_Ancha_R",
+   "label": "Empu\u00f1adura ancha moleteada R \u00b7 \u00d833\u00d7161",
+   "color": "stainless_kn",
+   "material": "Acero inoxidable 304 \u00b7 moleteado",
+   "volume_mm3": 36650.60529494195,
+   "mass_kg": 0.2895397818300415,
+   "visible": true,
+   "bbox": [
+    108.28530029987891,
+    141.2853002998789,
+    350.0,
+    511.0,
+    569.63448015713,
+    602.63448015713
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_Tapon_Ancho_R",
+   "label": "Tope de barra ancha R \u00b7 \u00d835",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 31538.18685000011,
+   "mass_kg": 0.24757476677250084,
+   "visible": true,
+   "bbox": [
+    107.28530029987891,
+    142.2853002998789,
+    517.0,
+    550.0,
+    568.63448015713,
+    603.63448015713
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_Anillo_Barra_R",
+   "label": "Anillo separador barra ancha R",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 2266.470604005821,
+   "mass_kg": 0.017791794241445693,
+   "visible": true,
+   "bbox": [
+    107.18530029987892,
+    142.3853002998789,
+    344.0,
+    356.0,
+    568.53448015713,
+    603.7344801571301
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_EMP_Ancha_L",
+   "label": "Empu\u00f1adura ancha moleteada L \u00b7 \u00d833\u00d7161",
+   "color": "stainless_kn",
+   "material": "Acero inoxidable 304 \u00b7 moleteado",
+   "volume_mm3": 36650.60529494197,
+   "mass_kg": 0.2895397818300416,
+   "visible": true,
+   "bbox": [
+    108.28530029987891,
+    141.2853002998789,
+    -511.0,
+    -350.0,
+    569.63448015713,
+    602.63448015713
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_Tapon_Ancho_L",
+   "label": "Tope de barra ancha L \u00b7 \u00d835",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 31538.18685000011,
+   "mass_kg": 0.24757476677250084,
+   "visible": true,
+   "bbox": [
+    107.28530029987891,
+    142.2853002998789,
+    -550.0,
+    -517.0,
+    568.63448015713,
+    603.63448015713
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_Anillo_Barra_L",
+   "label": "Anillo separador barra ancha L",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 2266.47060400582,
+   "mass_kg": 0.017791794241445686,
+   "visible": true,
+   "bbox": [
+    107.18530029987892,
+    142.3853002998789,
+    -356.0,
+    -344.0,
+    568.53448015713,
+    603.7344801571301
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_Arco_Asa_R",
+   "label": "Arco tubular asa R \u00b7 \u00d830 negro",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 77809.73614468108,
+   "mass_kg": 0.6108064287357464,
+   "visible": true,
+   "bbox": [
+    69.81851982934036,
+    222.0293032061556,
+    115.00722852901261,
+    319.7329869808452,
+    391.8588857429153,
+    689.0596996359461
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_Rama_Neutra_R",
+   "label": "Rama de agarre neutro R \u00b7 \u00d828 negro",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 55326.28457516622,
+   "mass_kg": 0.4343113339150548,
+   "visible": true,
+   "bbox": [
+    77.46883038915153,
+    169.5577521098694,
+    231.0,
+    259.0,
+    634.6293798414475,
+    685.187531859715
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_Core_SemiProna_R",
+   "label": "Alma empu\u00f1adura semi-pronada R",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 27791.78525071671,
+   "mass_kg": 0.21816551421812616,
+   "visible": true,
+   "bbox": [
+    39.54116947080985,
+    97.44612863697097,
+    304.5232781155795,
+    465.4767218844205,
+    580.1341685036963,
+    657.1347918105637
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_EMP_SemiProna_R",
+   "label": "Empu\u00f1adura semi-pronada R \u00b7 \u00d833\u00d7150",
+   "color": "stainless_kn",
+   "material": "Acero inoxidable 304 \u00b7 moleteado",
+   "volume_mm3": 21918.499245014296,
+   "mass_kg": 0.17315614403561294,
+   "visible": true,
+   "bbox": [
+    48.21796923911137,
+    97.74735763096827,
+    307.94002845539745,
+    412.72610895334236,
+    595.9142364843067,
+    656.9051257980694
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_Tapon_SemiProna_R",
+   "label": "Tope empu\u00f1adura semi-pronada R",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 23090.706003884967,
+   "mass_kg": 0.181262042130497,
+   "visible": true,
+   "bbox": [
+    37.57063090951258,
+    76.15929745212273,
+    431.6374342558117,
+    466.16076217107184,
+    578.2239154668766,
+    618.7620987966441
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_Core_Neutra_R",
+   "label": "Alma empu\u00f1adura neutra R",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 23449.318805292256,
+   "mass_kg": 0.1840771526215442,
+   "visible": true,
+   "bbox": [
+    -5.5098717236905745,
+    88.83691579362704,
+    229.5,
+    260.5,
+    515.9566222313807,
+    648.3700517422799
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_EMP_Neutra_R",
+   "label": "Empu\u00f1adura neutra R \u00b7 \u00d833\u00d7135",
+   "color": "stainless_kn",
+   "material": "Acero inoxidable 304 \u00b7 moleteado",
+   "volume_mm3": 21559.17958525996,
+   "mass_kg": 0.1703175187235537,
+   "visible": true,
+   "bbox": [
+    -4.375897127475012,
+    73.20294119741148,
+    228.5,
+    261.5,
+    518.9207238465185,
+    620.2912134173935
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_Tapon_Neutra_R",
+   "label": "Tope inferior empu\u00f1adura neutra R",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 23090.70600388499,
+   "mass_kg": 0.18126204213049715,
+   "visible": true,
+   "bbox": [
+    -12.241922531259451,
+    30.068966601195903,
+    227.5,
+    262.5,
+    506.29636819353624,
+    544.5809778843628
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_Anillo_Arco_R",
+   "label": "Refuerzo de uni\u00f3n arco-empu\u00f1adura R",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 3110.176727053881,
+   "mass_kg": 0.024414887307372967,
+   "visible": true,
+   "bbox": [
+    65.58599751879729,
+    101.76291205503708,
+    291.82459033712735,
+    327.82459033712735,
+    631.5982799676431,
+    658.2585340054875
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_Arco_Asa_L",
+   "label": "Arco tubular asa L \u00b7 \u00d830 negro",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 77809.73614468105,
+   "mass_kg": 0.6108064287357462,
+   "visible": true,
+   "bbox": [
+    69.81851982934036,
+    222.0293032061556,
+    -319.7329869808452,
+    -115.00722852901261,
+    391.8588857429153,
+    689.0596996359461
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_Rama_Neutra_L",
+   "label": "Rama de agarre neutro L \u00b7 \u00d828 negro",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 55326.28457516622,
+   "mass_kg": 0.4343113339150548,
+   "visible": true,
+   "bbox": [
+    77.46883038915153,
+    169.5577521098694,
+    -259.0,
+    -231.0,
+    634.6293798414475,
+    685.187531859715
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_Core_SemiProna_L",
+   "label": "Alma empu\u00f1adura semi-pronada L",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 27791.78525071674,
+   "mass_kg": 0.2181655142181264,
+   "visible": true,
+   "bbox": [
+    39.54116947080985,
+    97.44612863697097,
+    -465.4767218844205,
+    -304.5232781155795,
+    580.1341685036963,
+    657.1347918105637
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_EMP_SemiProna_L",
+   "label": "Empu\u00f1adura semi-pronada L \u00b7 \u00d833\u00d7150",
+   "color": "stainless_kn",
+   "material": "Acero inoxidable 304 \u00b7 moleteado",
+   "volume_mm3": 21918.49924501428,
+   "mass_kg": 0.17315614403561283,
+   "visible": true,
+   "bbox": [
+    48.21796923911137,
+    97.74735763096827,
+    -412.72610895334236,
+    -307.94002845539745,
+    595.9142364843067,
+    656.9051257980694
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_Tapon_SemiProna_L",
+   "label": "Tope empu\u00f1adura semi-pronada L",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 23090.706003884967,
+   "mass_kg": 0.181262042130497,
+   "visible": true,
+   "bbox": [
+    37.57063090951258,
+    76.15929745212273,
+    -466.16076217107184,
+    -431.6374342558117,
+    578.2239154668766,
+    618.7620987966441
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_Core_Neutra_L",
+   "label": "Alma empu\u00f1adura neutra L",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 23449.318805292263,
+   "mass_kg": 0.18407715262154425,
+   "visible": true,
+   "bbox": [
+    -5.5098717236905745,
+    88.83691579362704,
+    -260.5,
+    -229.5,
+    515.9566222313807,
+    648.3700517422799
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_EMP_Neutra_L",
+   "label": "Empu\u00f1adura neutra L \u00b7 \u00d833\u00d7135",
+   "color": "stainless_kn",
+   "material": "Acero inoxidable 304 \u00b7 moleteado",
+   "volume_mm3": 21559.17958525996,
+   "mass_kg": 0.1703175187235537,
+   "visible": true,
+   "bbox": [
+    -4.375897127475012,
+    73.20294119741148,
+    -261.5,
+    -228.5,
+    518.9207238465185,
+    620.2912134173935
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_Tapon_Neutra_L",
+   "label": "Tope inferior empu\u00f1adura neutra L",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 23090.70600388499,
+   "mass_kg": 0.18126204213049715,
+   "visible": true,
+   "bbox": [
+    -12.241922531259451,
+    30.068966601195903,
+    -262.5,
+    -227.5,
+    506.2963681935363,
+    544.5809778843628
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_Anillo_Arco_L",
+   "label": "Refuerzo de uni\u00f3n arco-empu\u00f1adura L",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 3110.176727053884,
+   "mass_kg": 0.024414887307372988,
+   "visible": true,
+   "bbox": [
+    65.58599751879729,
+    101.76291205503708,
+    -327.82459033712735,
+    -291.82459033712735,
+    631.5982799676431,
+    658.2585340054875
+   ]
+  },
+  {
+   "module": "A22 \u00b7 Sistema de asas (3 pares)",
+   "name": "A22_Tornillos_Postes",
+   "label": "Tornillos M10 de fijaci\u00f3n de postes",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 1282.626373685627,
+   "mass_kg": 0.01006861703343217,
+   "visible": true,
+   "bbox": [
+    132.95001840481387,
+    197.28014552373605,
+    -121.0000001,
+    121.0000001,
+    383.77618691755987,
+    490.19923547169253
+   ]
+  },
+  {
+   "module": "A23 \u00b7 Cuerno de carga central",
+   "name": "A23_Brida_Cuerno",
+   "label": "Brida de anclaje del cuerno \u00b7 160\u00d7160\u00d714",
+   "color": "alu_graphite_lt",
+   "material": "Aluminio 6061-T6 \u00b7 mecanizado grafito",
+   "volume_mm3": 351477.8032026711,
+   "mass_kg": 0.948990068647212,
+   "visible": true,
+   "bbox": [
+    94.65578977075388,
+    186.78014562373602,
+    -80.0000001,
+    80.00000010000001,
+    330.94863718670905,
+    476.5127019922194
+   ]
+  },
+  {
+   "module": "A23 \u00b7 Cuerno de carga central",
+   "name": "A23_Tornillos_Brida",
+   "label": "Tornillos M10 brida de cuerno (\u00d76)",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 11383.634965115143,
+   "mass_kg": 0.08936153447615387,
+   "visible": true,
+   "bbox": [
+    95.58176091748409,
+    167.55161549374816,
+    -74.5000001,
+    74.5000001,
+    350.253428253512,
+    466.9088729197398
+   ]
+  },
+  {
+   "module": "A23 \u00b7 Cuerno de carga central",
+   "name": "A23_Cubo_Cuerno",
+   "label": "Cubo refuerzo del cuerno \u00d882\u00d726",
+   "color": "alu_graphite_lt",
+   "material": "Aluminio 6061-T6 \u00b7 mecanizado grafito",
+   "volume_mm3": 88277.1827695464,
+   "mass_kg": 0.23834839347777528,
+   "visible": true,
+   "bbox": [
+    93.37118017992735,
+    156.88784067832276,
+    -41.0,
+    41.0,
+    370.7236280343022,
+    454.7377111446262
+   ]
+  },
+  {
+   "module": "A23 \u00b7 Cuerno de carga central",
+   "name": "A23_Cuerno_OL",
+   "label": "Cuerno de carga \u00d849.8\u00d7338 hueco \u00b7 cromado",
+   "color": "chrome",
+   "material": "Eje 42CrMo4 \u00b7 cromado duro",
+   "volume_mm3": 237856.26298859046,
+   "mass_kg": 1.867171664460435,
+   "visible": true,
+   "bbox": [
+    -191.29540629921289,
+    126.32118017992737,
+    -24.9,
+    24.9,
+    397.66663703523164,
+    609.7947021436968
+   ]
+  },
+  {
+   "module": "A23 \u00b7 Cuerno de carga central",
+   "name": "A23_Tope_Goma_Raiz",
+   "label": "Tope de goma ra\u00edz \u00b7 \u00d895\u00d712 (92 Shore A)",
+   "color": "pu_red",
+   "material": "Poliuretano 60 Shore D \u00b7 rojo",
+   "volume_mm3": 61118.17711111571,
+   "mass_kg": 0.07334181253333885,
+   "visible": true,
+   "bbox": [
+    76.26477371937635,
+    134.15707856478963,
+    -47.5,
+    47.5,
+    380.09446290970334,
+    468.36687626922503
+   ]
+  },
+  {
+   "module": "A23 \u00b7 Cuerno de carga central",
+   "name": "A23_Collar_Retencion",
+   "label": "Collar de retenci\u00f3n r\u00e1pido \u00b7 aluminio naranja",
+   "color": "accent",
+   "material": "Aluminio 6061 \u00b7 anodizado naranja intenso",
+   "volume_mm3": 73302.18749914867,
+   "mass_kg": 0.19791590624770142,
+   "visible": true,
+   "bbox": [
+    -193.14925397650623,
+    -128.16849166297308,
+    -39.0000001,
+    39.0000001,
+    536.4556787418711,
+    619.0056604370574
+   ]
+  },
+  {
+   "module": "A23 \u00b7 Cuerno de carga central",
+   "name": "A23_Tornillo_Collar",
+   "label": "Tornillo de apriete M8 del collar",
+   "color": "stainless",
+   "material": "Acero inoxidable 304 \u00b7 cepillado",
+   "volume_mm3": 1536.7907202905374,
+   "mass_kg": 0.012140646690295246,
+   "visible": true,
+   "bbox": [
+    -169.20887291973966,
+    -152.10887271973965,
+    40.0,
+    48.0000001,
+    569.1806694894643,
+    586.2806696894642
+   ]
+  },
+  {
+   "module": "A23 \u00b7 Cuerno de carga central",
+   "name": "A23_Pomo_Collar",
+   "label": "Pomo de apriete r\u00e1pido del collar \u00b7 aluminio naranja",
+   "color": "accent",
+   "material": "Aluminio 6061 \u00b7 anodizado naranja intenso",
+   "volume_mm3": 5103.517265756622,
+   "mass_kg": 0.013779496617542878,
+   "visible": true,
+   "bbox": [
+    -170.15887281973966,
+    -151.15887281973966,
+    48.0,
+    66.0,
+    568.2306695894642,
+    587.2306695894642
+   ]
+  },
+  {
+   "module": "A23 \u00b7 Cuerno de carga central",
+   "name": "A23_Arandela_Collar",
+   "label": "Arandela del pomo del collar",
+   "color": "stainless",
+   "material": "Acero inoxidable 304 \u00b7 cepillado",
+   "volume_mm3": 1449.0596114682917,
+   "mass_kg": 0.011447570930599504,
+   "visible": true,
+   "bbox": [
+    -174.65887281973966,
+    -146.65887281973966,
+    48.0,
+    51.0,
+    563.7306695894642,
+    591.7306695894642
+   ]
+  },
+  {
+   "module": "A23 \u00b7 Cuerno de carga central",
+   "name": "A23_Tapon_Cuerno",
+   "label": "Remate / tapa del cuerno",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 22902.210444669676,
+   "mass_kg": 0.17978235199065695,
+   "visible": true,
+   "bbox": [
+    -195.8095079143506,
+    -160.1492538765063,
+    -27.0,
+    27.0,
+    561.8479836872843,
+    613.6133554916441
+   ]
+  },
+  {
+   "module": "A23 \u00b7 Cuerno de carga central",
+   "name": "A23_Pin_Seguridad",
+   "label": "Pasador de seguridad \u00d810 del cuerno",
+   "color": "stainless",
+   "material": "Acero inoxidable 304 \u00b7 cepillado",
+   "volume_mm3": 6082.123377349848,
+   "mass_kg": 0.048048774681063805,
+   "visible": true,
+   "bbox": [
+    -158.3646441856797,
+    -147.3646441856797,
+    -32.0,
+    32.0,
+    567.7306695894642,
+    578.7306695894642
+   ]
+  },
+  {
+   "module": "A23 \u00b7 Cuerno de carga central",
+   "name": "A23_Marcas_Discos",
+   "label": "Marcas de profundidad de discos (51 mm)",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 628.3185307179501,
+   "mass_kg": 0.004932300466135908,
+   "visible": true,
+   "bbox": [
+    -132.98869154376328,
+    70.61254163583106,
+    -25.2,
+    25.2,
+    429.6568294140963,
+    576.3045097648321
+   ]
+  },
+  {
+   "module": "A24 \u00b7 Disco demo 20 kg (ocultable)",
+   "name": "A24_Disco_20kg_Goma",
+   "label": "Disco bumper 20 kg \u00b7 \u00d8450\u00d751 (caucho + acero)",
+   "color": "plate",
+   "material": "Disco bumper 20 kg (caucho + acero)",
+   "volume_mm3": 7920081.883200857,
+   "mass_kg": 9.108094165680985,
+   "visible": false,
+   "bbox": [
+    -50.585534675522254,
+    205.58176111748415,
+    -225.00000009999997,
+    225.00000010000002,
+    237.1249536379655,
+    643.3363855409629
+   ]
+  },
+  {
+   "module": "A24 \u00b7 Disco demo 20 kg (ocultable)",
+   "name": "A24_Nucleo_1",
+   "label": "N\u00facleo de acero inox disco 20 kg \u00b7 cara interior",
+   "color": "stainless",
+   "material": "Acero inoxidable 304 \u00b7 cepillado",
+   "volume_mm3": 90165.52868555178,
+   "mass_kg": 0.7123076766158591,
+   "visible": false,
+   "bbox": [
+    62.586570389100835,
+    133.01477381937633,
+    -66.00000009999998,
+    66.00000010000001,
+    370.0729928396912,
+    486.38834633923716
+   ]
+  },
+  {
+   "module": "A24 \u00b7 Disco demo 20 kg (ocultable)",
+   "name": "A24_Nucleo_2",
+   "label": "N\u00facleo de acero inox disco 20 kg \u00b7 cara exterior",
+   "color": "stainless",
+   "material": "Acero inoxidable 304 \u00b7 cepillado",
+   "volume_mm3": 90165.52868555178,
+   "mass_kg": 0.7123076766158591,
+   "visible": false,
+   "bbox": [
+    17.55324939231003,
+    87.98145282258555,
+    -66.00000009999998,
+    66.00000010000001,
+    396.07299283969115,
+    512.3883463392372
+   ]
+  },
+  {
+   "module": "E09 \u00b7 M\u00e1stil fijo: bloqueo de altura",
+   "name": "E09_Carcasa_Perno",
+   "label": "Carcasa del pasador de altura \u00b7 \u00d842\u00d726",
+   "color": "alu_dark",
+   "material": "Aluminio 6061-T6 \u00b7 anodizado negro",
+   "volume_mm3": 36021.50136606059,
+   "mass_kg": 0.0972580536883636,
+   "visible": true,
+   "bbox": [
+    488.80127018922207,
+    532.3179306876175,
+    -21.0,
+    21.0,
+    733.6286347719347,
+    783.0017017308812
+   ]
+  },
+  {
+   "module": "E09 \u00b7 M\u00e1stil fijo: bloqueo de altura",
+   "name": "E09_Brida_Perno",
+   "label": "Brida del pasador \u00d858\u00d78",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 21136.635373352172,
+   "mass_kg": 0.16592258768081453,
+   "visible": true,
+   "bbox": [
+    484.8012701892221,
+    520.7294734194976,
+    -29.0,
+    29.0,
+    735.7004315416592,
+    789.9299049611567
+   ]
+  },
+  {
+   "module": "E09 \u00b7 M\u00e1stil fijo: bloqueo de altura",
+   "name": "E09_Perno_Altura",
+   "label": "Pasador de bloqueo \u00d812,6 \u00b7 acero inox",
+   "color": "stainless",
+   "material": "Acero inoxidable 304 \u00b7 cepillado",
+   "volume_mm3": 9850.495181257338,
+   "mass_kg": 0.07781891193193298,
+   "visible": true,
+   "bbox": [
+    475.36666049839556,
+    550.0826673973662,
+    -6.3,
+    6.3,
+    731.859208207566,
+    782.2711282952499
+   ]
+  },
+  {
+   "module": "E09 \u00b7 M\u00e1stil fijo: bloqueo de altura",
+   "name": "E09_Muelle_Perno",
+   "label": "Muelle del pasador de altura",
+   "color": "steel",
+   "material": "Acero aleado \u00b7 niquelado",
+   "volume_mm3": 4147.079412257357,
+   "mass_kg": 0.032554573386220254,
+   "visible": true,
+   "bbox": [
+    517.1660067989708,
+    550.7185658822285,
+    -12.500000100000005,
+    12.500000100000003,
+    728.2219014116712,
+    761.4084350911448
+   ]
+  },
+  {
+   "module": "E09 \u00b7 M\u00e1stil fijo: bloqueo de altura",
+   "name": "E09_Pomo_Altura",
+   "label": "Pomo tirador de altura \u00b7 aluminio naranja \u00d846\u00d722",
+   "color": "accent",
+   "material": "Aluminio 6061 \u00b7 anodizado naranja intenso",
+   "volume_mm3": 36561.85530247807,
+   "mass_kg": 0.09871700931669079,
+   "visible": true,
+   "bbox": [
+    534.5666419935817,
+    576.6192008768394,
+    -23.0,
+    23.0,
+    706.8965839643658,
+    757.7337525384501
+   ]
+  },
+  {
+   "module": "E09 \u00b7 M\u00e1stil fijo: bloqueo de altura",
+   "name": "E09_Grip_Pomo",
+   "label": "Grip moleteado del pomo de altura",
+   "color": "accent",
+   "material": "Aluminio 6061 \u00b7 anodizado naranja intenso",
+   "volume_mm3": 2594.3653284722013,
+   "mass_kg": 0.007004786386874943,
+   "visible": true,
+   "bbox": [
+    537.646768912504,
+    574.838112063594,
+    -24.300000100000005,
+    24.300000100000002,
+    707.3599813239872,
+    756.5203551788287
+   ]
+  },
+  {
+   "module": "E09 \u00b7 M\u00e1stil fijo: bloqueo de altura",
+   "name": "E09_Marcas_Altura",
+   "label": "Escala de posiciones de altura en el nodo (4 marcas)",
+   "color": "white",
+   "material": "Vinilo / rotulaci\u00f3n t\u00e9cnica",
+   "volume_mm3": 80.64000000000543,
+   "mass_kg": 9.676800000000651e-05,
+   "visible": true,
+   "bbox": [
+    490.5280650084651,
+    504.3342829911143,
+    25.9999999,
+    38.0000001,
+    749.6695312063157,
+    772.8826020662249
+   ]
+  },
+  {
+   "module": "A31 \u00b7 Poste telesc\u00f3pico de altura",
+   "name": "A31_Poste_Interior",
+   "label": "Poste telesc\u00f3pico de altura \u00b7 aluminio 6061 76\u00d776\u00d75 (9 posiciones \u00d812,8)",
+   "color": "aluminum",
+   "material": "Aluminio 6061-T6 \u00b7 anodizado natural",
+   "volume_mm3": 358589.5560399488,
+   "mass_kg": 0.9681918013078616,
+   "visible": true,
+   "bbox": [
+    385.0910345561914,
+    565.9089654438087,
+    -38.0000001,
+    38.0000001,
+    704.9972374637907,
+    942.1830805342115
+   ]
+  },
+  {
+   "module": "A31 \u00b7 Poste telesc\u00f3pico de altura",
+   "name": "A31_Patines_Poste",
+   "label": "Patines de deslizamiento UHMW del poste (entre taladros)",
+   "color": "uhmw",
+   "material": "UHMW-PE \u00b7 patines de deslizamiento",
+   "volume_mm3": 2399.999999999938,
+   "mass_kg": 0.002255999999999942,
+   "visible": true,
+   "bbox": [
+    396.14821423316386,
+    555.8517857668363,
+    -15.0000001,
+    15.0000001,
+    724.948834452725,
+    923.9635343528461
+   ]
+  },
+  {
+   "module": "A32 \u00b7 Yugo lateral de pala (corona, brazos y 2 barras laterales)",
+   "name": "A32_Bloque_Corona",
+   "label": "Bloque de corona del yugo \u00b7 aluminio 6061-T6 grafito 116\u00d788\u00d730",
+   "color": "alu_graphite",
+   "material": "Aluminio 6061-T6 \u00b7 anodizado grafito",
+   "volume_mm3": 344582.61868741846,
+   "mass_kg": 0.9303730704560298,
+   "visible": true,
+   "bbox": [
+    496.7250091524069,
+    586.2749908475932,
+    -58.00000010000001,
+    58.00000010000001,
+    903.0132073531337,
+    972.7978172439604
+   ]
+  },
+  {
+   "module": "A32 \u00b7 Yugo lateral de pala (corona, brazos y 2 barras laterales)",
+   "name": "A32_Tornillos_Corona",
+   "label": "Tornillos M8 de fijaci\u00f3n de la corona al poste (\u00d72)",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 378.6178341209551,
+   "mass_kg": 0.0029721499978494974,
+   "visible": true,
+   "bbox": [
+    576.6051177665154,
+    584.5022321835453,
+    -34.0000001,
+    34.0000001,
+    908.4593597758403,
+    917.6375631061159
+   ]
+  },
+  {
+   "module": "A32 \u00b7 Yugo lateral de pala (corona, brazos y 2 barras laterales)",
+   "name": "A32_Barra_Lateral_R",
+   "label": "Barra lateral de uni\u00f3n respaldo-acolchado R \u00b7 340\u00d774\u00d710 con rebaje",
+   "color": "graphite_lt",
+   "material": "Acero mecanizado \u00b7 grafito",
+   "volume_mm3": 230830.01630126627,
+   "mass_kg": 1.81201562796494,
+   "visible": true,
+   "bbox": [
+    295.8474099811614,
+    580.9462079710872,
+    120.46160180298445,
+    161.2026877221178,
+    960.1860501031066,
+    1219.1002221790898
+   ]
+  },
+  {
+   "module": "A32 \u00b7 Yugo lateral de pala (corona, brazos y 2 barras laterales)",
+   "name": "A32_Barra_Lateral_L",
+   "label": "Barra lateral de uni\u00f3n respaldo-acolchado L \u00b7 340\u00d774\u00d710 con rebaje",
+   "color": "graphite_lt",
+   "material": "Acero mecanizado \u00b7 grafito",
+   "volume_mm3": 230830.01630126627,
+   "mass_kg": 1.81201562796494,
+   "visible": true,
+   "bbox": [
+    295.8474099811614,
+    580.9462079710872,
+    -161.2026877221178,
+    -120.46160180298445,
+    960.1860501031066,
+    1219.1002221790898
+   ]
+  },
+  {
+   "module": "A32 \u00b7 Yugo lateral de pala (corona, brazos y 2 barras laterales)",
+   "name": "A32_Pata_Brazo_R",
+   "label": "Pata de anclaje del brazo R sobre barra lateral \u00b7 84\u00d746\u00d76",
+   "color": "graphite",
+   "material": "Acero S355 \u00b7 grafito texturizado",
+   "volume_mm3": 21865.486314643287,
+   "mass_kg": 0.1716440675699498,
+   "visible": true,
+   "bbox": [
+    482.31475699382617,
+    562.9184929784215,
+    153.32607761641867,
+    166.90643972279648,
+    959.4613933626146,
+    1036.3021768681842
+   ]
+  },
+  {
+   "module": "A32 \u00b7 Yugo lateral de pala (corona, brazos y 2 barras laterales)",
+   "name": "A32_Pata_Brazo_L",
+   "label": "Pata de anclaje del brazo L sobre barra lateral \u00b7 84\u00d746\u00d76",
+   "color": "graphite",
+   "material": "Acero S355 \u00b7 grafito texturizado",
+   "volume_mm3": 21865.486314643287,
+   "mass_kg": 0.1716440675699498,
+   "visible": true,
+   "bbox": [
+    482.31475699382617,
+    562.9184929784215,
+    -166.90643972279648,
+    -153.32607761641867,
+    959.4613933626146,
+    1036.3021768681842
+   ]
+  },
+  {
+   "module": "A32 \u00b7 Yugo lateral de pala (corona, brazos y 2 barras laterales)",
+   "name": "A32_Brazo_Yugo_R",
+   "label": "Brazo lateral curvo del yugo R \u00b7 tubo \u00d830 (extremo ingleteado a la pata)",
+   "color": "graphite",
+   "material": "Acero S355 \u00b7 grafito texturizado",
+   "volume_mm3": 60689.65668751585,
+   "mass_kg": 0.4764138049969994,
+   "visible": true,
+   "bbox": [
+    514.245815760429,
+    572.5758053982663,
+    163.2054537356126,
+    209.50056670061417,
+    926.9552696068912,
+    1007.2663903153928
+   ]
+  },
+  {
+   "module": "A32 \u00b7 Yugo lateral de pala (corona, brazos y 2 barras laterales)",
+   "name": "A32_Brazo_Yugo_L",
+   "label": "Brazo lateral curvo del yugo L \u00b7 tubo \u00d830 (extremo ingleteado a la pata)",
+   "color": "graphite",
+   "material": "Acero S355 \u00b7 grafito texturizado",
+   "volume_mm3": 60689.64296579342,
+   "mass_kg": 0.4764136972814783,
+   "visible": true,
+   "bbox": [
+    514.245815760428,
+    572.5758053982918,
+    -209.50056670061167,
+    -163.205453735612,
+    926.9552696049496,
+    1007.266390315392
+   ]
+  },
+  {
+   "module": "A32 \u00b7 Yugo lateral de pala (corona, brazos y 2 barras laterales)",
+   "name": "A32_Tornillos_Lateral_R",
+   "label": "Tornillos M8 barra lateral R (pata \u00d72 + respaldo \u00d72)",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 757.2356682419125,
+   "mass_kg": 0.005944299995699013,
+   "visible": true,
+   "bbox": [
+    315.8881942954314,
+    510.79504869946345,
+    133.22714209497957,
+    167.2595291323623,
+    994.38407736421,
+    1163.5368426343916
+   ]
+  },
+  {
+   "module": "A32 \u00b7 Yugo lateral de pala (corona, brazos y 2 barras laterales)",
+   "name": "A32_Tornillos_Lateral_L",
+   "label": "Tornillos M8 barra lateral L (pata \u00d72 + respaldo \u00d72)",
+   "color": "black_oxide",
+   "material": "Acero 8.8 \u00b7 \u00f3xido negro",
+   "volume_mm3": 757.2356682419089,
+   "mass_kg": 0.005944299995698984,
+   "visible": true,
+   "bbox": [
+    315.8881942954314,
+    510.79504869946345,
+    -167.2595291323623,
+    -133.22714209497957,
+    994.38407736421,
+    1163.5368426343916
+   ]
+  },
+  {
+   "module": "A33 \u00b7 Pala acolchada",
+   "name": "A33_Espuma_Y_Piel",
+   "label": "Pala acolchada \u00b7 espuma HR 55 + piel PU (canal esternal 42\u00d712)",
+   "color": "pad",
+   "material": "Espuma HR 55 kg/m\u00b3 + piel PU negra",
+   "volume_mm3": 7023007.579609027,
+   "mass_kg": 1.1236812127374443,
+   "visible": true,
+   "bbox": [
+    296.67607878602104,
+    593.7763203077716,
+    -146.3887529497168,
+    146.38875294971677,
+    968.5143347548653,
+    1241.1492395710145
+   ]
+  },
+  {
+   "module": "A33 \u00b7 Pala acolchada",
+   "name": "A33_Canal_Esternal",
+   "label": "Fondo del canal de descarga esternal",
+   "color": "pad_seam",
+   "material": "Piel PU \u00b7 fondo de canal",
+   "volume_mm3": 16967.859512456205,
+   "mass_kg": 0.005090357853736861,
+   "visible": true,
+   "bbox": [
+    367.70244467140515,
+    568.257892108198,
+    -16.500000100000005,
+    16.500000100000005,
+    1043.220366201213,
+    1217.929369215153
+   ]
+  },
+  {
+   "module": "A33 \u00b7 Pala acolchada",
+   "name": "A33_Respaldo_Pala",
+   "label": "Respaldo r\u00edgido de pala \u00b7 aluminio 6061-T6 8 mm anodizado negro (mismo ancho que la pala)",
+   "color": "alu_dark",
+   "material": "Aluminio 6061-T6 \u00b7 anodizado negro",
+   "volume_mm3": 687421.2463760099,
+   "mass_kg": 1.8560373652152267,
+   "visible": true,
+   "bbox": [
+    294.44644487498795,
+    542.7114021386448,
+    -146.68505332442652,
+    146.68505332442652,
+    965.1008942290451,
+    1182.3895784057709
+   ]
+  },
+  {
+   "module": "E08 \u00b7 Torniller\u00eda y rotulaci\u00f3n",
+   "name": "E08_Marca_Larguero_L",
+   "label": "Marca \u00abLR-60\u00bb \u00b7 larguero lado L",
+   "color": "white",
+   "material": "Vinilo / rotulaci\u00f3n t\u00e9cnica",
+   "volume_mm3": 17961.41302022748,
+   "mass_kg": 0.021553695624272975,
+   "visible": true,
+   "bbox": [
+    272.2250091524069,
+    440.4473341379215,
+    -253.0000001,
+    -250.5999999,
+    517.5075470160765,
+    748.842574358409
+   ]
+  },
+  {
+   "module": "E08 \u00b7 Torniller\u00eda y rotulaci\u00f3n",
+   "name": "E08_Barra_Acento_L",
+   "label": "Barra de acento naranja \u00b7 larguero L",
+   "color": "accent",
+   "material": "Aluminio 6061 \u00b7 anodizado naranja intenso",
+   "volume_mm3": 2406.0955588417737,
+   "mass_kg": 0.006496458008872789,
+   "visible": true,
+   "bbox": [
+    253.05513617132914,
+    312.82050817568893,
+    -253.00000010000002,
+    -250.5999999,
+    482.9646070760522,
+    525.160759698759
+   ]
+  },
+  {
+   "module": "E08 \u00b7 Torniller\u00eda y rotulaci\u00f3n",
+   "name": "E08_Marca_Larguero_R",
+   "label": "Marca \u00abLR-60\u00bb \u00b7 larguero lado R",
+   "color": "white",
+   "material": "Vinilo / rotulaci\u00f3n t\u00e9cnica",
+   "volume_mm3": 17961.413020227483,
+   "mass_kg": 0.021553695624272978,
+   "visible": true,
+   "bbox": [
+    272.42831020909654,
+    440.6506351946111,
+    250.5999999,
+    253.0000001,
+    513.894812205906,
+    745.2292884713595
+   ]
+  },
+  {
+   "module": "E08 \u00b7 Torniller\u00eda y rotulaci\u00f3n",
+   "name": "E08_Barra_Acento_R",
+   "label": "Barra de acento naranja \u00b7 larguero R",
+   "color": "accent",
+   "material": "Aluminio 6061 \u00b7 anodizado naranja intenso",
+   "volume_mm3": 2406.095558841749,
+   "mass_kg": 0.006496458008872723,
+   "visible": true,
+   "bbox": [
+    400.0551361713292,
+    459.820508175689,
+    250.5999999,
+    253.00000010000002,
+    737.576075788677,
+    779.7722284113837
+   ]
+  },
+  {
+   "module": "E08 \u00b7 Torniller\u00eda y rotulaci\u00f3n",
+   "name": "E08_Rotulo_Base_L",
+   "label": "Rotulaci\u00f3n \u00abLINEAR ROW \u00b7 250 kg\u00bb \u00b7 viga base lateral L",
+   "color": "white",
+   "material": "Vinilo / rotulaci\u00f3n t\u00e9cnica",
+   "volume_mm3": 7423.209477970017,
+   "mass_kg": 0.00890785137356402,
+   "visible": true,
+   "bbox": [
+    871.9999999,
+    1259.0464997246247,
+    -252.4000001,
+    -250.5999999,
+    141.24324314324326,
+    175.92792802792792
+   ]
+  },
+  {
+   "module": "E08 \u00b7 Torniller\u00eda y rotulaci\u00f3n",
+   "name": "E08_Rotulo_Base_R",
+   "label": "Rotulaci\u00f3n \u00abLINEAR ROW \u00b7 250 kg\u00bb \u00b7 viga base lateral R",
+   "color": "white",
+   "material": "Vinilo / rotulaci\u00f3n t\u00e9cnica",
+   "volume_mm3": 7423.209477970034,
+   "mass_kg": 0.00890785137356404,
+   "visible": true,
+   "bbox": [
+    802.9535002753754,
+    1190.0000001,
+    250.5999999,
+    252.4000001,
+    141.24324314324326,
+    175.92792802792792
+   ]
+  },
+  {
+   "module": "E08 \u00b7 Torniller\u00eda y rotulaci\u00f3n",
+   "name": "E08_Marca_Cartela_L",
+   "label": "Marca \u00abLR-60\u00bb \u00b7 cartela lateral L",
+   "color": "white",
+   "material": "Vinilo / rotulaci\u00f3n t\u00e9cnica",
+   "volume_mm3": 1894.3677794771231,
+   "mass_kg": 0.0022732413353725475,
+   "visible": true,
+   "bbox": [
+    449.9999999,
+    541.518018118018,
+    -258.5000001,
+    -256.69999989999997,
+    214.4954953954955,
+    239.5045046045045
+   ]
+  },
+  {
+   "module": "E08 \u00b7 Torniller\u00eda y rotulaci\u00f3n",
+   "name": "E08_Marca_Cartela_R",
+   "label": "Marca \u00abLR-60\u00bb \u00b7 cartela lateral R",
+   "color": "white",
+   "material": "Vinilo / rotulaci\u00f3n t\u00e9cnica",
+   "volume_mm3": 1894.3677794771208,
+   "mass_kg": 0.002273241335372545,
+   "visible": true,
+   "bbox": [
+    498.481981881982,
+    590.0000001,
+    256.69999989999997,
+    258.5000001,
+    214.4954953954955,
+    239.5045046045045
+   ]
+  }
+ ],
+ "palette": {
+  "frame": [
+   [
+    0.11,
+    0.12,
+    0.14
+   ],
+   [
+    0.38,
+    0.38,
+    0.42
+   ],
+   0.35,
+   7.85e-06,
+   "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)"
+  ],
+  "frame_edge": [
+   [
+    0.145,
+    0.16,
+    0.185
+   ],
+   [
+    0.42,
+    0.42,
+    0.46
+   ],
+   0.4,
+   7.85e-06,
+   "Acero S355 \u00b7 pintura epoxi negra"
+  ],
+  "graphite": [
+   [
+    0.175,
+    0.19,
+    0.215
+   ],
+   [
+    0.48,
+    0.49,
+    0.53
+   ],
+   0.45,
+   7.85e-06,
+   "Acero S355 \u00b7 grafito texturizado"
+  ],
+  "graphite_lt": [
+   [
+    0.25,
+    0.27,
+    0.305
+   ],
+   [
+    0.55,
+    0.57,
+    0.62
+   ],
+   0.5,
+   7.85e-06,
+   "Acero mecanizado \u00b7 grafito"
+  ],
+  "steel": [
+   [
+    0.66,
+    0.69,
+    0.73
+   ],
+   [
+    0.95,
+    0.95,
+    0.98
+   ],
+   0.8,
+   7.85e-06,
+   "Acero aleado \u00b7 niquelado"
+  ],
+  "stainless": [
+   [
+    0.74,
+    0.76,
+    0.79
+   ],
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.85,
+   7.9e-06,
+   "Acero inoxidable 304 \u00b7 cepillado"
+  ],
+  "stainless_kn": [
+   [
+    0.64,
+    0.66,
+    0.7
+   ],
+   [
+    0.95,
+    0.95,
+    0.98
+   ],
+   0.72,
+   7.9e-06,
+   "Acero inoxidable 304 \u00b7 moleteado"
+  ],
+  "chrome": [
+   [
+    0.82,
+    0.85,
+    0.89
+   ],
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.95,
+   7.85e-06,
+   "Eje 42CrMo4 \u00b7 cromado duro"
+  ],
+  "black_oxide": [
+   [
+    0.055,
+    0.058,
+    0.065
+   ],
+   [
+    0.45,
+    0.45,
+    0.48
+   ],
+   0.55,
+   7.85e-06,
+   "Acero 8.8 \u00b7 \u00f3xido negro"
+  ],
+  "bolt": [
+   [
+    0.55,
+    0.57,
+    0.61
+   ],
+   [
+    0.85,
+    0.85,
+    0.9
+   ],
+   0.75,
+   7.85e-06,
+   "Acero inox A4-70 \u00b7 torniller\u00eda"
+  ],
+  "aluminum": [
+   [
+    0.72,
+    0.74,
+    0.77
+   ],
+   [
+    0.85,
+    0.86,
+    0.9
+   ],
+   0.7,
+   2.7e-06,
+   "Aluminio 6061-T6 \u00b7 anodizado natural"
+  ],
+  "alu_dark": [
+   [
+    0.22,
+    0.24,
+    0.27
+   ],
+   [
+    0.55,
+    0.57,
+    0.62
+   ],
+   0.6,
+   2.7e-06,
+   "Aluminio 6061-T6 \u00b7 anodizado negro"
+  ],
+  "bronze": [
+   [
+    0.66,
+    0.48,
+    0.25
+   ],
+   [
+    0.95,
+    0.8,
+    0.52
+   ],
+   0.78,
+   2.7e-06,
+   "Aluminio 5052 \u00b7 anodizado bronce titanio"
+  ],
+  "bronze_dk": [
+   [
+    0.46,
+    0.33,
+    0.175
+   ],
+   [
+    0.84,
+    0.66,
+    0.38
+   ],
+   0.68,
+   2.7e-06,
+   "Aluminio 5052 \u00b7 anodizado bronce oscuro"
+  ],
+  "pad": [
+   [
+    0.078,
+    0.075,
+    0.08
+   ],
+   [
+    0.26,
+    0.26,
+    0.29
+   ],
+   0.22,
+   1.6e-07,
+   "Espuma HR 55 kg/m\u00b3 + piel PU negra"
+  ],
+  "pad_seam": [
+   [
+    0.205,
+    0.195,
+    0.2
+   ],
+   [
+    0.3,
+    0.3,
+    0.32
+   ],
+   0.25,
+   3e-07,
+   "Piel PU \u00b7 fondo de canal"
+  ],
+  "rubber": [
+   [
+    0.042,
+    0.042,
+    0.047
+   ],
+   [
+    0.18,
+    0.18,
+    0.2
+   ],
+   0.2,
+   1.15e-06,
+   "Caucho EPDM 70 Shore A"
+  ],
+  "spring": [
+   [
+    0.86,
+    0.3,
+    0.045
+   ],
+   [
+    0.8,
+    0.55,
+    0.3
+   ],
+   0.45,
+   7.85e-06,
+   "Resorte SiCr \u00d84.2 \u00b7 epoxi naranja"
+  ],
+  "pu_orange": [
+   [
+    0.93,
+    0.36,
+    0.035
+   ],
+   [
+    0.5,
+    0.42,
+    0.3
+   ],
+   0.3,
+   1.2e-06,
+   "Poliuretano 92 Shore A \u00b7 naranja"
+  ],
+  "pu_red": [
+   [
+    0.8,
+    0.075,
+    0.03
+   ],
+   [
+    0.5,
+    0.3,
+    0.28
+   ],
+   0.35,
+   1.2e-06,
+   "Poliuretano 60 Shore D \u00b7 rojo"
+  ],
+  "accent": [
+   [
+    0.92,
+    0.24,
+    0.035
+   ],
+   [
+    0.85,
+    0.62,
+    0.42
+   ],
+   0.6,
+   2.7e-06,
+   "Aluminio 6061 \u00b7 anodizado naranja intenso"
+  ],
+  "uhmw": [
+   [
+    0.78,
+    0.76,
+    0.69
+   ],
+   [
+    0.3,
+    0.3,
+    0.28
+   ],
+   0.3,
+   9.4e-07,
+   "UHMW-PE \u00b7 patines de deslizamiento"
+  ],
+  "plate": [
+   [
+    0.042,
+    0.042,
+    0.048
+   ],
+   [
+    0.2,
+    0.2,
+    0.22
+   ],
+   0.22,
+   1.15e-06,
+   "Disco bumper 20 kg \u00b7 caucho + n\u00facleo acero"
+  ],
+  "white": [
+   [
+    0.88,
+    0.88,
+    0.87
+   ],
+   [
+    0.65,
+    0.65,
+    0.65
+   ],
+   0.35,
+   1.2e-06,
+   "Vinilo / rotulaci\u00f3n t\u00e9cnica"
+  ],
+  "alu_graphite": [
+   [
+    0.155,
+    0.17,
+    0.195
+   ],
+   [
+    0.48,
+    0.49,
+    0.53
+   ],
+   0.45,
+   2.7e-06,
+   "Aluminio 6061-T6 \u00b7 anodizado grafito"
+  ],
+  "alu_graphite_lt": [
+   [
+    0.24,
+    0.26,
+    0.295
+   ],
+   [
+    0.54,
+    0.56,
+    0.61
+   ],
+   0.5,
+   2.7e-06,
+   "Aluminio 6061-T6 \u00b7 mecanizado grafito"
+  ]
+ }
+}

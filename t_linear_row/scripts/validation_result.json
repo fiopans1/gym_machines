@@ -1,0 +1,106 @@
+{
+ "envelope_mm": {
+  "xmin": -195.81,
+  "xmax": 1458.19,
+  "ymin": -550.0,
+  "ymax": 550.0,
+  "zmin": -0.0,
+  "zmax": 1241.15,
+  "length": 1654.0,
+  "width": 1100.0,
+  "height": 1241.15
+ },
+ "n_objects": 346,
+ "n_features": 162,
+ "expressions": {
+  "car360": [
+   180.0,
+   0.0,
+   311.769
+  ],
+  "pad_m120": [
+   -60.0,
+   0.0,
+   -103.923
+  ]
+ },
+ "expressions_ok": true,
+ "A30_internal": [],
+ "A30_pad_vs_support": [],
+ "A20_vs_A00": {},
+ "A20_vs_A30": {},
+ "A30_vs_A00": {},
+ "pin_alignment": [
+  {
+   "pad_set": -120,
+   "hole_index": -6,
+   "hole_s_nominal": 1032,
+   "inside_post": true,
+   "aligned_s": 912
+  },
+  {
+   "pad_set": -100,
+   "hole_index": -5,
+   "hole_s_nominal": 1012,
+   "inside_post": true,
+   "aligned_s": 912
+  },
+  {
+   "pad_set": -80,
+   "hole_index": -4,
+   "hole_s_nominal": 992,
+   "inside_post": true,
+   "aligned_s": 912
+  },
+  {
+   "pad_set": -60,
+   "hole_index": -3,
+   "hole_s_nominal": 972,
+   "inside_post": true,
+   "aligned_s": 912
+  },
+  {
+   "pad_set": -40,
+   "hole_index": -2,
+   "hole_s_nominal": 952,
+   "inside_post": true,
+   "aligned_s": 912
+  },
+  {
+   "pad_set": -20,
+   "hole_index": -1,
+   "hole_s_nominal": 932,
+   "inside_post": true,
+   "aligned_s": 912
+  },
+  {
+   "pad_set": 0,
+   "hole_index": 0,
+   "hole_s_nominal": 912,
+   "inside_post": true,
+   "aligned_s": 912
+  },
+  {
+   "pad_set": 20,
+   "hole_index": 1,
+   "hole_s_nominal": 892,
+   "inside_post": true,
+   "aligned_s": 912
+  },
+  {
+   "pad_set": 40,
+   "hole_index": 2,
+   "hole_s_nominal": 872,
+   "inside_post": true,
+   "aligned_s": 912
+  }
+ ],
+ "envelope_car360_pad40": {
+  "xmin": -105.0,
+  "xmax": 1458.2,
+  "ymin": -550.0,
+  "ymax": 550.0,
+  "zmin": -0.0,
+  "zmax": 1275.8
+ }
+}

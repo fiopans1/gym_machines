@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# FreeCAD backups / temporales
+*.FCBak
+*~
+*.lock
+
+# Renders intermedios (se regeneran con scripts/gui_render_all.py)
+t_linear_row/entrega/img/raw/
