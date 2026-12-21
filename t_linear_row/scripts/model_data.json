@@ -11,11 +11,10 @@
   "z_top_frame": 820.0,
   "z_foot_top": 20.0,
   "top_cross_s0": 896.0,
-  "top_cross_s1": 946.0,
-  "top_cross_y0": 72.0,
-  "hub_s0": 884.0,
-  "hub_s1": 938.0,
-  "hub_bore": 78.0,
+  "top_cross_s1": 938.0,
+  "top_cross_y0": 45.0,
+  "sleeve_s0": 888.0,
+  "sleeve_s1": 938.0,
   "beam_y": 225.0,
   "beam_w": 50.0,
   "beam_h": 100.0,
@@ -23,7 +22,7 @@
   "shaft_y": 105.0,
   "shaft_r": 20.0,
   "shaft_s0": 50.0,
-  "shaft_s1": 913.0,
+  "shaft_s1": 896.0,
   "s_c_rest": 420.0,
   "stroke": 360.0,
   "box_half_s": 100.0,
@@ -99,20 +98,20 @@
    "width": 1100.0,
    "height": 1241.1492396710146
   },
-  "machine_mass_kg": 118.73299002952665,
+  "machine_mass_kg": 111.97240557498432,
   "demo_plate_mass_kg": 10.532709518912704,
   "module_mass_kg": {
-   "E01 \u00b7 Chasis inclinado 100\u00d750\u00d73": 17.205553682375765,
-   "E04 \u00b7 Gu\u00edas lineales \u00d840": 20.78919890326415,
+   "E01 \u00b7 Chasis inclinado 100\u00d750\u00d73": 15.000067977105864,
+   "E04 \u00b7 Gu\u00edas lineales \u00d840": 19.905153343530827,
    "E05 \u00b7 Resortes y topes": 2.1049161505339935,
-   "E03 \u00b7 Vigas base laterales y cartelas": 23.02421648051893,
+   "E03 \u00b7 Vigas base laterales y cartelas": 19.353163290979822,
    "E02 \u00b7 Base, patas y anclajes": 12.092642332328936,
    "E06 \u00b7 Soporte de la bancada": 6.9232052192439975,
    "E07 \u00b7 Reposapi\u00e9s (placas antideslizantes)": 9.17112987013958,
    "A21 \u00b7 Cuerpo del carrito": 5.385168022445202,
    "A22 \u00b7 Sistema de asas (3 pares)": 8.616412591743732,
    "A23 \u00b7 Cuerno de carga central": 3.571527803076893,
-   "E09 \u00b7 M\u00e1stil fijo: bloqueo de altura": 0.3063485483232076,
+   "E09 \u00b7 M\u00e1stil fijo: bloqueo de altura": 0.30634854832320646,
    "A31 \u00b7 Poste telesc\u00f3pico de altura": 0.9681918013078616,
    "A32 \u00b7 Yugo lateral de pala (corona, brazos y 2 barras laterales)": 5.594760046271705,
    "A33 \u00b7 Pala acolchada": 2.9797185779526707
@@ -172,17 +171,17 @@
   {
    "module": "E01 \u00b7 Chasis inclinado 100\u00d750\u00d73",
    "name": "E01_Travesano_Superior_L",
-   "label": "Semi-travesa\u00f1o superior L \u00b7 RHS 100\u00d750\u00d73 con paso de eje \u00d842,5",
+   "label": "Semi-travesa\u00f1o superior L \u00b7 RHS 100\u00d750\u00d73",
    "color": "frame",
    "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
-   "volume_mm3": 93766.32600409276,
-   "mass_kg": 0.7360656591321281,
+   "volume_mm3": 116389.06760766477,
+   "mass_kg": 0.9136541807201684,
    "visible": true,
    "bbox": [
     405.4307805183469,
-    515.5692194816531,
+    511.5692194816532,
     -200.0000001,
-    -71.9999999,
+    -44.99999989999999,
     751.6908124984259,
     820.0000001
    ]
@@ -190,16 +189,16 @@
   {
    "module": "E01 \u00b7 Chasis inclinado 100\u00d750\u00d73",
    "name": "E01_Travesano_Superior_R",
-   "label": "Semi-travesa\u00f1o superior R \u00b7 RHS 100\u00d750\u00d73 con paso de eje \u00d842,5",
+   "label": "Semi-travesa\u00f1o superior R \u00b7 RHS 100\u00d750\u00d73",
    "color": "frame",
    "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
-   "volume_mm3": 93766.41439011868,
-   "mass_kg": 0.7360663529624315,
+   "volume_mm3": 116389.06760766477,
+   "mass_kg": 0.9136541807201684,
    "visible": true,
    "bbox": [
     405.4307805183469,
-    515.5692194816531,
-    71.9999999,
+    511.5692194816532,
+    44.99999989999999,
     200.0000001,
     751.6908124984259,
     820.0000001
@@ -207,20 +206,20 @@
   },
   {
    "module": "E01 \u00b7 Chasis inclinado 100\u00d750\u00d73",
-   "name": "E01_Nodo_Central_Mastil",
-   "label": "Nodo central gu\u00eda del m\u00e1stil \u00b7 bloque 144\u00d7100\u00d754 con alojamiento 78\u00d778",
+   "name": "E01_Camisa_Guia",
+   "label": "Camisa gu\u00eda del poste \u00b7 RHS 90\u00d790\u00d75 (50 mm, alojamiento pasante 80\u00d780)",
    "color": "frame",
    "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
-   "volume_mm3": 410889.9612009462,
-   "mass_kg": 3.225486195427427,
+   "volume_mm3": 84690.97335181522,
+   "mass_kg": 0.6648241408117495,
    "visible": true,
    "bbox": [
-    399.79680592213145,
-    511.2031940778687,
-    -72.00000010000001,
-    72.00000010000001,
-    741.664533056797,
-    820.0000001000001
+    405.7609075372692,
+    507.23909246273104,
+    -45.00000010000001,
+    45.00000010000001,
+    747.2626092681503,
+    834.0997780422346
    ]
   },
   {
@@ -244,55 +243,55 @@
   {
    "module": "E04 \u00b7 Gu\u00edas lineales \u00d840",
    "name": "E04_Eje_L",
-   "label": "Eje gu\u00eda L \u00b7 \u00d840\u00d7863 cromado",
+   "label": "Eje gu\u00eda L \u00b7 \u00d840\u00d7846 cromado",
    "color": "chrome",
    "material": "Eje 42CrMo4 \u00b7 cromado duro",
-   "volume_mm3": 1084202.1092638436,
-   "mass_kg": 8.510986557721171,
+   "volume_mm3": 1062839.279219433,
+   "mass_kg": 8.343288341872547,
    "visible": true,
    "bbox": [
     8.429491924311233,
-    473.07050807568896,
+    464.57050807568896,
     -125.0,
     -85.0,
     34.05127018922193,
-    799.9311936551925
+    785.208761790857
    ]
   },
   {
    "module": "E04 \u00b7 Gu\u00edas lineales \u00d840",
    "name": "E04_Eje_R",
-   "label": "Eje gu\u00eda R \u00b7 \u00d840\u00d7863 cromado",
+   "label": "Eje gu\u00eda R \u00b7 \u00d840\u00d7846 cromado",
    "color": "chrome",
    "material": "Eje 42CrMo4 \u00b7 cromado duro",
-   "volume_mm3": 1084202.1092638436,
-   "mass_kg": 8.510986557721171,
+   "volume_mm3": 1062839.279219433,
+   "mass_kg": 8.343288341872547,
    "visible": true,
    "bbox": [
     8.429491924311233,
-    473.07050807568896,
+    464.57050807568896,
     85.0,
     125.0,
     34.05127018922193,
-    799.9311936551925
+    785.208761790857
    ]
   },
   {
    "module": "E04 \u00b7 Gu\u00edas lineales \u00d840",
    "name": "E04_Collares_Ejes",
-   "label": "Collares de eje (\u00d74: 2 fijaci\u00f3n inferior + 2 retenci\u00f3n superior) con prisioneros M8 (\u00d72)",
+   "label": "Collares de fijaci\u00f3n de ejes (\u00d72) con prisioneros M8 (\u00d72)",
    "color": "black_oxide",
    "material": "Acero 8.8 \u00b7 \u00f3xido negro",
-   "volume_mm3": 180813.37424481637,
-   "mass_kg": 1.4193849878218083,
+   "volume_mm3": 110921.76557780027,
+   "mass_kg": 0.870735859785732,
    "visible": true,
    "bbox": [
     2.287187078897972,
-    491.71281292110217,
+    71.71281292110206,
     -144.20000009999998,
     144.20000009999998,
     35.961524227066306,
-    819.671574711959
+    92.2102355330306
    ]
   },
   {
@@ -405,38 +404,20 @@
   },
   {
    "module": "E03 \u00b7 Vigas base laterales y cartelas",
-   "name": "E03_Travesano_Trasero",
-   "label": "Travesa\u00f1o trasero inferior del chasis \u00b7 RHS 100\u00d750\u00d73",
+   "name": "E03_Refuerzos_Diagonales",
+   "label": "Refuerzos diagonales (\u00d72) \u00b7 RHS 50\u00d750\u00d73 entre larguero y viga base",
    "color": "frame",
    "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
-   "volume_mm3": 345600.00000000023,
-   "mass_kg": 2.7129600000000016,
+   "volume_mm3": 485944.31216062815,
+   "mass_kg": 3.814662850460931,
    "visible": true,
    "bbox": [
-    74.1987297107781,
-    185.80127028922195,
-    -200.0000001,
-    200.0000001,
-    178.51596978934307,
-    271.81724017856504
-   ]
-  },
-  {
-   "module": "E03 \u00b7 Vigas base laterales y cartelas",
-   "name": "E03_Cartelas_Laterales",
-   "label": "Cartelas laterales caladas (\u00d72) \u00b7 6 mm con ventana",
-   "color": "frame",
-   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
-   "volume_mm3": 607994.4000000048,
-   "mass_kg": 4.772756040000037,
-   "visible": true,
-   "bbox": [
-    166.3,
-    724.0,
-    -256.0,
-    256.0,
-    214.0,
-    436.0
+    293.4956425705016,
+    730.1186172053791,
+    -250.0000001,
+    250.0000001,
+    213.99999989999998,
+    451.65063519461097
    ]
   },
   {
@@ -1007,12 +988,12 @@
    "mass_kg": 0.0972580536883636,
    "visible": true,
    "bbox": [
-    488.80127018922207,
-    532.3179306876175,
+    484.47114317029985,
+    527.9878036686953,
     -21.0,
     21.0,
-    733.6286347719347,
-    783.0017017308812
+    736.1286347719347,
+    785.5017017308812
    ]
   },
   {
@@ -1025,12 +1006,12 @@
    "mass_kg": 0.07781891193193298,
    "visible": true,
    "bbox": [
-    475.36666049839556,
-    550.0826673973662,
+    471.03653347947335,
+    545.752540378444,
     -6.3,
     6.3,
-    731.859208207566,
-    782.2711282952499
+    734.359208207566,
+    784.7711282952499
    ]
   },
   {
@@ -1039,16 +1020,16 @@
    "label": "Muelle del pasador de altura",
    "color": "steel",
    "material": "Acero aleado \u00b7 niquelado",
-   "volume_mm3": 4147.079412257357,
-   "mass_kg": 0.032554573386220254,
+   "volume_mm3": 4147.0794122572115,
+   "mass_kg": 0.03255457338621911,
    "visible": true,
    "bbox": [
-    517.1660067989708,
-    550.7185658822285,
+    512.8358797800486,
+    546.3884388633063,
     -12.500000100000005,
     12.500000100000003,
-    728.2219014116712,
-    761.4084350911448
+    730.7219014116712,
+    763.9084350911446
    ]
   },
   {
@@ -1061,12 +1042,12 @@
    "mass_kg": 0.09871700931669079,
    "visible": true,
    "bbox": [
-    534.5666419935817,
-    576.6192008768394,
+    530.2365149746595,
+    572.2890738579172,
     -23.0,
     23.0,
-    706.8965839643658,
-    757.7337525384501
+    709.3965839643658,
+    760.2337525384501
    ]
   },
   {

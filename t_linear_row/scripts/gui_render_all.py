@@ -72,19 +72,29 @@ render("side_loaded", (0, -1, 0), 2800, 1800)
 set_pose(0, 0, False)
 
 # ---------------- stroke animation frames (fixed framing) ----------------
-# Camera framing is fixed at rest; after every pose change fitAll() is called again (keeping the same
-# orientation) so the near/far clip planes are refreshed — otherwise the first grab after a pose change
-# can be clipped by Coin3D. The scene bounding box is pose-independent, so framing stays constant.
+# Coin3D auto-clipping can occasionally return a clip-corrupted grab after a pose/camera change;
+# each frame is therefore verified by file size (> 45 kB = complete scene) and re-rendered if needed.
 set_pose(0, 0, False)
 v.setCameraOrientation(rot_look((-1.15, -1.10, 0.62)))
 v.fitAll()
 Gui.updateGui(); Gui.updateGui()
 for i, car in enumerate(range(0, 361, 30)):
-    sh.set("B20", str(car)); doc.recompute(); Gui.updateGui()
-    v.setCameraOrientation(rot_look((-1.15, -1.10, 0.62)))
-    v.fitAll(); Gui.updateGui()
-    v.saveImage(os.path.join(RAW, "frame_%02d.png" % i), 1000, 760, "White")
-    print("frame", i, "car", car, "A20", doc.getObject("A20_Carrito_Movil").Placement.Base)
+    p = os.path.join(RAW, "frame_%02d.png" % i)
+    tries = 0
+    while True:
+        sh.set("B20", str(car)); sh.set("B21", "0"); doc.recompute(); Gui.updateGui()
+        v.setCameraOrientation(rot_look((-1.15, -1.10, 0.62)))
+        v.fitAll(); Gui.updateGui()
+        v.saveImage(p, 1000, 760, "White")
+        tries += 1
+        if os.path.exists(p) and os.path.getsize(p) >= 45000:
+            break
+        if tries >= 8:
+            break
+        Gui.updateGui(); v.saveImage(p, 1000, 760, "White")
+        if os.path.exists(p) and os.path.getsize(p) >= 45000:
+            break
+    print("frame", i, "car", car, "tries", tries, "bytes", os.path.getsize(p))
 print("stroke frames rendered")
 
 # ---------------- pose comparison images with labels data ----------------

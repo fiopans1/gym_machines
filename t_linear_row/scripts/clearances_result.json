@@ -1,9 +1,9 @@
 {
- "pad(-120) backplate-hub": 46.57,
- "pad(-120) foam-crossbeam": 46.74,
- "pad(-120) crown-hub": 8.0,
- "pad(-120) arm-crossbeam": 12.36,
- "pad(-120) crown-knob": 61.94,
+ "pad(-120) backplate-sleeve": 50.05,
+ "pad(-120) foam-crossbeam": 53.62,
+ "pad(-120) crown-sleeve": 8.04,
+ "pad(-120) arm-crossbeam": 20.36,
+ "pad(-120) crown-knob": 57.1,
  "car360 pad(-120) bar-arch": 13.14,
  "car360 pad(-120) foam-arch": 30.2,
  "car360 pad(-100) bar-arch": 25.07,
@@ -15,8 +15,12 @@
  "post-backplate": 41.81,
  "crown-backplate": 8.63,
  "bar-backplate": 0.12,
- "post-hub": 1.0,
- "pad0 foam-hub": 173.66,
- "pad(-40) armL-crossbeamL": 92.36,
- "car360 carriage-hub": 4.0
+ "post-sleeve": 2.0,
+ "pad0 foam-sleeve": 175.92,
+ "pad(-40) armL-crossbeamL": 100.36,
+ "car360 carriage-sleeve": 8.0,
+ "pad(-120) post-sleeve": 2.0,
+ "car0 handles-brace": 123.2,
+ "car360 handles-brace": 233.22,
+ "car0 carriage-brace": 35.0
 }

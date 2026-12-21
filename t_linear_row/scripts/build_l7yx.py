@@ -31,11 +31,11 @@ P = dict(
     # ladder
     s_beam_build0=-20.0, s_beam_build1=1040.0, s_top_cut=946.0,
     z_top_frame=820.0, z_foot_top=20.0,
-    top_cross_s0=896.0, top_cross_s1=946.0, top_cross_y0=72.0,
-    hub_s0=884.0, hub_s1=938.0, hub_bore=78.0,
+    top_cross_s0=896.0, top_cross_s1=938.0, top_cross_y0=45.0,
+    sleeve_s0=888.0, sleeve_s1=938.0,
     beam_y=225.0, beam_w=50.0, beam_h=100.0, beam_t=3.0,
     # guide system / carriage
-    shaft_y=105.0, shaft_r=20.0, shaft_s0=50.0, shaft_s1=913.0,
+    shaft_y=105.0, shaft_r=20.0, shaft_s0=50.0, shaft_s1=896.0,
     s_c_rest=420.0, stroke=360.0, box_half_s=100.0,
     box_m0=-65.0, box_m1=65.0, box_half_y=165.0,
     lower_cross_s=50.0, upper_cross_s=950.0,
@@ -305,7 +305,7 @@ def build_ladder():
         beam = beam.cut(make_box(-3000, 3000, -2000, 2000, P["z_top_frame"], 4000))
         add(E01, f"E01_Larguero_{side}", f"Larguero inclinado {side} · RHS 100×50×3", beam, "frame")
 
-    # top crossbeam: two RHS halves + central guide hub (the telescopic post slides through the hub bore)
+    # top crossbeam: two simple RHS 100x50x3 halves (no bores) welded to a square guide sleeve (RHS 90x90x5)
     wedge = make_box(-3000, 3000, -2000, 2000, P["z_top_frame"], 4000)
     s0, s1 = P["top_cross_s0"], P["top_cross_s1"]
     yh = P["top_cross_y0"]
@@ -317,25 +317,18 @@ def build_ladder():
             outer = outer.makeFillet(2.0, ledges)
         except Exception:
             pass
-        half = rxf(outer.cut(inner))
-        # clearance bores in the rear wall for the guide shafts (shafts end inside the hollow crossbeam)
-        for ys in (-P["shaft_y"], P["shaft_y"]):
-            p_a, p_b = rp(s0 - 4.0, 0.0, ys), rp(s0 + 8.0, 0.0, ys)
-            half = half.cut(make_cyl(p_a, p_b, P["shaft_r"] + 1.25, segs=48))
-        half = half.cut(wedge)
-        add(E01, f"E01_Travesano_Superior_{side_tag}", f"Semi-travesaño superior {side_tag} · RHS 100×50×3 con paso de eje Ø42,5", half, "frame")
-    # central guide hub: block 54(s) x 100(m) x 144(Y) with a 78x78 through bore for the sliding post
-    h0, h1 = P["hub_s0"], P["hub_s1"]
-    hb = P["hub_bore"] / 2.0
-    hub_o = Part.makeBox(h1 - h0, 100.0, 144.0); hub_o.translate(Vector(h0, -50.0, -72.0))
+        half = rxf(outer.cut(inner)).cut(wedge)
+        add(E01, f"E01_Travesano_Superior_{side_tag}", f"Semi-travesaño superior {side_tag} · RHS 100×50×3", half, "frame")
+    # fixed guide sleeve: stock square tube RHS 90x90x5, through-bored 80x80, welded between the two halves
+    sl0, sl1 = P["sleeve_s0"], P["sleeve_s1"]
+    slv_o = Part.makeBox(sl1 - sl0, 90.0, 90.0); slv_o.translate(Vector(sl0, -45.0, -45.0))
     try:
-        ledges = [e for e in hub_o.Edges if abs(e.tangentAt(e.FirstParameter).z) > 0.9]
-        hub_o = hub_o.makeFillet(3.0, ledges)
+        ledges = [e for e in slv_o.Edges if abs(e.tangentAt(e.FirstParameter).z) > 0.9]
+        slv_o = slv_o.makeFillet(2.0, ledges)
     except Exception:
         pass
-    hub_i = Part.makeBox((h1 - h0) + 20.0, 2.0 * hb, 2.0 * hb); hub_i.translate(Vector(h0 - 10.0, -hb, -hb))
-    hub = rxf(hub_o.cut(hub_i)).cut(wedge)
-    add(E01, "E01_Nodo_Central_Mastil", "Nodo central guía del mástil · bloque 144×100×54 con alojamiento 78×78", hub, "frame")
+    slv_i = Part.makeBox((sl1 - sl0) + 20.0, 80.0, 80.0); slv_i.translate(Vector(sl0 - 10.0, -40.0, -40.0))
+    add(E01, "E01_Camisa_Guia", f"Camisa guía del poste · RHS 90×90×5 ({int(sl1 - sl0)} mm, alojamiento pasante 80×80)", rxf(slv_o.cut(slv_i)), "frame")
 
 
 # ============================================================================
@@ -358,13 +351,12 @@ def build_shafts_and_springs():
         except Exception:
             pass
         add(E04, f"E04_Eje_{side}", f"Eje guía {side} · Ø40×{int(P['shaft_s1']-P['shaft_s0'])} cromado", shaft, "chrome")
-        # lower clamp collar with set screw + hidden upper retainer collar inside the top crossbeam
+        # lower clamp collar with set screw (the shaft top simply bears against the top crossbeam rear face)
         sc = 60.0
         collars.append(make_ring(rp(sc, 0, ys), U, 32.0, 20.15, 28.0))
         outdir = EY if ys > 0 else -EY
         collars.append(make_hex_bolt(rp(sc + 14.0, 0.0, ys + (32.0 if ys > 0 else -32.0)), outdir, 8.0))
-        collars.append(make_ring(rp(P["top_cross_s0"] + 14.0, 0, ys), U, 32.0, 20.15, 18.0))
-    add_compound(E04, "E04_Collares_Ejes", "Collares de eje (×4: 2 fijación inferior + 2 retención superior) con prisioneros M8 (×2)", collars, "black_oxide")
+    add_compound(E04, "E04_Collares_Ejes", "Collares de fijación de ejes (×2) con prisioneros M8 (×2)", collars, "black_oxide")
 
     seats, bumpers = [], []
     for side, ys in (("L", -P["shaft_y"]), ("R", P["shaft_y"])):
@@ -393,24 +385,22 @@ def build_base_spine():
         beam = beam.cut(rear_cope)
         add(E03, f"E03_Viga_Base_{side}", f"Viga base lateral {side} · RHS 100×50×3", beam, "frame")
 
-    # ---- rear lower crossmember of the ladder (between the ladder beams) ----
-    s0, s1 = 235.0, 285.0
-    outer = Part.makeBox(s1 - s0, 100.0, 400.0); outer.translate(Vector(s0, -50.0, -200.0))
-    inner = Part.makeBox(s1 - s0 - 6.0, 94.0, 404.0); inner.translate(Vector(s0 + 3.0, -47.0, -202.0))
-    add(E03, "E03_Travesano_Trasero", "Travesaño trasero inferior del chasis · RHS 100×50×3", rxf(outer.cut(inner)), "frame")
-
-    # ---- two lateral laser-cut webs (6 mm, with window), one on the outer face of each side frame ----
-    outer_pts = [(166.3, 214.0), (724.0, 214.0), (618.0, 310.0), (430.0, 392.0), (294.5, 436.0)]
-    window_pts = [(332.0, 252.0), (654.0, 252.0), (566.0, 314.0), (440.0, 366.0), (396.0, 348.0)]
-    webs = []
-    for side, yw in (("L", -yb - hw - 3.0), ("R", yb + hw + 3.0)):
-        web = plate_local_xz(outer_pts, 6.0, y_center=yw)
-        try:
-            web = web.cut(plate_local_xz(window_pts, 50.0, y_center=yw))
-        except Exception as exc:
-            print("web window cut failed:", exc)
-        webs.append(web)
-    add_compound(E03, "E03_Cartelas_Laterales", "Cartelas laterales caladas (×2) · 6 mm con ventana", webs, "frame")
+    # ---- two simple diagonal braces (RHS 50x50x3) between the ladder beams and the lateral base beams ----
+    #      axis along the rail normal: coped flat against the ladder front face (m=50) and seated on the beam top (z=z1)
+    za = 430.0
+    xa = (50.0 + 0.5 * za) / 0.8660254037844386
+    xb = xa + (za - z1) * 1.7320508075688772
+    A = Vector(xa, 0.0, za)
+    Bp = Vector(xb, 0.0, z1)
+    dv = Bp - A; dv.normalize()
+    cut_top = make_box(-3000.0, 3000.0, -2000.0, 2000.0, -4000.0, z1)      # removes the part protruding below the beam top
+    braces = []
+    for sg in (-1.0, 1.0):
+        ys = sg * yb
+        br = rhs_along(Vector(A.x, ys, A.z) - dv * 45.0, Vector(Bp.x, ys, Bp.z) + dv * 45.0, 50.0, 50.0, wall=3.0, xhint=EY, fillet=2.0, hollow=True)
+        br = br.cut(rear_cope).cut(cut_top)
+        braces.append(br)
+    add_compound(E03, "E03_Refuerzos_Diagonales", "Refuerzos diagonales (×2) · RHS 50×50×3 entre larguero y viga base", braces, "frame")
 
     # ---- ground anchor plates: one continuous plate at the rear feet and one at the front legs ----
     tot = P["z_foot_top"]
@@ -729,7 +719,7 @@ def build_mast_and_pad():
     # FIXED HEIGHT LOCK (E09): mounted on the front face of the guide hub (does not move)
     # =====================================================================================
     s_pin = P["s_lock"]                    # rail-s of the locking pin (912)
-    p_lock = rp(s_pin, 50.0, 0.0)          # centre of the lock on the hub front face (m=+50)
+    p_lock = rp(s_pin, 45.0, 0.0)          # centre of the lock on the guide sleeve front face (m=+45)
     add(E09, "E09_Carcasa_Perno", "Carcasa del pasador de altura · Ø42×26", make_cyl(p_lock, p_lock + MV * 26.0, 21.0), "alu_dark")
     add(E09, "E09_Perno_Altura", "Pasador de bloqueo Ø12,6 · acero inox", make_cyl(p_lock - MV * 24.0, p_lock + MV * 55.0, 6.3), "stainless")
     spr = []
