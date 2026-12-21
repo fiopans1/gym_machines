@@ -49,10 +49,10 @@ P = dict(
     pad_slide_step=20.0, pad_slide_kmin=-6, pad_slide_kmax=2,
     s_post_nom=1100.0, post_len=230.0, crown_len=34.0, s_lock=912.0,
     # base
-    base_x0=140.0, base_x1=1300.0, base_y=225.0, base_z0=108.0, base_z1=208.0, base_w=50.0,
+    base_x0=140.0, base_x1=1300.0, base_y=225.0, base_z0=114.0, base_z1=214.0, base_w=50.0,
     # platform
     platform_x0=760.0, platform_top_z=250.0, ramp_top_z=510.0, ramp_angle_deg=45.0,
-    plate_w=326.0, plate_gap=84.0, plate_t=5.0,
+    plate_w=736.0, plate_gap=0.0, plate_t=5.0,
     platform_frame_z0=214.0, platform_frame_z1=244.0,
     front_leg_x=1235.0, front_leg_y=220.0,
     # horn
@@ -187,9 +187,8 @@ E02 = add_part("E02_Base_Fijacion", "E02 · Base, patas y anclajes", A00)
 E03 = add_part("E03_Viga_Base_y_Gusset", "E03 · Vigas base laterales y cartelas", A00)
 E04 = add_part("E04_Guias_Lineales", "E04 · Guías lineales Ø40", A00)
 E05 = add_part("E05_Resortes_y_Topes", "E05 · Resortes y topes", A00)
-E06 = add_part("E06_Bancada_Soporte", "E06 · Subchasis de bancada", A00)
-E07 = add_part("E07_Placas_Antideslizantes", "E07 · Placas antideslizantes (bronce)", A00)
-E08 = add_part("E08_Herramientas_y_Marcas", "E08 · Tornillería y rotulación", A00)
+E06 = add_part("E06_Bancada_Soporte", "E06 · Soporte de la bancada", A00)
+E07 = add_part("E07_Placas_Antideslizantes", "E07 · Reposapiés (placas antideslizantes)", A00)
 E09 = add_part("E09_Mastil_y_Bloqueo", "E09 · Mástil fijo: bloqueo de altura", A00)
 
 A20 = add_part("A20_Carrito_Movil", "A20 · Carrito móvil (desliza +U)")
@@ -305,29 +304,6 @@ def build_ladder():
         beam = beam.cut(make_box(-3000, 3000, -2000, 2000, -2000, P["z_foot_top"]))
         beam = beam.cut(make_box(-3000, 3000, -2000, 2000, P["z_top_frame"], 4000))
         add(E01, f"E01_Larguero_{side}", f"Larguero inclinado {side} · RHS 100×50×3", beam, "frame")
-        # small top closing plate (flat, flush with frame top)
-        # beam footprint at z=1025 spans X from 534 to 621 (computed from geometry); use rail local slanted clip
-        cap_pts = []
-        zc = P["z_top_frame"]
-        # intersection of beam lines with z=1025 and z=1025-4
-        top_poly = []
-        for m in (-P["beam_w"] / 2.0, P["beam_w"] / 2.0):
-            s_top = (zc + CA * m) / SA
-            X = CA * s_top + SA * m
-            top_poly.append((X, zc))
-        # simple 4-corner slanted parallelogram top plate inside beam footprint
-        def XZ_of_sm(s, m):
-            return (CA * s + SA * m, SA * s - CA * m)
-        s_a = (zc + CA * (-25.0)) / SA
-        s_b = (zc + CA * (-25.0) - 4.0) / SA
-        s_c = (zc + CA * (25.0) - 4.0) / SA
-        s_d = (zc + CA * (25.0)) / SA
-        poly = [XZ_of_sm(s_a, -25.0), XZ_of_sm(s_d, 25.0), XZ_of_sm(s_c, 25.0), XZ_of_sm(s_b, -25.0)]
-        # cap is a thin XZ plate; but plate_local_xz extrudes along Y, whereas cap lies in XY.
-        # use a simple plate in XY covering beam top footprint (approx 94 x 52 rectangle)
-        cxp = (XZ_of_sm(s_a, -25.0)[0] + XZ_of_sm(s_d, 25.0)[0]) / 2.0
-        cap = make_box(cxp - 50.0, cxp + 50.0, ys - 25.0, ys + 25.0, zc - 3.0, zc + 0.5)
-        add(E01, f"E01_Tapa_Sup_{side}", f"Tapa superior larguero {side}", cap, "frame_edge")
 
     # top crossbeam: two RHS halves + central guide hub (the telescopic post slides through the hub bore)
     wedge = make_box(-3000, 3000, -2000, 2000, P["z_top_frame"], 4000)
@@ -361,120 +337,103 @@ def build_ladder():
     hub = rxf(hub_o.cut(hub_i)).cut(wedge)
     add(E01, "E01_Nodo_Central_Mastil", "Nodo central guía del mástil · bloque 144×100×54 con alojamiento 78×78", hub, "frame")
 
-    # --- rear foot plates, rubber pads, anchor bolts, gussets
-    for side, ys in (("L", -P["beam_y"]), ("R", P["beam_y"])):
-        plate = rounded_plate(230.0, 100.0, 6.0, r=14.0)
-        cutters = [make_cyl(Vector(hx, 0, -2), Vector(hx, 0, 10), 7.0) for hx in (-72.0, 88.0)]
-        plate = plate.cut(fuse_all(cutters))
-        plate = local_to_world(plate, Vector(1, 0, 0), Vector(0, 1, 0), Vector(0, 0, 1), Vector(10.0, ys, P["z_foot_top"] - 6.0))
-        add(E02, f"E02_Piso_Trasero_{side}", f"Pletina de anclaje trasera {side} · 230×100×6", plate, "frame")
-        pad = rounded_plate(218.0, 90.0, 12.0, r=12.0)
-        pad = local_to_world(pad, Vector(1, 0, 0), Vector(0, 1, 0), Vector(0, 0, 1), Vector(10.0, ys, 0.0))
-        add(E02, f"E02_Goma_Trasera_{side}", f"Base antivibración trasera {side}", pad, "rubber")
-        yc = ys + (29.0 if ys > 0 else -29.0)
-        tri = plate_local_xz([(-44.0, P["z_foot_top"]), (108.0, P["z_foot_top"]), (92.0, 135.0)], 8.0, y_center=yc)
-        add(E02, f"E02_Cartela_Pie_{side}", f"Cartela de pie {side} · 8 mm", tri, "frame")
-        for hx, bx in (("A", -62.0), ("B", 78.0)):
-            b = make_hex_bolt(Vector(bx, ys, P["z_foot_top"]), Vector(0, 0, 1), 14.0)
-            add(E08, f"E08_Perno_Anclaje_{side}_{hx}", f"Perno de anclaje M12 {side}-{hx}", b, "black_oxide")
-
 
 # ============================================================================
 # 3. SHAFTS, CROSSBARS, SPRINGS, STOPPERS
 # ============================================================================
 def build_shafts_and_springs():
-    # --- lower crossbar across ladder (springs / shaft lower support)
+    # --- lower crossbar across the ladder (shaft lower support)
     s0, s1 = P["lower_cross_s"] - 25.0, P["lower_cross_s"] + 25.0
     outer = Part.makeBox(s1 - s0, 80.0, 402.0); outer.translate(Vector(s0, -40.0, -201.0))
     inner = Part.makeBox(s1 - s0 - 6.0, 74.0, 404.0); inner.translate(Vector(s0 + 3.0, -37.0, -202.0))
     add(E04, "E04_Travesano_Inferior", "Travesaño inferior de guías · RHS 80×50×3", rxf(outer.cut(inner)), "frame")
 
+    collars = []
     for side, ys in (("L", -P["shaft_y"]), ("R", P["shaft_y"])):
         p0, p1 = rp(P["shaft_s0"], 0.0, ys), rp(P["shaft_s1"], 0.0, ys)
         shaft = make_cyl(p0, p1, P["shaft_r"], segs=64)
-        # chamfer both end rims
         try:
             ends = [e for e in shaft.Edges if (e.CenterOfMass - p0).Length < 1.0 or (e.CenterOfMass - p1).Length < 1.0]
             shaft = shaft.makeChamfer(1.5, ends)
         except Exception:
             pass
-        add(E04, f"E04_Eje_{side}", f"Eje guía {side} · Ø40×{int(P['shaft_s1']-P['shaft_s0'])} cromado duro", shaft, "chrome")
-
-        # lower shaft clamp collar at the lower crossbar
+        add(E04, f"E04_Eje_{side}", f"Eje guía {side} · Ø40×{int(P['shaft_s1']-P['shaft_s0'])} cromado", shaft, "chrome")
+        # lower clamp collar with set screw + hidden upper retainer collar inside the top crossbeam
         sc = 60.0
-        ring = make_ring(rp(sc, 0, ys), U, 32.0, 20.15, 28.0)
-        add(E04, f"E04_Collar_{side}_Inf", f"Collar de fijación de eje {side} Inf · Ø64", ring, "black_oxide")
+        collars.append(make_ring(rp(sc, 0, ys), U, 32.0, 20.15, 28.0))
         outdir = EY if ys > 0 else -EY
-        b = make_hex_bolt(rp(sc + 14.0, 0.0, ys + (32.0 if ys > 0 else -32.0)), outdir, 8.0)
-        add(E04, f"E04_Prisonero_{side}_Inf", f"Prisionero M8 collar {side} Inf", b, "bolt")
-        # upper retainer collar, seated inside the hollow top crossbeam (axial stop of the shaft)
-        ring = make_ring(rp(P["top_cross_s0"] + 14.0, 0, ys), U, 32.0, 20.15, 18.0)
-        add(E04, f"E04_Collar_{side}_Sup", f"Collar de retención superior {side} · Ø64 (alojado en travesaño)", ring, "black_oxide")
+        collars.append(make_hex_bolt(rp(sc + 14.0, 0.0, ys + (32.0 if ys > 0 else -32.0)), outdir, 8.0))
+        collars.append(make_ring(rp(P["top_cross_s0"] + 14.0, 0, ys), U, 32.0, 20.15, 18.0))
+    add_compound(E04, "E04_Collares_Ejes", "Collares de eje (×4: 2 fijación inferior + 2 retención superior) con prisioneros M8 (×2)", collars, "black_oxide")
 
-        # spring seat washer
-        add(E05, f"E05_Asiento_Resorte_{side}", f"Arandela asiento resorte {side}", make_ring(rp(P["spring_s0"] - 5.0, 0, ys), U, 34.0, 20.2, 5.0), "steel")
-        # spring
+    seats, bumpers = [], []
+    for side, ys in (("L", -P["shaft_y"]), ("R", P["shaft_y"])):
+        seats.append(make_ring(rp(P["spring_s0"] - 5.0, 0, ys), U, 34.0, 20.2, 5.0))
         sp0, sp1 = rp(P["spring_s0"], 0.0, ys), rp(P["spring_s1"], 0.0, ys)
         spring = make_spring(sp0, sp1, mean_r=27.0, wire_r=4.2, coils=11.0, end_rings=True)
-        add(E05, f"E05_Resorte_{side}", f"Resorte helicoidal {side} · Ø62×Ø4.2 naranja", spring, "spring")
-        # upper bump stop: PU ring around the shaft, against the rear face of the top crossbeam
+        add(E05, f"E05_Resorte_{side}", f"Resorte helicoidal {side} · Ø62×Ø4.2", spring, "spring")
         b0, b1 = P["bumper_s0"], P["bumper_s1"]
-        bump = make_ring(rp(b0, 0, ys), U, 31.0, 20.25, b1 - b0)
-        add(E05, f"E05_Tope_Superior_{side}", f"Tope superior PU {side} · {b1-b0:.0f} mm (92 Shore A)", bump, "pu_orange")
+        bumpers.append(make_ring(rp(b0, 0, ys), U, 31.0, 20.25, b1 - b0))
+    add_compound(E05, "E05_Asientos_Resorte", "Arandelas asiento de resorte (×2)", seats, "steel")
+    add_compound(E05, "E05_Topes_Superiores", f"Topes superiores PU (×2) · {P['bumper_s1']-P['bumper_s0']:.0f} mm (92 Shore A)", bumpers, "pu_orange")
 
 
 # ============================================================================
 # 4. BASE SPINE, GUSSET, FRONT LEGS
 # ============================================================================
 def build_base_spine():
-    # ---- two lateral base beams (one per side, in the vertical planes of the ladder beams) ----
+    # ---- two lateral base beams (same vertical planes as the ladder beams) ----
     x1, z0, z1 = P["base_x1"], P["base_z0"], P["base_z1"]
     yb, hw = P["base_y"], P["base_w"] / 2.0          # 225 mm, 25 mm
     zc = 0.5 * (z0 + z1)
-    # half-space behind the ladder front face (rail m < 50): copes the rear end of both beams so they butt
-    # cleanly against the front faces of the ladder beams (same lateral planes, y in [200, 250])
+    # half-space behind the ladder front face (rail m < 50): copes the rear end of both beams against the ladder beams
     rear_cope = rxf(make_box(-500.0, 2000.0, -400.0, 50.0, -300.0, 300.0))
     for side, ys in (("L", -yb), ("R", yb)):
         beam = rhs_along(Vector(80.0, ys, zc), Vector(x1, ys, zc), P["base_w"], z1 - z0, wall=3.0, xhint=EY, fillet=2.0, hollow=True)
         beam = beam.cut(rear_cope)
-        add(E03, f"E03_Viga_Base_{side}", f"Viga base lateral {side} · RHS 100×50×3 (sin viga central)", beam, "frame")
-        add(E03, f"E03_Tapa_Frontal_{side}", f"Tapa frontal viga base {side} · 6 mm", make_box(x1 - 2.0, x1 + 4.0, ys - hw, ys + hw, z0, z1), "frame_edge")
+        add(E03, f"E03_Viga_Base_{side}", f"Viga base lateral {side} · RHS 100×50×3", beam, "frame")
 
-    # ---- rear lower crossmember of the ladder (between the ladder beams, y = +-200) ----
+    # ---- rear lower crossmember of the ladder (between the ladder beams) ----
     s0, s1 = 235.0, 285.0
     outer = Part.makeBox(s1 - s0, 100.0, 400.0); outer.translate(Vector(s0, -50.0, -200.0))
     inner = Part.makeBox(s1 - s0 - 6.0, 94.0, 404.0); inner.translate(Vector(s0 + 3.0, -47.0, -202.0))
     add(E03, "E03_Travesano_Trasero", "Travesaño trasero inferior del chasis · RHS 100×50×3", rxf(outer.cut(inner)), "frame")
 
-    # ---- two lateral laser-cut webs (6 mm, with window) welded on the outer face of each side frame ----
-    #      bottom edge rests on the lateral base beam (z=208); upper-left edge follows the ladder front face
-    outer_pts = [(166.3, 208.0), (724.0, 208.0), (618.0, 304.0), (430.0, 386.0), (294.5, 430.0)]
-    window_pts = [(332.0, 246.0), (654.0, 246.0), (566.0, 308.0), (440.0, 360.0), (396.0, 342.0)]
+    # ---- two lateral laser-cut webs (6 mm, with window), one on the outer face of each side frame ----
+    outer_pts = [(166.3, 214.0), (724.0, 214.0), (618.0, 310.0), (430.0, 392.0), (294.5, 436.0)]
+    window_pts = [(332.0, 252.0), (654.0, 252.0), (566.0, 314.0), (440.0, 366.0), (396.0, 348.0)]
+    webs = []
     for side, yw in (("L", -yb - hw - 3.0), ("R", yb + hw + 3.0)):
         web = plate_local_xz(outer_pts, 6.0, y_center=yw)
         try:
             web = web.cut(plate_local_xz(window_pts, 50.0, y_center=yw))
         except Exception as exc:
             print("web window cut failed:", exc)
-        add(E03, f"E03_Cartela_Lateral_{side}", f"Cartela lateral calada {side} · 6 mm", web, "frame")
+        webs.append(web)
+    add_compound(E03, "E03_Cartelas_Laterales", "Cartelas laterales caladas (×2) · 6 mm con ventana", webs, "frame")
 
-    # ---- front legs: 60x60x3 from the anchor plate up to the underside of the lateral base beams ----
+    # ---- ground anchor plates: one continuous plate at the rear feet and one at the front legs ----
+    tot = P["z_foot_top"]
+    rp_ = rounded_plate(184.0, 550.0, 6.0, r=14.0)
+    rp_ = rp_.cut(fuse_all([make_cyl(Vector(hx, hy, -2.0), Vector(hx, hy, 10.0), 7.0) for hx in (-62.0, 78.0) for hy in (-yb, yb)]))
+    add(E02, "E02_Piso_Trasero", "Pletina de anclaje trasera única · 550×184×6 (bajo ambos largueros)", local_to_world(rp_, Vector(1, 0, 0), Vector(0, 1, 0), Vector(0, 0, 1), Vector(8.0, 0.0, tot - 6.0)), "frame")
+    rub_r = rounded_plate(170.0, 530.0, 12.0, r=12.0)
+    add(E02, "E02_Goma_Trasera", "Base antivibración trasera única · 530×170×12", local_to_world(rub_r, Vector(1, 0, 0), Vector(0, 1, 0), Vector(0, 0, 1), Vector(8.0, 0.0, 0.0)), "rubber")
+
     fx, fy = P["front_leg_x"], P["front_leg_y"]
-    cross = rhs_along(Vector(fx, -190.0, 73.0), Vector(fx, 190.0, 73.0), 30.0, 30.0, wall=2.0, xhint=Vector(1, 0, 0), fillet=1.2, hollow=True)
-    add(E06, "E06_Travesano_Patas", "Travesaño de patas delanteras · 30×30×2", cross, "frame")
+    fp = rounded_plate(120.0, 550.0, 8.0, r=10.0)
+    fp = fp.cut(fuse_all([make_cyl(Vector(fx + bx, sy * fy, -2.0), Vector(fx + bx, sy * fy, 10.0), 7.0) for bx in (-32.0, 32.0) for sy in (-1.0, 1.0)]))
+    add(E02, "E02_Piso_Delantero", "Pletina de anclaje delantera única · 550×120×8 (bajo ambas patas)", local_to_world(fp, Vector(1, 0, 0), Vector(0, 1, 0), Vector(0, 0, 1), Vector(fx, 0.0, 12.0)), "frame")
+    rub_f = rounded_plate(105.0, 530.0, 12.0, r=9.0)
+    add(E02, "E02_Goma_Delantera", "Base antivibración delantera única · 530×105×12", local_to_world(rub_f, Vector(1, 0, 0), Vector(0, 1, 0), Vector(0, 0, 1), Vector(fx, 0.0, 0.0)), "rubber")
+    bolts = [make_hex_bolt(Vector(bx, sy * yb, tot), Vector(0, 0, 1), 12.0) for bx in (-62.0, 78.0) for sy in (-1.0, 1.0)]
+    bolts += [make_hex_bolt(Vector(fx + bx, sy * fy, 20.0), Vector(0, 0, 1), 12.0) for bx in (-32.0, 32.0) for sy in (-1.0, 1.0)]
+    add_compound(E02, "E02_Pernos_Anclaje", "Pernos de anclaje M12 al suelo (×8: 4 traseros + 4 delanteros)", bolts, "black_oxide")
+
+    # ---- front legs: RHS 60x60x3 from the anchor plate up to the underside of the lateral base beams ----
     for side, ys in (("L", -fy), ("R", fy)):
         leg = rhs_along(Vector(fx, ys, 20.0), Vector(fx, ys, z0), 60.0, 60.0, wall=3.0, xhint=EY, fillet=1.5, hollow=True)
-        add(E02, f"E02_Pata_Delantera_{side}", f"Pata delantera {side} · 60×60×3 (88 mm)", leg, "frame")
-        plate = rounded_plate(140.0, 110.0, 8.0, r=10.0)
-        cutters = [make_cyl(Vector(hx, 0, -2), Vector(hx, 0, 10), 7.0) for hx in (-42.0, 42.0)]
-        plate = plate.cut(fuse_all(cutters))
-        plate = local_to_world(plate, Vector(1, 0, 0), Vector(0, 1, 0), Vector(0, 0, 1), Vector(fx, ys, 12.0))
-        add(E02, f"E02_Piso_Delantero_{side}", f"Pletina de anclaje delantera {side} · 140×110×8", plate, "frame")
-        pad = rounded_plate(130.0, 100.0, 12.0, r=9.0)
-        pad = local_to_world(pad, Vector(1, 0, 0), Vector(0, 1, 0), Vector(0, 0, 1), Vector(fx, ys, 0.0))
-        add(E02, f"E02_Goma_Delantera_{side}", f"Base antivibración delantera {side}", pad, "rubber")
-        for hx, bx in (("A", -32.0), ("B", 32.0)):
-            add(E08, f"E08_Perno_Anclaje_Del_{side}_{hx}", f"Perno de anclaje M12 del. {side}-{hx}", make_hex_bolt(Vector(fx + bx, ys, 20.0), Vector(0, 0, 1), 12.0), "black_oxide")
+        add(E02, f"E02_Pata_Delantera_{side}", f"Pata delantera {side} · RHS 60×60×3 ({int(z0 - 20)} mm)", leg, "frame")
 
 
 # ============================================================================
@@ -482,165 +441,75 @@ def build_base_spine():
 # ============================================================================
 def build_platform_frame():
     xh = P["platform_hinge_x"]
-    zf0, zf1 = P["platform_frame_z0"], P["platform_frame_z1"]
+    zf0, zf1 = P["platform_frame_z0"], P["platform_frame_z1"]      # 214..244 (rest on the lateral base beams)
     zc = 0.5 * (zf0 + zf1)
-    sx0, sx1 = P["platform_x0"] - 25.0, xh + 125.0
-    y_side = P["plate_gap"] / 2.0 + P["plate_w"] + 25.0
-    for side, ys in (("L", -y_side), ("R", y_side)):
-        rail = rhs_along(Vector(sx0, ys, zc), Vector(sx1, ys, zc), 30.0, 30.0, wall=2.0, xhint=Vector(0, 0, 1), fillet=1.2, hollow=True)
-        add(E06, f"E06_Larguero_Bancada_{side}", f"Larguero de bancada {side} · RHS 30×30×2", rail, "frame")
-    for i, cx in enumerate((P["platform_x0"] + 15.0, 1030.0, 1235.0, xh + 85.0)):
-        cr = rhs_along(Vector(cx, -y_side + 15.0, zc), Vector(cx, y_side - 15.0, zc), 30.0, 30.0, wall=2.0, xhint=Vector(0, 0, 1), fillet=1.0, hollow=True)
-        add(E06, f"E06_Travesano_{i+1}", f"Travesaño bancada #{i+1} · RHS 30×30×2", cr, "frame")
-    yc = P["plate_gap"] / 2.0 + P["plate_w"] / 2.0
-    # ramp support gussets (stay below the ramp underside)
-    for side, ys in (("L", -(yc - 20.0)), ("R", (yc - 20.0))):
+    yh = P["plate_w"] / 2.0                                         # 368 mm
+    # three crossbars welded on top of the lateral base beams, full platform width
+    for i, cx in enumerate((P["platform_x0"] + 15.0, 1030.0, 1235.0)):
+        cr = rhs_along(Vector(cx, -yh, zc), Vector(cx, yh, zc), 30.0, 30.0, wall=2.0, xhint=Vector(0, 0, 1), fillet=1.0, hollow=True)
+        add(E06, f"E06_Travesano_{i+1}", f"Travesaño bancada #{i+1} · RHS 30×30×2 (736 mm)", cr, "frame")
+    # ramp support gussets (2 identical plates standing on crossbar #3, under the ramp)
+    gussets = []
+    for sg in (-1.0, 1.0):
         pts = [(xh - 10.0, zf1), (xh + 122.0, zf1), (xh + 156.0, 393.0), (xh + 130.0, 393.0), (xh + 68.0, 305.0)]
-        add(E06, f"E06_Cartela_Rampa_{side}", f"Cartela soporte rampa {side} · 6 mm", plate_local_xz(pts, 6.0, y_center=ys), "frame")
-    # hollow hinge barrel Ø40 / Ø32
-    hinge_len = 2.0 * (P["plate_w"] + P["plate_gap"] / 2.0 + 6.0)
-    hinge = make_ring(Vector(xh, -(P["plate_w"] + P["plate_gap"] / 2.0 + 6.0), 240.0), Vector(0, 1, 0), 20.0, 16.0, hinge_len)
-    add(E06, "E06_Bisagra_Rampa", "Tubo bisagra de rampa · Ø40×4", hinge, "frame")
-    # ramp side stringers (black RHS 30x30x2) and aluminium back covers
+        gussets.append(plate_local_xz(pts, 6.0, y_center=sg * 185.0))
+    add_compound(E06, "E06_Cartelas_Rampa", "Cartelas soporte rampa (×2) · 6 mm", gussets, "frame")
+    # ramp side stringers (RHS 30x28x2) and front cross stringer
     ra = math.radians(P["ramp_angle_deg"])
     xdir_r = Vector(math.cos(ra), 0.0, math.sin(ra))
     ydir_r = Vector(0.0, 1.0, 0.0)
     zdir_r = Vector(-math.sin(ra), 0.0, math.cos(ra))
     L_out = P["platform_ramp_len"]
-    yc = P["plate_gap"] / 2.0 + P["plate_w"] / 2.0
-    y_edge = P["plate_gap"] / 2.0 + P["plate_w"] + 8.0
-    for side, sg in (("L", -1.0), ("R", 1.0)):
-        # stringers along slope, slightly below plate underside
+    y_edge = yh + 8.0
+    cut_front = make_box(P["front_extent_x"], P["front_extent_x"] + 300.0, -700.0, 700.0, -100.0, 900.0)
+    zancas = []
+    for sg in (-1.0, 1.0):
         o = Vector(xh, sg * y_edge, P["platform_top_z"]) - zdir_r * (P["plate_t"] + 15.0) - xdir_r * 2.0
-        p0 = o
-        p1 = o + xdir_r * (L_out - 26.0)
-        strg = rhs_along(p0, p1, 30.0, 28.0, wall=2.0, xhint=ydir_r, fillet=1.0, hollow=True)
-        strg = strg.cut(make_box(P["front_extent_x"], P["front_extent_x"] + 300.0, -700.0, 700.0, -100.0, 900.0))
-        add(E06, f"E06_Zanca_Rampa_{side}", f"Zanca lateral de rampa {side} · RHS 30×28×2", strg, "frame")
-        # back cover (3 mm alu dark) clipped roughly to plate footprint minus 4 mm
-        cover = rounded_plate(L_out - 18.0, P["plate_w"] - 6.0, 3.0, r=10.0).translate(Vector(L_out / 2.0 - 3.0, 0, -(P["plate_t"] + 3.0)))
-        cover = local_to_world(cover, xdir_r, ydir_r, zdir_r, Vector(xh, P["plate_gap"] / 2.0 + P["plate_w"] / 2.0 * sg, P["platform_top_z"]))
-        cover = cover.cut(make_box(P["front_extent_x"], P["front_extent_x"] + 300.0, -700.0, 700.0, -100.0, 900.0))
-        add(E06, f"E06_Tapa_Trasera_Rampa_{side}", f"Tapa trasera de rampa {side} · aluminio 3 mm", cover, "alu_graphite")
-    # front cross stringer at ramp tip
+        strg = rhs_along(o, o + xdir_r * (L_out - 26.0), 30.0, 28.0, wall=2.0, xhint=ydir_r, fillet=1.0, hollow=True).cut(cut_front)
+        zancas.append(strg)
+    add_compound(E06, "E06_Zancas_Rampa", "Zancas laterales de rampa (×2) · RHS 30×28×2", zancas, "frame")
     tip_o = Vector(xh, 0.0, P["platform_top_z"]) + xdir_r * (L_out - 32.0) - zdir_r * (P["plate_t"] + 16.0)
-    cr = rhs_along(tip_o - ydir_r * (y_edge - 12.0), tip_o + ydir_r * (y_edge - 12.0), 26.0, 28.0, wall=2.0, xhint=xdir_r, fillet=1.0, hollow=True)
-    cr = cr.cut(make_box(P["front_extent_x"], P["front_extent_x"] + 300.0, -700.0, 700.0, -100.0, 900.0))
-    add(E06, "E06_Travesano_Rampa", "Travesaño frontal de rampa · RHS 30×28×2", cr, "frame")
-
-    # UHMW pads between the two lateral base beams and the four subframe crossbars (8 pads, 6 mm)
-    pads = []
-    yb = P["base_y"]
-    zt = P["base_z1"]
-    for cx in (P["platform_x0"] + 15.0, 1030.0, 1235.0, xh + 85.0):
-        x0p = min(cx - 45.0, P["base_x1"] - 90.0)
-        for sg in (-1.0, 1.0):
-            pads.append(make_box(x0p, x0p + 90.0, sg * yb - 25.0, sg * yb + 25.0, zt, zf0))
-    add_compound(E06, "E06_Patines_UHMW", "Patines UHMW sobre vigas base laterales (×8)", pads, "uhmw")
+    cr = rhs_along(tip_o - ydir_r * (y_edge - 12.0), tip_o + ydir_r * (y_edge - 12.0), 26.0, 28.0, wall=2.0, xhint=xdir_r, fillet=1.0, hollow=True).cut(cut_front)
+    add(E06, "E06_Travesano_Rampa", "Travesaño frontal de rampa · RHS 26×28×2", cr, "frame")
 
 
 def build_footplates():
     xh = P["platform_hinge_x"]
     z_top = P["platform_top_z"]
     p_t = P["plate_t"]
-    gap, pw = P["plate_gap"], P["plate_w"]
-    yc = gap / 2.0 + pw / 2.0
+    W = P["plate_w"]                        # 736 mm: one single plate per section
     x0_flat = P["platform_x0"]
-    x1_flat = xh - 4.0
-    Lf = x1_flat - x0_flat
+    Lf = xh - x0_flat
     th = math.radians(P["ramp_angle_deg"])
     xdir_r = Vector(math.cos(th), 0.0, math.sin(th))
     zdir_r = Vector(-math.sin(th), 0.0, math.cos(th))
     ydir_r = Vector(0.0, 1.0, 0.0)
     L_out = P["platform_ramp_len"]
-    strips_flat, strips_ramp, bolts = [], [], []
-    sw = 58.0
-    gap_s = (pw - 44.0 - 4 * sw) / 3.0
-
-    for side, ys in (("L", -yc), ("R", yc)):
-        # flat plate
-        base = rounded_plate(Lf, pw, p_t, r=10.0).translate(Vector(0, 0, -p_t))
-        plate = local_to_world(base, Vector(1, 0, 0), Vector(0, 1, 0), Vector(0, 0, 1), Vector((x0_flat + x1_flat) / 2.0, ys, z_top))
-        add(E07, f"E07_Placa_Plana_{side}", f"Placa antideslizante plana {side} · 5052 bronce", plate, "bronze")
-        for k in range(4):
-            sy = -pw / 2.0 + 22.0 + sw / 2.0 + k * (sw + gap_s)
-            strip = rounded_plate(Lf - 96.0, sw, 2.6, r=8.0)
-            strip = local_to_world(strip, Vector(1, 0, 0), Vector(0, 1, 0), Vector(0, 0, 1), Vector((x0_flat + x1_flat) / 2.0, ys + sy, z_top))
-            strips_flat.append(strip)
-        for rx in (x0_flat + 20.0, x1_flat - 20.0):
-            for ry in (-pw / 2.0 + 15.0, 0.0, pw / 2.0 - 15.0):
-                bolts.append(make_button_bolt(Vector(rx, ys + ry, z_top), Vector(0, 0, 1), 10.0, 3.2))
-        # ramp plate
-        base_r = rounded_plate(L_out, pw, p_t, r=10.0).translate(Vector(L_out / 2.0, 0, -p_t))
-        plate_r = local_to_world(base_r, xdir_r, ydir_r, zdir_r, Vector(xh, ys, z_top))
-        add(E07, f"E07_Placa_Rampa_{side}", f"Placa antideslizante inclinada {side} · 45°", plate_r, "bronze")
-        for k in range(4):
-            sy = -pw / 2.0 + 22.0 + sw / 2.0 + k * (sw + gap_s)
-            strip = rounded_plate(L_out - 80.0, sw, 2.6, r=8.0).translate(Vector(L_out / 2.0, sy, 0.0))
-            strips_ramp.append(local_to_world(strip, xdir_r, ydir_r, zdir_r, Vector(xh, ys, z_top)))
-        for rx in (20.0, L_out - 20.0):
-            for ry in (-pw / 2.0 + 15.0, 0.0, pw / 2.0 - 15.0):
-                p = Vector(xh, ys, z_top) + xdir_r * rx + Vector(0, ry, 0)
-                bolts.append(make_button_bolt(p + zdir_r * 0.2, zdir_r, 10.0, 3.2))
-
-    add_compound(E07, "E07_Bandas_Goma_Plana", "Bandas de goma antideslizante · placas planas", strips_flat, "rubber")
-    add_compound(E07, "E07_Bandas_Goma_Rampa", "Bandas de goma antideslizante · rampa", strips_ramp, "rubber")
-    add_compound(E08, "E08_Remaches_Placas", "Remaches embutidos placas antideslizantes", bolts, "stainless")
-
-    # front lip / rubber bumper at ramp tip
-    tip_center = Vector(xh, 0, z_top) + xdir_r * (L_out - 4.0) + zdir_r * (-p_t * 0.5)
-    lip = make_box(-5.0, 5.0, -(gap / 2.0 + pw + 6.0), gap / 2.0 + pw + 6.0, -5.0, 5.0)
-    lip = local_to_world(lip, xdir_r, ydir_r, zdir_r, tip_center)
-    lip = lip.cut(make_box(P["front_extent_x"], P["front_extent_x"] + 300.0, -700.0, 700.0, -200.0, 900.0))
-    add(E07, "E07_Cantonera_Rampa", "Cantonera protectora de rampa · goma", lip, "rubber")
-
-
-# ============================================================================
-# 5b. BRANDING / TECHNICAL LABELS
-# ============================================================================
-def _label_from_xy(part, name, label, text, size, thick, origin, xaxis, yaxis, color, tracking=1.2):
-    try:
-        txt = text_solid(text, size, thick, font=H.FONT_BOLD, tracking=tracking)
-        xa = Vector(xaxis); ya = Vector(yaxis)
-        za = xa.cross(ya)
-        sh = local_to_world(txt, xa, ya, za, Vector(origin))
-        add(part, name, label, sh, color)
-        return sh
-    except Exception as exc:
-        print("label failed:", name, exc)
-        return None
-
-
-def build_branding():
-    # ---- ladder outer faces: LR-60 wordmark + orange speed bar
-    _label_from_xy(E08, "E08_Marca_Larguero_L", "Marca «LR-60» · larguero lado L", "LR-60", 64.0, 2.4,
-                   rp(612.0, 25.0, -P["beam_y"] - P["beam_w"] / 2.0 - 0.6), U, -MV, "white", 1.5)
-    barL = rounded_plate(16.0, 64.0, 2.4, r=5.0).translate(Vector(-8.0, 0.0, 0.0))
-    # local x along U, local y along -MV, local z along -EY
-    barL = local_to_world(barL, U, -MV, -U.cross(MV), rp(586.0, -7.0, -P["beam_y"] - P["beam_w"] / 2.0 - 0.6))
-    add(E08, "E08_Barra_Acento_L", "Barra de acento naranja · larguero L", barL, "accent")
-    _label_from_xy(E08, "E08_Marca_Larguero_R", "Marca «LR-60» · larguero lado R", "LR-60", 64.0, 2.4,
-                   rp(838.0, 25.0, P["beam_y"] + P["beam_w"] / 2.0 + 0.6), -U, -MV, "white", 1.5)
-    # simple accent plate on right beam: local x -> -U, y -> -MV, normal -> +EY
-    barR = rounded_plate(16.0, 64.0, 2.4, r=5.0).translate(Vector(-8.0, 0.0, 0.0))
-    xr, yr = -U, -MV
-    zr = xr.cross(yr)
-    barR = local_to_world(barR, xr, yr, zr, rp(864.0, -7.0, P["beam_y"] + P["beam_w"] / 2.0 + 0.6))
-    add(E08, "E08_Barra_Acento_R", "Barra de acento naranja · larguero R", barR, "accent")
-
-    # ---- base spine sides: LINEAR ROW · 250 kg
-    y_ext_b = P["base_y"] + P["base_w"] / 2.0 + 0.6
-    _label_from_xy(E08, "E08_Rotulo_Base_L", "Rotulación «LINEAR ROW · 250 kg» · viga base lateral L", "LINEAR ROW  ·  250 kg", 25.0, 1.8,
-                   Vector(872.0, -y_ext_b, 148.0), Vector(1, 0, 0), Vector(0, 0, 1), "white", 1.2)
-    _label_from_xy(E08, "E08_Rotulo_Base_R", "Rotulación «LINEAR ROW · 250 kg» · viga base lateral R", "LINEAR ROW  ·  250 kg", 25.0, 1.8,
-                   Vector(1190.0, y_ext_b, 148.0), Vector(-1, 0, 0), Vector(0, 0, 1), "white", 1.2)
-
-    # ---- triangular gusset small badge on both faces (lower solid chord)
-    y_web = P["base_y"] + P["base_w"] / 2.0 + 6.7
-    _label_from_xy(E08, "E08_Marca_Cartela_L", "Marca «LR-60» · cartela lateral L", "LR-60", 24.0, 1.8,
-                   Vector(450.0, -y_web, 215.0), Vector(1, 0, 0), Vector(0, 0, 1), "white", 1.2)
-    _label_from_xy(E08, "E08_Marca_Cartela_R", "Marca «LR-60» · cartela lateral R", "LR-60", 24.0, 1.8,
-                   Vector(590.0, y_web, 215.0), Vector(-1, 0, 0), Vector(0, 0, 1), "white", 1.2)
+    # flat plate: one piece, full width
+    base = rounded_plate(Lf, W, p_t, r=10.0).translate(Vector(0, 0, -p_t))
+    add(E07, "E07_Placa_Plana", f"Placa antideslizante plana · {int(W)}×{int(round(Lf))}×{int(p_t)} (una pieza, 5052 anodizado bronce)", local_to_world(base, Vector(1, 0, 0), Vector(0, 1, 0), Vector(0, 0, 1), Vector(x0_flat + Lf / 2.0, 0.0, z_top)), "bronze")
+    # ramp plate: one piece, full width, 45 deg
+    base_r = rounded_plate(L_out, W, p_t, r=10.0).translate(Vector(L_out / 2.0, 0, -p_t))
+    add(E07, "E07_Placa_Rampa", f"Placa antideslizante inclinada 45° · {int(W)}×{int(round(L_out))}×{int(p_t)} (una pieza, 5052 anodizado bronce)", local_to_world(base_r, xdir_r, ydir_r, zdir_r, Vector(xh, 0.0, z_top)), "bronze")
+    # anti-slip rubber strips (4 per plate) and fixing screws
+    strips, bolts = [], []
+    sw, n_st, margin = 160.0, 4, 30.0
+    gap_s = (W - 2.0 * margin - n_st * sw) / (n_st - 1)
+    centers = [-W / 2.0 + margin + sw / 2.0 + k * (sw + gap_s) for k in range(n_st)]
+    for sy in centers:
+        strip = rounded_plate(Lf - 90.0, sw, 2.6, r=8.0)
+        strips.append(local_to_world(strip, Vector(1, 0, 0), Vector(0, 1, 0), Vector(0, 0, 1), Vector(x0_flat + Lf / 2.0, sy, z_top)))
+        strip_r = rounded_plate(L_out - 90.0, sw, 2.6, r=8.0).translate(Vector(L_out / 2.0, sy, 0.0))
+        strips.append(local_to_world(strip_r, xdir_r, ydir_r, zdir_r, Vector(xh, 0.0, z_top)))
+    add_compound(E07, "E07_Bandas_Goma", "Bandas de goma antideslizante (×8: 4 planas + 4 de rampa)", strips, "rubber")
+    for sx in (x0_flat + 30.0, xh - 30.0):
+        for by in (-W / 2.0 + 16.0, 0.0, W / 2.0 - 16.0):
+            bolts.append(make_button_bolt(Vector(sx, by, z_top), Vector(0, 0, 1), 8.0, 3.2))
+    for lx in (30.0, L_out - 30.0):
+        for by in (-W / 2.0 + 16.0, 0.0, W / 2.0 - 16.0):
+            p = Vector(xh, by, z_top) + xdir_r * lx
+            bolts.append(make_button_bolt(p + zdir_r * 0.2, zdir_r, 8.0, 3.2))
+    add_compound(E07, "E07_Tornillos_Placas", "Tornillos M8 de fijación de placas (×12: 6 plana + 6 rampa)", bolts, "black_oxide")
 
 
 # ============================================================================
@@ -649,105 +518,44 @@ def build_branding():
 def build_carriage():
     sc, hs = P["s_c_rest"], P["box_half_s"]
     m0, m1, hy = P["box_m0"], P["box_m1"], P["box_half_y"]
-    # --- hollow aluminium monocoque shell (8 mm walls, 6061-T6)
-    outer = Part.makeBox(2 * hs, m1 - m0, 2 * hy)
-    outer.translate(Vector(sc - hs, m0, -hy))
+    # --- hollow aluminium box (6 mm walls, 6061-T6) with shaft bores and central post opening
+    outer = Part.makeBox(2 * hs, m1 - m0, 2 * hy); outer.translate(Vector(sc - hs, m0, -hy))
     wall = 6.0
-    inner = Part.makeBox(2 * hs - 2 * wall, (m1 - m0) - 2 * wall, 2 * hy - 2 * wall)
-    inner.translate(Vector(sc - hs + wall, m0 + wall, -hy + wall))
-    shell = outer.cut(inner)
-    # lightening / assembly openings hidden behind face plates; round vertical edges after transform
-    shell_w = rxf(shell)
-    shell_w = fillet_edges(shell_w, 9.0, lambda e: abs(e.tangentAt(e.FirstParameter).z) > 0.95 and e.CenterOfMass.z > 100.0)  # vertical (lateral?) skip if fails
-    # safer: fillet in rail-local before transform on edges along lateral Y (local z)
+    inner = Part.makeBox(2 * hs - 2 * wall, (m1 - m0) - 2 * wall, 2 * hy - 2 * wall); inner.translate(Vector(sc - hs + wall, m0 + wall, -hy + wall))
     shell_l = outer.cut(inner)
     try:
         led = [e for e in shell_l.Edges if abs(e.tangentAt(e.FirstParameter).z) > 0.9]
         shell_l = shell_l.makeFillet(9.0, led)
     except Exception as exc:
         print("carriage shell fillet skipped:", exc)
-    # central opening in the upper end wall: lets the telescopic post enter the hollow shell when the pad
-    # is set to its lowest position and the carriage reaches the top of the stroke
+    # central opening in the upper end wall (lets the telescopic post enter the hollow box at the lowest pad setting)
     hw_hole = P["carriage_hole"] / 2.0
     hole_tool = rounded_plate(2.0 * hw_hole, 2.0 * hw_hole, 16.0, r=10.0)
-    # rounded_plate is centred in local XY (-> rail m, lateral) and extrudes +Z (-> rail s)
     hole_tool = hole_tool.transformGeometry(App.Matrix(0, 0, 1, sc + hs - 8.0, 1, 0, 0, 0.0, 0, 1, 0, 0.0, 0, 0, 0, 1))
     try:
         shell_l = shell_l.cut(hole_tool)
     except Exception as exc:
         print("carriage post opening cut failed:", exc)
-    # clearance bores for the two guide shafts through both s-end walls (LM40UU seats at the retainer rings)
     bores = [make_cyl(Vector(sc - hs - 4.0, 0.0, ys), Vector(sc - hs + 12.0, 0.0, ys), P["shaft_r"] + 1.25, segs=48) for ys in (-P["shaft_y"], P["shaft_y"])]
-    bores += [make_cyl(Vector(sc + hs - 12.0, 0.0, ys), Vector(sc + hs + 4.0, 0.0, ys), P["shaft_r"] + 1.25, segs=48) for ys in (-P["shaft_y"], P["shaft_y"])]
+    bores += [make_cyl(Vector(sc + hs - 12.0, 0.0, ys), Vector(sc + hs - 4.0 + 8.0, 0.0, ys), P["shaft_r"] + 1.25, segs=48) for ys in (-P["shaft_y"], P["shaft_y"])]
     try:
         shell_l = shell_l.cut(fuse_all(bores))
     except Exception as exc:
         print("carriage shaft bores failed:", exc)
     add(A21, "A21_Caja_Carrito", "Caja portaejes del carrito · aluminio 6061-T6 (6 mm) anodizado grafito", rxf(shell_l), "alu_graphite")
 
-    # --- front face plate 8 mm
+    # --- front interface plate 8 mm (carries the load horn and the handle posts) bolted to the box with 6 M10
     face = rounded_plate(184.0, 310.0, 8.0, r=14.0)
-    face_w = rail_plate_ui(face, sc, 0.0, m0 - 8.0, 8.0)
-    add(A21, "A21_Placa_Frontal", "Placa frontal 184×310×8 · aluminio grafito", face_w, "alu_graphite_lt")
-    # bolts on front plate
-    fb = []
-    for bs in (-74.0, 74.0):
-        for by in (-136.0, -68.0, 68.0, 136.0):
-            fb.append(make_button_bolt(rp(sc + bs, m0 - 8.0, by), -MV, 10.0, 5.0))
-    for bs in (-30.0, 30.0):
-        for by in (-136.0, 136.0):
-            fb.append(make_button_bolt(rp(sc + bs, m0 - 8.0, by), -MV, 10.0, 5.0))
-    add_compound(A21, "A21_Tornillos_Frontal", "Tornillos M10 placa frontal (×12)", fb, "black_oxide")
+    add(A21, "A21_Placa_Frontal", "Placa frontal 184×310×8 · aluminio grafito", rail_plate_ui(face, sc, 0.0, m0 - 8.0, 8.0), "alu_graphite_lt")
+    fb = [make_button_bolt(rp(sc + bs, m0 - 8.0, by), -MV, 10.0, 5.0) for bs in (-74.0, 74.0) for by in (-136.0, 0.0, 136.0)]
+    add_compound(A21, "A21_Tornillos_Frontal", "Tornillos M10 placa frontal (×6)", fb, "black_oxide")
 
-    # --- 3 dark rear windows (inset look) on +m face
-    insets = []
-    for k in (-1.0, 0.0, 1.0):
-        ins = rounded_plate(150.0, 50.0, 4.0, r=10.0)
-        ins_w = rail_plate_ui(ins, sc, k * 84.0, m1 - 1.0, 4.0)
-        insets.append(ins_w)
-    add_compound(A21, "A21_Ventanas_Traseras", "Paneles traseros del carrito (3 ventanas)", insets, "black_oxide")
-    # bolts around rear face
-    rb = []
-    for bs in (-80.0, 80.0):
-        for by in (-142.0, -52.0, 52.0, 142.0):
-            rb.append(make_button_bolt(rp(sc + bs, m1 + 0.0, by), MV, 8.0, 4.0))
-    add_compound(A21, "A21_Tornillos_Traseros", "Tornillos M8 tapa trasera", rb, "black_oxide")
-
-    # --- bearing seal collars around shafts on bottom/top faces
-    collars, sbolts = [], []
-    for tag, ds, outdir in (("Inf", -hs, -U), ("Sup", hs, U)):
+    # --- the four LM40UU linear bearings (one per bore), represented by their outer seal rings at the box ends
+    collars = []
+    for ds in (-hs, hs):
         for ys in (-P["shaft_y"], P["shaft_y"]):
-            sp = sc + ds
-            base_p = rp(sp - 6.0, 0.0, ys)
-            collars.append(make_ring(base_p, U, 33.0, 20.3, 10.0))
-            if ds < 0:   # small M4 screws only on the lower collars (top collars sit next to the bump stops)
-                pface = rp(sp - 6.0, 0.0, ys)
-                for ang in (0.0, 90.0, 180.0, 270.0):
-                    a = math.radians(ang)
-                    off = MV * (28.0 * math.cos(a)) + EY * (28.0 * math.sin(a))
-                    sbolts.append(make_button_bolt(pface + off, outdir, 5.0, 2.6))
-    add_compound(A21, "A21_Retenes_Eje", "Cojinetes / retenes de eje del carrito (×4)", collars, "alu_dark")
-    add_compound(A21, "A21_Tornillos_Retenes", "Tornillos M4 retenes de eje (×16)", sbolts, "bolt")
-
-    # --- lateral cover plates (5 mm) on ±Y faces
-    for sy in (-1.0, 1.0):
-        raw = rounded_plate(164.0, 86.0, 4.0, r=12.0)
-        zpos = (hy + 1.0) if sy > 0 else (-hy - 5.0)
-        raw.translate(Vector(sc, 0.0, zpos))
-        add(A21, f"A21_Tapa_Lateral_{'R' if sy > 0 else 'L'}", f"Tapa lateral del carrito {'R' if sy > 0 else 'L'} · 4 mm", rxf(raw), "alu_dark")
-        bs = []
-        for ss in (-62.0, 62.0):
-            for mm in (-24.0, 24.0):
-                bs.append(make_button_bolt(rp(sc + ss, mm, sy * (hy + 7.0)), EY * sy, 6.0, 3.0))
-        add_compound(A21, f"A21_Tornillos_Lat_{'R' if sy > 0 else 'L'}", "Tornillos M6 tapa lateral del carrito", bs, "black_oxide")
-    # central badge plate on +Y side? small orange accent line on both sides
-    accents = []
-    for sy in (-1.0, 1.0):
-        acc = rounded_plate(72.0, 9.0, 2.0, r=4.5)
-        zpos = (hy + 7.0) if sy > 0 else (-hy - 9.0)
-        acc.translate(Vector(sc, 27.0, zpos))
-        accents.append(rxf(acc))
-    add_compound(A21, "A21_Acentos_Naranja", "Línea de acento naranja · tapas del carrito", accents, "accent")
+            collars.append(make_ring(rp(sc + ds - 6.0, 0.0, ys), U, 33.0, 20.3, 10.0))
+    add_compound(A21, "A21_Cojinetes_LM40UU", "Cojinetes lineales LM40UU (×4) · retenes Ø66", collars, "alu_dark")
 
 
 def _rings_along(p_start, axis, r_out, r_in, bands, band_len, gap_len, start_off=0.0):
@@ -767,54 +575,33 @@ def build_handles():
     sc = P["s_c_rest"]
     hw, dw = P["handle_h"], P["handle_d"]
     m_front = P["box_m0"]
-
-    H_SHIFT = -100.0   # handle coordinates were laid out for a carriage at s=320; the carriage box now rides at s=420
+    H_SHIFT = -100.0   # handle coordinates are laid out for a carriage at s=320; the box rides at s=420
 
     def hp(h, d, y):
         return rp(sc + h + H_SHIFT, m_front - d, y)
 
-    # ---------- curved support posts from front plate to the wide bar
+    tubes = []    # welded tube structure (painted black)
+    grips = []    # knurled stainless grip bands (purchased / turned)
+
+    # curved support posts welded to the front plate
     for side, sg in (("R", 1.0), ("L", -1.0)):
         pts = [hp(68.0, -4.0, sg * 116.0), hp(212.0, -4.0, sg * 116.0),
                hp(242.0, 36.0, sg * 124.0), hp(250.0, 92.0, sg * 142.0), hp(250.0, 122.0, sg * 154.0)]
-        post = sweep_tube(pts, 55.0, tube_r=16.0)
-        add(A22, f"A22_Poste_Soporte_{side}", f"Poste tubular de asas {side} · Ø32 negro", post, "frame")
-        # flange pads where posts meet carriage front plate
-        for hh in (86.0, 196.0):
-            add(A22, f"A22_Brida_Poste_{side}_{int(hh)}", "Brida de anclaje de poste al carrito", make_ring(hp(hh, 5.0, sg * 116.0), -MV, 23.0, 15.5, 8.0), "black_oxide")
+        tubes.append(sweep_tube(pts, 55.0, tube_r=16.0))
 
-    # ---------- wide pronated bar, 1100 mm overall
+    # wide pronated bar, 1100 mm overall: one Ø32 tube + 2 knurled grips
     s_w = sc + hw
     m_w = m_front - dw
-    # centre black tube (hollow) |y|<=350
-    add(A22, "A22_Barra_Ancha_Alma", "Barra ancha · tubo central Ø32×4 negro (700 mm)", make_ring(rp(s_w, m_w, -350.0), EY, 16.0, 12.0, 700.0), "frame")
+    tubes.append(make_ring(rp(s_w, m_w, -550.0), EY, 16.0, 12.0, 1100.0))
     for side, sg in (("R", 1.0), ("L", -1.0)):
         p_in = rp(s_w, m_w, sg * 350.0)
         bands, _ = _rings_along(p_in, EY * sg, 16.5, 14.0, bands=3, band_len=51.0, gap_len=4.0, start_off=0.0)
-        add_compound(A22, f"A22_EMP_Ancha_{side}", f"Empuñadura ancha moleteada {side} · Ø33×161", bands, "stainless_kn")
-        # end cap 535..550
-        p_cap = rp(s_w, m_w, sg * 517.0)
-        cap = make_cyl(p_cap, p_cap + EY * (sg * 33.0), 17.5)
-        try:
-            rim = [e for e in cap.Edges if (e.CenterOfMass - (p_cap + EY * (sg * 33.0))).Length < 1.0]
-            cap = cap.makeChamfer(2.0, rim)
-        except Exception:
-            pass
-        add(A22, f"A22_Tapon_Ancho_{side}", f"Tope de barra ancha {side} · Ø35", cap, "black_oxide")
-        # black ring between centre tube and grip
-        add(A22, f"A22_Anillo_Barra_{side}", f"Anillo separador barra ancha {side}", make_ring(rp(s_w, m_w, sg * 344.0), EY * sg, 17.6, 15.8, 12.0), "black_oxide")
+        grips += bands
 
-    # ---------- outer U-arches (Ø30) + branch to neutral grip
-    arch_pts = [
-        (95.0, 10.0, 130.0),
-        (285.0, 45.0, 136.0),
-        (362.0, 95.0, 206.0),
-        (332.0, 155.0, 284.0),
-        (277.0, 185.0, 310.0),
-    ]
-    # mid grip geometry
+    # outer U-arches + branches to the neutral grips + semi-pronated and neutral grip core tubes
+    arch_pts = [(95.0, 10.0, 130.0), (285.0, 45.0, 136.0), (362.0, 95.0, 206.0), (332.0, 155.0, 284.0), (277.0, 185.0, 310.0)]
     ang_m = math.radians(20.0)
-    mid_c = (250.0, 185.0, 385.0)       # h, d, |y|
+    mid_c = (250.0, 185.0, 385.0)
     mid_half = 80.0
     mid_inner = (mid_c[0] + mid_half * math.sin(ang_m), mid_c[1], mid_c[2] - mid_half * math.cos(ang_m))
     mid_outer = (mid_c[0] - mid_half * math.sin(ang_m), mid_c[1], mid_c[2] + mid_half * math.cos(ang_m))
@@ -823,74 +610,47 @@ def build_handles():
     vert_len = 135.0
     vert_top = vert_c[0] + vert_len / 2.0
     vert_bot = vert_c[0] - vert_len / 2.0
-
     for side, sg in (("R", 1.0), ("L", -1.0)):
         pts = [hp(h, d, sg * y) for (h, d, y) in arch_pts]
-        arch = sweep_tube(pts, 52.0, tube_r=15.0)
-        add(A22, f"A22_Arco_Asa_{side}", f"Arco tubular asa {side} · Ø30 negro", arch, "frame")
-        # branch from arch to neutral grip
+        tubes.append(sweep_tube(pts, 52.0, tube_r=15.0))
         br_pts = [hp(345.0, 126.0, sg * 245.0), hp(318.0, 158.0, sg * 245.0), hp(286.0, 186.0, sg * 245.0), hp(vert_top + 9.0, vert_c[1], sg * 245.0)]
-        branch = sweep_tube(br_pts, 26.0, tube_r=14.0)
-        add(A22, f"A22_Rama_Neutra_{side}", f"Rama de agarre neutro {side} · Ø28 negro", branch, "frame")
-
-        # mid / semi-pronated grip (hollow sleeves, 3 bands)
+        tubes.append(sweep_tube(br_pts, 26.0, tube_r=14.0))
+        # semi-pronated grip core + bands
         p_in = hp(*mid_inner[:2], sg * mid_inner[2])
         p_out = hp(*mid_outer[:2], sg * mid_outer[2])
         axis = p_out - p_in; axis.normalize()
-        # black core tube
-        add(A22, f"A22_Core_SemiProna_{side}", f"Alma empuñadura semi-pronada {side}", make_ring(p_in, axis, 15.5, 13.6, (p_out - p_in).Length), "frame")
-        # bands over 6..112 mm of 160, then cap from 118..160? use total 160: grip bands 3x30.7, gaps 4; outer end cap 22
-        g_start = p_in + axis * 4.0
-        bands, _ = _rings_along(g_start, axis, 16.5, 14.0, bands=3, band_len=30.5, gap_len=4.0, start_off=0.0)
-        add_compound(A22, f"A22_EMP_SemiProna_{side}", f"Empuñadura semi-pronada {side} · Ø33×150", bands, "stainless_kn")
-        cap = make_cyl(p_out - axis * 24.0, p_out, 17.5)
-        add(A22, f"A22_Tapon_SemiProna_{side}", f"Tope empuñadura semi-pronada {side}", cap, "black_oxide")
-
-        # neutral vertical grip (axis +U)
+        tubes.append(make_ring(p_in, axis, 15.5, 13.6, (p_out - p_in).Length))
+        bands, _ = _rings_along(p_in + axis * 4.0, axis, 16.5, 14.0, bands=3, band_len=30.5, gap_len=4.0, start_off=0.0)
+        grips += bands
+        # neutral vertical grip core + bands
         p0 = hp(vert_bot, vert_c[1], sg * vert_c[2])
         p1 = hp(vert_top, vert_c[1], sg * vert_c[2])
         axis = p1 - p0; axis.normalize()
-        add(A22, f"A22_Core_Neutra_{side}", f"Alma empuñadura neutra {side}", make_ring(p0, axis, 15.5, 13.6, (p1 - p0).Length), "frame")
+        tubes.append(make_ring(p0, axis, 15.5, 13.6, (p1 - p0).Length))
         bands, _ = _rings_along(p0 + axis * 4.0, axis, 16.5, 14.0, bands=3, band_len=30.0, gap_len=4.0, start_off=0.0)
-        add_compound(A22, f"A22_EMP_Neutra_{side}", f"Empuñadura neutra {side} · Ø33×135", bands, "stainless_kn")
-        # bottom cap (larger) and top transition ring
-        cap = make_cyl(p0 - axis * 10.0, p0 + axis * 14.0, 17.5)
-        add(A22, f"A22_Tapon_Neutra_{side}", f"Tope inferior empuñadura neutra {side}", cap, "black_oxide")
+        grips += bands
 
-        # weld collars at arch junctions (visual)
-        add(A22, f"A22_Anillo_Arco_{side}", f"Refuerzo de unión arco-empuñadura {side}", make_ring(p_in - axis * 2.0, axis, 18.0, 15.0, 10.0), "frame")
-
-    # bolts fixing posts to front plate
-    hb = []
-    for sg in (-1.0, 1.0):
-        for hh in (86.0, 196.0):
-            hb.append(make_button_bolt(rp(sc + hh - 100.0, m_front - 8.0, sg * 116.0), -MV, 10.0, 5.0))
-    add_compound(A22, "A22_Tornillos_Postes", "Tornillos M10 de fijación de postes", hb, "black_oxide")
+    add_compound(A22, "A22_Estructura_Asas", "Estructura soldada de asas: postes Ø32, barra Ø32, arcos Ø30, ramas Ø28 y almas", tubes, "frame")
+    add_compound(A22, "A22_Empuñaduras", "Empuñaduras moleteadas inox Ø33 (×6: 2 anchas, 2 semi-pronas, 2 neutras)", grips, "stainless_kn")
 
 
 def build_horn():
     sc = P["s_c_rest"]
     p0 = rp(sc, P["horn_m_root"], 0.0)
     ax = -MV
-    # flange 160x160x14
+    # flange 160x160x14 welded to the carriage front plate + turned reinforcement boss
     flange = rounded_plate(160.0, 160.0, 14.0, r=24.0)
     flange_w = rail_plate_ui(flange, sc, 0.0, P["box_m0"] - 8.0 - 14.0, 14.0)
-    add(A23, "A23_Brida_Cuerno", "Brida de anclaje del cuerno · 160×160×14", flange_w, "alu_graphite_lt")
-    fb = []
-    for k in range(6):
-        a = math.radians(60.0 * k + 30.0)
-        fb.append(make_hex_bolt(rp(sc + 65.0 * math.cos(a), P["box_m0"] - 22.0, 65.0 * math.sin(a)), -MV, 10.0, 6.0))
-    add_compound(A23, "A23_Tornillos_Brida", "Tornillos M10 brida de cuerno (×6)", fb, "black_oxide")
-    # reinforcement boss (turned cone) from flange face
     boss = make_ring(p0 - ax * 2.0, ax, 41.0, 24.5, 26.0)
-    add(A23, "A23_Cubo_Cuerno", "Cubo refuerzo del cuerno Ø82×26", boss, "alu_graphite_lt")
-    # main hollow sleeve, OD 49.8, wall 5.0
+    add_compound(A23, "A23_Brida_Cuerno", "Brida de anclaje + cubo de refuerzo del cuerno · 160×160×14", [flange_w, boss], "alu_graphite_lt")
+    # hollow sleeve OD 49.8 + end cap
     Lh = P["horn_len"]
     sleeve = make_ring(p0 + ax * 24.0, ax, P["horn_od"] / 2.0, P["horn_od"] / 2.0 - 5.0, Lh - 24.0 - 4.0)
-    add(A23, "A23_Cuerno_OL", f"Cuerno de carga Ø49.8×{int(Lh-28)} hueco · cromado", sleeve, "chrome")
+    tapon = make_cyl(p0 + ax * (Lh - 10.0), p0 + ax * Lh, 27.0)
+    add_compound(A23, "A23_Cuerno_Tubo", f"Cuerno de carga Ø49.8×{int(Lh-28)} hueco con remate · cromado", [sleeve, tapon], "chrome")
     # root rubber bumper ring (plates seat here)
     add(A23, "A23_Tope_Goma_Raiz", "Tope de goma raíz · Ø95×12 (92 Shore A)", make_ring(p0 + ax * 28.0, ax, 47.5, 25.2, 12.0), "pu_red")
-    # outer quick-release collar (orange) at axial 326..356
+    # outer quick-release collar (orange) with clamp screw and knob
     c0 = p0 + ax * 326.0
     collar = make_ring(c0, ax, 39.0, 25.2, 30.0)
     x, y, z = basis_from_z(ax)
@@ -899,26 +659,13 @@ def build_horn():
         collar = collar.cut(slot)
     except Exception as exc:
         print("collar slot cut:", exc)
-    add(A23, "A23_Collar_Retencion", "Collar de retención rápido · aluminio naranja", collar, "accent")
-    # clamp bolt + quick lever
     side_y = EY
     bpos = c0 + ax * 15.0 + side_y * 40.0
-    add(A23, "A23_Tornillo_Collar", "Tornillo de apriete M8 del collar", make_hex_bolt(bpos, side_y, 9.0, 6.0), "stainless")
-    # compact orange anodised T-knob on the clamp screw (replaces a protruding lever)
     k0 = bpos + side_y * 8.0
-    add(A23, "A23_Pomo_Collar", "Pomo de apriete rápido del collar · aluminio naranja", make_cyl(k0, k0 + side_y * 18.0, 9.5), "accent")
-    add(A23, "A23_Arandela_Collar", "Arandela del pomo del collar", make_ring(k0, side_y, 14.0, 6.5, 3.0), "stainless")
-    # end cap and safety pin
-    add(A23, "A23_Tapon_Cuerno", "Remate / tapa del cuerno", make_cyl(p0 + ax * (Lh - 10.0), p0 + ax * Lh, 27.0), "black_oxide")
+    add_compound(A23, "A23_Collar_Retencion", "Collar de retención rápido con tornillo de apriete y pomo (×1)", [collar, make_hex_bolt(bpos, side_y, 9.0, 6.0), make_cyl(k0, k0 + side_y * 18.0, 9.5)], "accent")
+    # safety pin
     pinp = p0 + ax * (Lh - 34.0)
     add(A23, "A23_Pin_Seguridad", "Pasador de seguridad Ø10 del cuerno", make_cyl(pinp - side_y * 32.0, pinp + side_y * 32.0, 5.5), "stainless")
-    # depth marks every 51 mm
-    marks = []
-    for k in range(1, 6):
-        pos = p0 + ax * (40.0 + k * 51.0 - 2.5)
-        if 40.0 + k * 51.0 < 325.0:
-            marks.append(make_ring(pos, ax, 25.2, 24.8, 2.0))
-    add_compound(A23, "A23_Marcas_Discos", "Marcas de profundidad de discos (51 mm)", marks, "black_oxide")
 
 
 def build_demo_plate():
@@ -984,7 +731,6 @@ def build_mast_and_pad():
     s_pin = P["s_lock"]                    # rail-s of the locking pin (912)
     p_lock = rp(s_pin, 50.0, 0.0)          # centre of the lock on the hub front face (m=+50)
     add(E09, "E09_Carcasa_Perno", "Carcasa del pasador de altura · Ø42×26", make_cyl(p_lock, p_lock + MV * 26.0, 21.0), "alu_dark")
-    add(E09, "E09_Brida_Perno", "Brida del pasador Ø58×8", make_cyl(p_lock, p_lock + MV * 8.0, 29.0), "black_oxide")
     add(E09, "E09_Perno_Altura", "Pasador de bloqueo Ø12,6 · acero inox", make_cyl(p_lock - MV * 24.0, p_lock + MV * 55.0, 6.3), "stainless")
     spr = []
     xt, yt, zt = basis_from_z(MV)
@@ -994,17 +740,6 @@ def build_mast_and_pad():
     add_compound(E09, "E09_Muelle_Perno", "Muelle del pasador de altura", spr, "steel")
     knob0 = p_lock + MV * 54.0
     add(E09, "E09_Pomo_Altura", "Pomo tirador de altura · aluminio naranja Ø46×22", make_cyl(knob0, knob0 + MV * 22.0, 23.0), "accent")
-    grooves = []
-    for k in range(4):
-        t = Part.makeTorus(23.1, 1.2, Vector(0, 0, 0))
-        grooves.append(local_to_world(t, xt, yt, zt, knob0 + MV * (5.0 + k * 4.5)))
-    add_compound(E09, "E09_Grip_Pomo", "Grip moleteado del pomo de altura", grooves, "accent")
-    # position index marks (white inlays) on the hub front face, right of the lock: aligned-hole scale
-    marks = []
-    for k in (0, 1, 2, 3):
-        st = s_pin - 16.0 + k * 8.0
-        marks.append(rxf(make_box(st - 1.2, st + 1.2, 49.8, 50.5, 26.0, 38.0)))
-    add_compound(E09, "E09_Marcas_Altura", "Escala de posiciones de altura en el nodo (4 marcas)", marks, "white")
 
     # =====================================================================================
     # MOVING TELESCOPIC POST (A31) 76×76×5 aluminium, 9 holes Ø12.8 along the rail normal
@@ -1024,15 +759,6 @@ def build_mast_and_pad():
     except Exception as exc:
         print("post holes cut failed:", exc)
     add(A31, "A31_Poste_Interior", "Poste telescópico de altura · aluminio 6061 76×76×5 (9 posiciones Ø12,8)", rxf(post_l), "aluminum")
-    # UHMW wear pads on the post faces (silent sliding inside the hub bore)
-    pads = []
-    for k in range(P["pad_slide_kmin"], P["pad_slide_kmax"] + 3):
-        g = s_pin - k * P["pad_slide_step"] + 10.0      # centre of each gap between consecutive holes
-        if g - 2.5 < s_post_bot + 4.0 or g + 2.5 > s_post_top - 4.0:
-            continue
-        pads.append(rxf(make_box(g - 2.5, g + 2.5, 38.0, 38.8, -15.0, 15.0)))
-        pads.append(rxf(make_box(g - 2.5, g + 2.5, -38.8, -38.0, -15.0, 15.0)))
-    add_compound(A31, "A31_Patines_Poste", "Patines de deslizamiento UHMW del poste (entre taladros)", pads, "uhmw")
 
     # =====================================================================================
     # LATERAL YOKE (A32): crown block + 2 curved arms + 2 lateral bars (no central bar!)
@@ -1055,18 +781,12 @@ def build_mast_and_pad():
         yloc = nloc - n_mid
         return O_bar + xbar_r * xloc + Np * yloc + zbar_r * thick
 
-    def bar_plate(w_, h_, t_, cx, cn, thick0, r_=16.0):
-        pl_ = rounded_plate(w_, h_, t_, r=r_)
-        return local_to_world(pl_, xbar_r, Np, zbar_r, bar_point(cx, cn, thick0))
-
     def mirY(p):
         return Vector(p.x, -p.y, p.z)
 
     # ---- crown block on top of the post (behind / below the pad's lower-back corner)
     crown_l = rhs_local_box(crown_s0, s_crown_top, -44.0, 44.0, -58.0, 58.0, wall=0.0, fillet=5.0)
     add(A32, "A32_Bloque_Corona", "Bloque de corona del yugo · aluminio 6061-T6 grafito 116×88×30", rxf(crown_l), "alu_graphite")
-    add_compound(A32, "A32_Tornillos_Corona", "Tornillos M8 de fijación de la corona al poste (×2)",
-                 [make_button_bolt(rp(crown_s0 + 15.0, 44.0, sy * 30.0), MV, 8.0, 4.5) for sy in (-1.0, 1.0)], "black_oxide")
 
     # ---- lateral bars: 350×88×10 plates hugging each side of the cushion + backplate
     bar_shape = rounded_plate(340.0, bar_depth, bar_thick, r=24.0).translate(Vector(-5.0, 0.0, 0.0))
@@ -1080,15 +800,9 @@ def build_mast_and_pad():
     add(A32, "A32_Barra_Lateral_R", "Barra lateral de unión respaldo-acolchado R · 340×74×10 con rebaje", bar_R, "graphite_lt")
     add(A32, "A32_Barra_Lateral_L", "Barra lateral de unión respaldo-acolchado L · 340×74×10 con rebaje", bar_L, "graphite_lt")
 
-    # ---- mounting shoes on the outer face of each lateral bar (the arms plug into them)
-    shoe_R = bar_plate(84.0, 46.0, 6.0, cx=-130.0, cn=-75.0, thick0=bar_thick, r_=16.0)
-    shoe_L = shoe_R.mirror(Vector(0.0, 0.0, 0.0), EY)
-    add(A32, "A32_Pata_Brazo_R", "Pata de anclaje del brazo R sobre barra lateral · 84×46×6", shoe_R, "graphite")
-    add(A32, "A32_Pata_Brazo_L", "Pata de anclaje del brazo L sobre barra lateral · 84×46×6", shoe_L, "graphite")
-
-    # ---- curved tubular arms: from the crown sides around the pad's lower corners to the shoes.
-    #      Smooth B-spline sweep Ø30; the ends are coped by the shoe outer-face planes (mitered weld seat).
-    E_R = bar_point(-152.0, -75.0, 16.4)        # centre of the tube footprint on the shoe outer face
+    # ---- curved tubular arms: from the crown sides around the pad's lower corners to the lateral bars.
+    #      Smooth B-spline sweep Ø30; the ends are coped onto the bar outer faces (welded directly, no shoes).
+    E_R = bar_point(-152.0, -75.0, bar_thick)   # centre of the tube end on the bar outer face
     _dE = E_R - PAD_NOM
     _e = (-161.0, _dE.dot(Tp), _dE.dot(Np))     # (t, y, n) of E_R in pad-local axes
     # root: centre of the crown's lateral face (rail s = crown centre, m = 0)
@@ -1101,17 +815,16 @@ def build_mast_and_pad():
     cope_L = cope_R.mirror(Vector(0.0, 0.0, 0.0), EY)
     arm_R = _sweep_spline(arm_ctrl_R, 15.0, t0=EY).cut(cope_R)
     arm_L = _sweep_spline([mirY(p) for p in arm_ctrl_R], 15.0, t0=-EY).cut(cope_L)
-    add(A32, "A32_Brazo_Yugo_R", "Brazo lateral curvo del yugo R · tubo Ø30 (extremo ingleteado a la pata)", arm_R, "graphite")
-    add(A32, "A32_Brazo_Yugo_L", "Brazo lateral curvo del yugo L · tubo Ø30 (extremo ingleteado a la pata)", arm_L, "graphite")
+    add(A32, "A32_Brazo_Yugo_R", "Brazo lateral curvo del yugo R · tubo Ø30 (extremo ingleteado y soldado a la barra)", arm_R, "graphite")
+    add(A32, "A32_Brazo_Yugo_L", "Brazo lateral curvo del yugo L · tubo Ø30 (extremo ingleteado y soldado a la barra)", arm_L, "graphite")
 
-    # ---- bolts: 2 per shoe (M8 through shoe + bar into backplate) + 2 per bar (M8 into backplate)
-    bolts_R = [make_button_bolt(bar_point(-118.0, -85.0, 16.4), zbar_r, 8.0, 4.5),
-               make_button_bolt(bar_point(-102.0, -85.0, 16.4), zbar_r, 8.0, 4.5),
-               make_button_bolt(bar_point(20.0, -86.0, bar_thick), zbar_r, 8.0, 4.5),
-               make_button_bolt(bar_point(130.0, -86.0, bar_thick), zbar_r, 8.0, 4.5)]
-    add_compound(A32, "A32_Tornillos_Lateral_R", "Tornillos M8 barra lateral R (pata ×2 + respaldo ×2)", bolts_R, "black_oxide")
-    bolts_L = [sh.copy().mirror(Vector(0.0, 0.0, 0.0), EY) for sh in bolts_R]
-    add_compound(A32, "A32_Tornillos_Lateral_L", "Tornillos M8 barra lateral L (pata ×2 + respaldo ×2)", bolts_L, "black_oxide")
+    # ---- bolts: 4 M8 per side, from the bar outer face into the backplate
+    bolts = []
+    for bx in (-122.0, -36.0, 50.0, 128.0):
+        bR = make_button_bolt(bar_point(bx, -86.0, bar_thick), zbar_r, 8.0, 4.5)
+        bolts.append(bR)
+        bolts.append(bR.copy().mirror(Vector(0.0, 0.0, 0.0), EY))
+    add_compound(A32, "A32_Tornillos_Lateral", "Tornillos M8 de las barras laterales al respaldo (×8: 4 por lado)", bolts, "black_oxide")
 
     # =====================================================================================
     # PAD CUSHION + BACKPLATE (A33), local pad coordinates (t, y, n)
@@ -1148,9 +861,6 @@ def build_mast_and_pad():
         print("pad channel cut failed:", exc)
     axes = (PAD_T, EY, PAD_N)
     add(A33, "A33_Espuma_Y_Piel", "Pala acolchada · espuma HR 55 + piel PU (canal esternal 42×12)", local_to_world(foam, *axes, PAD_NOM), "pad")
-    inlay = rounded_plate(264.0, rw - 9.0, 2.0, r=rw / 2.0 - 4.7).translate(Vector(0, 0, -rd + 0.3))
-    add(A33, "A33_Canal_Esternal", "Fondo del canal de descarga esternal", local_to_world(inlay, *axes, PAD_NOM), "pad_seam")
-
     # backplate: n from -90 to -82; full pad width at the sides (clamped by the two lateral bars)
     back = pad_prism(-th, -th + 8.0, shrink=0.0, x_in=4.0)
     try:
@@ -1173,8 +883,8 @@ def build_spreadsheet():
         ("Longitud total (mostrada)", P["overall_length"], "mm", "De punta de cuerno a borde de rampa"),
         ("Anchura total (asas)", P["overall_width"], "mm", "Barra pronada ancha, empuñaduras Ø33"),
         ("Altura total (mostrada)", P["overall_height"], "mm", "Parte superior de la pala, ajuste 0"),
-        ("Anchura entre patas", P["frame_width"], "mm", "4 placas de anclaje, huella 550 mm"),
-        ("Perfil principal", "100×50×3", "mm", "RHS S355, ladder + viga base"),
+        ("Anchura entre patas", P["frame_width"], "mm", "2 pletinas de anclaje continuas, huella 550 mm"),
+        ("Perfil principal", "100×50×3", "mm", "RHS S355: largueros, vigas base laterales y travesaños"),
         ("Carga máxima nominal", 250, "kg", "Carga de discos + usuario (referencia L7YX)"),
         ("Peso oficial L7YX (referencia)", 88, "kg", "Referencia fabricante; el CAD supera este valor por ejes Ø40 y refuerzos"),
         ("CINEMÁTICA Y BIOMECÁNICA", "", "", ""),
@@ -1329,8 +1039,6 @@ def main():
     build_demo_plate()
     print(">> pad / mast", flush=True)
     build_mast_and_pad()
-    print(">> branding", flush=True)
-    build_branding()
     print(">> spreadsheet / finalize", flush=True)
     build_spreadsheet()
     finalize()

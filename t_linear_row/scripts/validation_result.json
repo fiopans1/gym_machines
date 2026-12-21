@@ -10,8 +10,8 @@
   "width": 1100.0,
   "height": 1241.15
  },
- "n_objects": 343,
- "n_features": 159,
+ "n_objects": 233,
+ "n_features": 58,
  "expressions": {
   "car360": [
    180.0,
@@ -96,7 +96,7 @@
   }
  ],
  "envelope_car360_pad40": {
-  "xmin": -105.0,
+  "xmin": -84.0,
   "xmax": 1458.2,
   "ymin": -550.0,
   "ymax": 550.0,
