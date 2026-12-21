@@ -132,7 +132,7 @@ make_card("user_side.png", "LR60_Detalle_Pala_Mastil.png", "Detalle · pala acol
           "Pala 330 mm de alto · 300 mm abajo / 240 mm arriba · 90 mm de espesor · canal esternal 42×12 mm",
           crop=det_pad, canvas_w=1800, canvas_h=1400, img_box=(70, 160, 1660, 1170))
 make_card("user_side.png", "LR60_Detalle_Bancada.png", "Detalle · bancada y rampa",
-          "Placas de aluminio anodizado bronce de 5 mm de una pieza (736 mm) · bandas de goma · rampa a 45° (510 mm) · 3 travesaños",
+          "Placas de aluminio anodizado bronce de 5 mm de una pieza (736 mm) · bandas de goma · rampa a 45° (510 mm) · 4 travesaños",
           crop=det_base, canvas_w=1900, canvas_h=1400, img_box=(70, 160, 1760, 1170))
 
 # ---------------------------------------------------------------------------

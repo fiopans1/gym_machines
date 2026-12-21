@@ -438,6 +438,10 @@ def build_platform_frame():
     for i, cx in enumerate((P["platform_x0"] + 15.0, 1030.0, 1235.0)):
         cr = rhs_along(Vector(cx, -yh, zc), Vector(cx, yh, zc), 30.0, 30.0, wall=2.0, xhint=Vector(0, 0, 1), fillet=1.0, hollow=True)
         add(E06, f"E06_Travesano_{i+1}", f"Travesaño bancada #{i+1} · RHS 30×30×2 (736 mm)", cr, "frame")
+    # rear ramp foot crossbar: RHS 30x30x2 (782 mm) welded on the lateral base beams, directly under the
+    # lower ends of the two ramp stringers; it also braces the front edge of the flat foot plate
+    crf = rhs_along(Vector(1201.0, -391.0, zc), Vector(1201.0, 391.0, zc), 30.0, 30.0, wall=2.0, xhint=Vector(1, 0, 0), fillet=1.0, hollow=True)
+    add(E06, "E06_Travesano_Rampa_Trasero", "Travesaño de apoyo de la rampa (pie trasero) · RHS 30×30×2 (782 mm)", crf, "frame")
     # ramp support gussets (2 identical plates standing on crossbar #3, under the ramp)
     gussets = []
     for sg in (-1.0, 1.0):
@@ -456,6 +460,8 @@ def build_platform_frame():
     for sg in (-1.0, 1.0):
         o = Vector(xh, sg * y_edge, P["platform_top_z"]) - zdir_r * (P["plate_t"] + 15.0) - xdir_r * 2.0
         strg = rhs_along(o, o + xdir_r * (L_out - 26.0), 30.0, 28.0, wall=2.0, xhint=ydir_r, fillet=1.0, hollow=True).cut(cut_front)
+        # cut the lower end flat at the top of the rear ramp foot crossbar (z = zf1): the stringer seats on it
+        strg = strg.cut(make_box(-3000.0, 3000.0, -2000.0, 2000.0, -4000.0, zf1))
         zancas.append(strg)
     add_compound(E06, "E06_Zancas_Rampa", "Zancas laterales de rampa (×2) · RHS 30×28×2", zancas, "frame")
     tip_o = Vector(xh, 0.0, P["platform_top_z"]) + xdir_r * (L_out - 32.0) - zdir_r * (P["plate_t"] + 16.0)

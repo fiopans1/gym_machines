@@ -11,8 +11,8 @@ https://gymfactory.eu/product/l7yx-t-bar-linear-row/
 | Huella de anclaje | 550 mm | **550 mm** |
 | Perfil principal | 100×50×3 mm | **RHS 100×50×3 S355** |
 | Carga nominal | 250 kg | **250 kg** (referencia) |
-| Peso | 88 kg (fabricante) | **112,0 kg** calculados (+ disco demo 10,5 kg) |
-| Piezas del modelo | — | **57** (232 objetos con grupos y hoja de parámetros) |
+| Peso | 88 kg (fabricante) | **113,3 kg** calculados (+ disco demo 10,5 kg) |
+| Piezas del modelo | — | **58** (233 objetos con grupos y hoja de parámetros) |
 
 El incremento de masa frente a los 88 kg oficiales es consecuencia directa del sobredimensionado consciente: dos ejes de guía Ø40 mm con 4 cojinetes LM40UU, dos vigas base laterales, pletinas de anclaje continuas de 550 mm y placas de reposapiés de 5 mm.
 
@@ -20,7 +20,7 @@ El incremento de masa frente a los 88 kg oficiales es consecuencia directa del s
 
 - `TBarLinearRow_LR60.FCStd` — modelo nativo (copia también en `entrega/LR60_Linear_Row.FCStd`).
 - `entrega/Memoria_LR60.pdf` — memoria de diseño y biomecánica (15 páginas; fuente HTML en `entrega/Memoria_LR60.html`).
-- `entrega/LR60_Linear_Row_ENSAMBLE.step` — conjunto principal en STEP (sin disco demo, 57 sólidos/compuestos).
+- `entrega/LR60_Linear_Row_ENSAMBLE.step` — conjunto principal en STEP (sin disco demo, 58 sólidos/compuestos).
 - `entrega/LR60_Disco_Demo_20kg.step` — disco bumper demo de 20 kg.
 - `planos/` — planos cotizados (lateral, frontal, planta), esquema biomecánico y PDF `LR60_Planos_y_Biomecanica.pdf`.
 - `entrega/img/` — renders de presentación, detalles, comparativa de poses y animación `LR60_Recorrido.gif` (carrera de 360 mm).
@@ -28,10 +28,10 @@ El incremento de masa frente a los 88 kg oficiales es consecuencia directa del s
 
 ## Versión simplificada para fabricar en casa
 
-El modelo se ha reducido de 159 a **57 piezas** (más de 100 suprimidas; las simétricas idénticas restantes se agrupan como «×2 / ×4 / ×8») sin perder funcionalidad ni rigidez:
+El modelo se ha reducido de 159 a **58 piezas** (más de 100 suprimidas; las simétricas idénticas restantes se agrupan como «×2 / ×4 / ×8») sin perder funcionalidad ni rigidez:
 
 - **Reposapiés de dos piezas**: una placa plana de 736×435×5 mm y una placa de rampa de 736×368×5 mm (aluminio 5052-H32 anodizado bronce), cada una de ancho completo y de una sola pieza. Se eliminan la división central, el hueco, el pedal central, la bisagra de rampa, las tapas traseras y la cantonera. 4 bandas de goma por placa y 6 tornillos M8 por placa.
-- **Soporte de la bancada**: 3 travesaños RHS 30×30×2 mm (736 mm) **soldados directamente** sobre las dos vigas base laterales (sin patines UHMW, sin largueros de subchasis, sin cuarto travesaño), 2 cartelas de rampa, 2 zancas RHS 30×28×2 y travesaño frontal.
+- **Soporte de la bancada**: 3 travesaños RHS 30×30×2 mm (736 mm) **soldados directamente** sobre las dos vigas base laterales (sin patines UHMW ni largueros de subchasis) + un **4.º travesaño RHS 30×30×2 de 782 mm bajo el pie de la rampa**, sobre el que se asientan las dos zancas RHS 30×28×2 (cortadas a plano en su pie) y que arriostra el borde delantero de la placa plana; 2 cartelas de rampa y travesaño frontal.
 - **Base**: dos vigas base laterales RHS 100×50×3 mm (sin viga central ni tapas frontales), **2 refuerzos diagonales RHS 50×50×3** entre la cara frontal de cada larguero y la viga base (sustituyen a las cartelas laterales caladas de 6 mm; sin travesaño trasero inferior), 2 patas delanteras RHS 60×60×3 (94 mm), **dos pletinas de anclaje continuas de 550 mm** (trasera 184×550×6 y delantera 120×550×8) con sus dos bases de goma y 8 pernos M12. Se eliminan las cartelas de pie y las 4 placas individuales.
 - **Carrito**: caja hueca de aluminio 6061-T6 (6 mm) + placa frontal de 8 mm con 6 tornillos M10 + 4 cojinetes LM40UU. Se eliminan ventanas, tapas laterales, acentos, tornillería de adorno y los 16 tornillos de retenes.
 - **Asas**: una estructura soldada de tubos (2 postes Ø32, barra Ø32×1100, 2 arcos Ø30, 2 ramas Ø28 y 4 almas) + 6 empuñaduras inox moleteadas Ø33. Se eliminan bridas, topes, anillos y tornillos de fijación.

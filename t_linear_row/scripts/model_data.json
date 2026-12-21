@@ -98,7 +98,7 @@
    "width": 1100.0,
    "height": 1241.1492396710146
   },
-  "machine_mass_kg": 111.97240557498432,
+  "machine_mass_kg": 113.29746866127076,
   "demo_plate_mass_kg": 10.532709518912704,
   "module_mass_kg": {
    "E01 \u00b7 Chasis inclinado 100\u00d750\u00d73": 15.000067977105864,
@@ -106,7 +106,7 @@
    "E05 \u00b7 Resortes y topes": 2.1049161505339935,
    "E03 \u00b7 Vigas base laterales y cartelas": 19.353163290979822,
    "E02 \u00b7 Base, patas y anclajes": 12.092642332328936,
-   "E06 \u00b7 Soporte de la bancada": 6.9232052192439975,
+   "E06 \u00b7 Soporte de la bancada": 8.24826830553043,
    "E07 \u00b7 Reposapi\u00e9s (placas antideslizantes)": 9.17112987013958,
    "A21 \u00b7 Cuerpo del carrito": 5.385168022445202,
    "A22 \u00b7 Sistema de asas (3 pares)": 8.616412591743732,
@@ -602,6 +602,24 @@
   },
   {
    "module": "E06 \u00b7 Soporte de la bancada",
+   "name": "E06_Travesano_Rampa_Trasero",
+   "label": "Travesa\u00f1o de apoyo de la rampa (pie trasero) \u00b7 RHS 30\u00d730\u00d72 (782 mm)",
+   "color": "frame",
+   "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
+   "volume_mm3": 174624.2676121759,
+   "mass_kg": 1.3708005007555808,
+   "visible": true,
+   "bbox": [
+    1185.9999998999997,
+    1216.0000001,
+    -391.0000001000001,
+    391.0000001000001,
+    213.99999989999998,
+    244.0000001
+   ]
+  },
+  {
+   "module": "E06 \u00b7 Soporte de la bancada",
    "name": "E06_Cartelas_Rampa",
    "label": "Cartelas soporte rampa (\u00d72) \u00b7 6 mm",
    "color": "frame",
@@ -624,15 +642,15 @@
    "label": "Zancas laterales de rampa (\u00d72) \u00b7 RHS 30\u00d728\u00d72",
    "color": "frame",
    "material": "Acero S355 \u00b7 pintura epoxi negra (RHS 100\u00d750\u00d73)",
-   "volume_mm3": 147107.85422999485,
-   "mass_kg": 1.1547966557054594,
+   "volume_mm3": 141281.4320046257,
+   "mass_kg": 1.1090592412363116,
    "visible": true,
    "bbox": [
     1197.4833852044626,
     1458.1904921856494,
     -391.0000001,
     391.0000001,
-    224.5441557772843,
+    243.99999989999944,
     485.95836953965744
    ]
   },
