@@ -31,15 +31,14 @@ P = dict(
     # ladder
     s_beam_build0=-20.0, s_beam_build1=1040.0, s_top_cut=946.0,
     z_top_frame=820.0, z_foot_top=20.0,
-    top_cross_s0=896.0, top_cross_s1=938.0, top_cross_y0=45.0,
-    sleeve_s0=888.0, sleeve_s1=938.0,
+    top_cross_s0=890.0, top_cross_s1=940.0, top_cross_hole=80.0,
     beam_y=225.0, beam_w=50.0, beam_h=100.0, beam_t=3.0,
     # guide system / carriage
-    shaft_y=105.0, shaft_r=20.0, shaft_s0=50.0, shaft_s1=896.0,
+    shaft_y=105.0, shaft_r=20.0, shaft_s0=50.0, shaft_s1=890.0,
     s_c_rest=420.0, stroke=360.0, box_half_s=100.0,
     box_m0=-65.0, box_m1=65.0, box_half_y=165.0,
     lower_cross_s=50.0, upper_cross_s=950.0,
-    bumper_s0=885.0, bumper_s1=896.0, carriage_hole=84.0,
+    bumper_s0=885.0, bumper_s1=890.0, carriage_hole=84.0,
     spring_s0=95.0, spring_s1=300.0,
     # handles (carriage local)
     handle_h=150.0, handle_d=120.0, arch_apex_h=370.0,
@@ -305,30 +304,29 @@ def build_ladder():
         beam = beam.cut(make_box(-3000, 3000, -2000, 2000, P["z_top_frame"], 4000))
         add(E01, f"E01_Larguero_{side}", f"Larguero inclinado {side} · RHS 100×50×3", beam, "frame")
 
-    # top crossbeam: two simple RHS 100x50x3 halves (no bores) welded to a square guide sleeve (RHS 90x90x5)
+    # top crossbeam: ONE straight RHS 100x50x3 tube (same stock as the ladder / base beams) welded
+    # between the two ladder beams; the square 80x80 guide bore for the post is cut through its two 3 mm
+    # end walls (50 mm guide length) and a Ø13 pin bore is cut in the front wall for the height lock.
     wedge = make_box(-3000, 3000, -2000, 2000, P["z_top_frame"], 4000)
     s0, s1 = P["top_cross_s0"], P["top_cross_s1"]
-    yh = P["top_cross_y0"]
-    for side_tag, y0, y1 in (("L", -200.0, -yh), ("R", yh, 200.0)):
-        outer = Part.makeBox(s1 - s0, 100.0, y1 - y0); outer.translate(Vector(s0, -50.0, y0))
-        inner = Part.makeBox(s1 - s0 - 6.0, 94.0, (y1 - y0) - 4.0); inner.translate(Vector(s0 + 3.0, -47.0, y0 + 2.0))
-        ledges = [e for e in outer.Edges if abs(e.tangentAt(e.FirstParameter).z) > 0.9]
-        try:
-            outer = outer.makeFillet(2.0, ledges)
-        except Exception:
-            pass
-        half = rxf(outer.cut(inner)).cut(wedge)
-        add(E01, f"E01_Travesano_Superior_{side_tag}", f"Semi-travesaño superior {side_tag} · RHS 100×50×3", half, "frame")
-    # fixed guide sleeve: stock square tube RHS 90x90x5, through-bored 80x80, welded between the two halves
-    sl0, sl1 = P["sleeve_s0"], P["sleeve_s1"]
-    slv_o = Part.makeBox(sl1 - sl0, 90.0, 90.0); slv_o.translate(Vector(sl0, -45.0, -45.0))
+    yh = 200.0                                      # inner faces of the ladder beams (2*225 - 50)
+    outer = Part.makeBox(s1 - s0, 100.0, 2.0 * yh); outer.translate(Vector(s0, -50.0, -yh))
     try:
-        ledges = [e for e in slv_o.Edges if abs(e.tangentAt(e.FirstParameter).z) > 0.9]
-        slv_o = slv_o.makeFillet(2.0, ledges)
+        ledges = [e for e in outer.Edges if abs(e.tangentAt(e.FirstParameter).z) > 0.9]
+        outer = outer.makeFillet(2.0, ledges)
     except Exception:
         pass
-    slv_i = Part.makeBox((sl1 - sl0) + 20.0, 80.0, 80.0); slv_i.translate(Vector(sl0 - 10.0, -40.0, -40.0))
-    add(E01, "E01_Camisa_Guia", f"Camisa guía del poste · RHS 90×90×5 ({int(sl1 - sl0)} mm, alojamiento pasante 80×80)", rxf(slv_o.cut(slv_i)), "frame")
+    inner = Part.makeBox(s1 - s0 - 6.0, 94.0, 2.0 * yh + 4.0); inner.translate(Vector(s0 + 3.0, -47.0, -yh - 2.0))
+    tube = outer.cut(inner)
+    # square post opening 80x80 along the rail (through the two 3 mm walls of the tube)
+    hw = P["top_cross_hole"] / 2.0
+    hole = Part.makeBox((s1 - s0) + 20.0, 2.0 * hw, 2.0 * hw); hole.translate(Vector(s0 - 10.0, -hw, -hw))
+    tube = tube.cut(hole)
+    # Ø13 pin bore through the front wall (m = +50) at the fixed pin position s_lock
+    pin_bore = make_cyl(Vector(P["s_lock"], 40.0, 0.0), Vector(P["s_lock"], 56.0, 0.0), 6.5, segs=32)
+    tube = tube.cut(pin_bore)
+    crossbar = rxf(tube).cut(wedge)
+    add(E01, "E01_Travesano_Superior", "Travesaño superior · RHS 100×50×3 (400 mm, alojamiento pasante 80×80)", crossbar, "frame")
 
 
 # ============================================================================
@@ -434,39 +432,38 @@ def build_platform_frame():
     zf0, zf1 = P["platform_frame_z0"], P["platform_frame_z1"]      # 214..244 (rest on the lateral base beams)
     zc = 0.5 * (zf0 + zf1)
     yh = P["plate_w"] / 2.0                                         # 368 mm
-    # three crossbars welded on top of the lateral base beams, full platform width
-    for i, cx in enumerate((P["platform_x0"] + 15.0, 1030.0, 1235.0)):
-        cr = rhs_along(Vector(cx, -yh, zc), Vector(cx, yh, zc), 30.0, 30.0, wall=2.0, xhint=Vector(0, 0, 1), fillet=1.0, hollow=True)
-        add(E06, f"E06_Travesano_{i+1}", f"Travesaño bancada #{i+1} · RHS 30×30×2 (736 mm)", cr, "frame")
-    # rear ramp foot crossbar: RHS 30x30x2 (782 mm) welded on the lateral base beams, directly under the
-    # lower ends of the two ramp stringers; it also braces the front edge of the flat foot plate
-    crf = rhs_along(Vector(1201.0, -391.0, zc), Vector(1201.0, 391.0, zc), 30.0, 30.0, wall=2.0, xhint=Vector(1, 0, 0), fillet=1.0, hollow=True)
-    add(E06, "E06_Travesano_Rampa_Trasero", "Travesaño de apoyo de la rampa (pie trasero) · RHS 30×30×2 (782 mm)", crf, "frame")
-    # ramp support gussets (2 identical plates standing on crossbar #3, under the ramp)
-    gussets = []
-    for sg in (-1.0, 1.0):
-        pts = [(xh - 10.0, zf1), (xh + 122.0, zf1), (xh + 156.0, 393.0), (xh + 130.0, 393.0), (xh + 68.0, 305.0)]
-        gussets.append(plate_local_xz(pts, 6.0, y_center=sg * 185.0))
-    add_compound(E06, "E06_Cartelas_Rampa", "Cartelas soporte rampa (×2) · 6 mm", gussets, "frame")
-    # ramp side stringers (RHS 30x28x2) and front cross stringer
+    x0_flat = P["platform_x0"]
+    # crossbars under the flat plate: RHS 50x30x3, full platform width, welded on the base beams
+    for i, cx in enumerate((x0_flat + 25.0, x0_flat + 0.5 * (xh - x0_flat))):
+        cr = rhs_along(Vector(cx, -yh, zc), Vector(cx, yh, zc), 50.0, 30.0, wall=3.0, xhint=Vector(1, 0, 0), fillet=2.0, hollow=True, closed_ends=True)
+        add(E06, f"E06_Travesano_{i+1}", f"Travesaño bancada #{i+1} · RHS 50×30×3 (736 mm)", cr, "frame")
+    # stout hinge crossbar RHS 100x30x3 (736 mm): supports the front edge of the flat plate and the
+    # flat-machined seats of the three ramp stringers right above the front legs
+    cxh = xh + 5.0
+    crh = rhs_along(Vector(cxh, -yh, zc), Vector(cxh, yh, zc), 100.0, 30.0, wall=3.0, xhint=Vector(1, 0, 0), fillet=2.0, hollow=True, closed_ends=True)
+    add(E06, "E06_Travesano_3", "Travesaño de bisagra de la rampa · RHS 100×30×3 (736 mm)", crh, "frame")
+
+    # ramp underframe: 3 longitudinal RHS 50x30x3 stringers (two at the plate edges + one central)
+    # running up the 45 deg slope from the hinge crossbar to a RHS 50x30x3 tip crossbar
     ra = math.radians(P["ramp_angle_deg"])
     xdir_r = Vector(math.cos(ra), 0.0, math.sin(ra))
-    ydir_r = Vector(0.0, 1.0, 0.0)
     zdir_r = Vector(-math.sin(ra), 0.0, math.cos(ra))
+    ydir_r = Vector(0.0, 1.0, 0.0)
     L_out = P["platform_ramp_len"]
-    y_edge = yh + 8.0
-    cut_front = make_box(P["front_extent_x"], P["front_extent_x"] + 300.0, -700.0, 700.0, -100.0, 900.0)
-    zancas = []
-    for sg in (-1.0, 1.0):
-        o = Vector(xh, sg * y_edge, P["platform_top_z"]) - zdir_r * (P["plate_t"] + 15.0) - xdir_r * 2.0
-        strg = rhs_along(o, o + xdir_r * (L_out - 26.0), 30.0, 28.0, wall=2.0, xhint=ydir_r, fillet=1.0, hollow=True).cut(cut_front)
-        # cut the lower end flat at the top of the rear ramp foot crossbar (z = zf1): the stringer seats on it
-        strg = strg.cut(make_box(-3000.0, 3000.0, -2000.0, 2000.0, -4000.0, zf1))
-        zancas.append(strg)
-    add_compound(E06, "E06_Zancas_Rampa", "Zancas laterales de rampa (×2) · RHS 30×28×2", zancas, "frame")
-    tip_o = Vector(xh, 0.0, P["platform_top_z"]) + xdir_r * (L_out - 32.0) - zdir_r * (P["plate_t"] + 16.0)
-    cr = rhs_along(tip_o - ydir_r * (y_edge - 12.0), tip_o + ydir_r * (y_edge - 12.0), 26.0, 28.0, wall=2.0, xhint=xdir_r, fillet=1.0, hollow=True).cut(cut_front)
-    add(E06, "E06_Travesano_Rampa", "Travesaño frontal de rampa · RHS 26×28×2", cr, "frame")
+    H_ramp = Vector(xh, 0.0, P["platform_top_z"])
+    d_c = -(P["plate_t"] + 15.0)                   # tube centre: top face touches the plate underside (d = -5)
+    l0, l1 = 0.0, L_out - 80.0
+    cut_seat = make_box(-3000.0, 3000.0, -2000.0, 2000.0, -4000.0, zf1)   # flat seat at z = zf1 on the hinge crossbar
+    stringers = []
+    for yc in (-yh + 25.0, 0.0, yh - 25.0):
+        pts = H_ramp + ydir_r * yc + zdir_r * d_c
+        strg = rhs_along(pts + xdir_r * l0, pts + xdir_r * l1, 50.0, 30.0, wall=3.0, xhint=ydir_r, fillet=2.0, hollow=True)
+        strg = strg.cut(cut_seat)
+        stringers.append(strg)
+    add_compound(E06, "E06_Largueros_Rampa", "Largueros de la rampa (×3) · RHS 50×30×3 bajo la placa", stringers, "frame")
+    tip_c = H_ramp + xdir_r * (l1 + 25.0) + zdir_r * d_c
+    cr = rhs_along(tip_c - ydir_r * yh, tip_c + ydir_r * yh, 50.0, 30.0, wall=3.0, xhint=xdir_r, fillet=2.0, hollow=True, closed_ends=True)
+    add(E06, "E06_Travesano_Rampa", "Travesaño frontal de rampa · RHS 50×30×3 (736 mm)", cr, "frame")
 
 
 def build_footplates():
@@ -722,10 +719,10 @@ def _sweep_spline(points, tube_r, t0=None, t1=None):
 # ============================================================================
 def build_mast_and_pad():
     # =====================================================================================
-    # FIXED HEIGHT LOCK (E09): mounted on the front face of the guide hub (does not move)
+    # FIXED HEIGHT LOCK (E09): mounted on the front face of the top crossbar (does not move)
     # =====================================================================================
     s_pin = P["s_lock"]                    # rail-s of the locking pin (912)
-    p_lock = rp(s_pin, 45.0, 0.0)          # centre of the lock on the guide sleeve front face (m=+45)
+    p_lock = rp(s_pin, 50.0, 0.0)          # centre of the lock on the crossbar front face (m=+50)
     add(E09, "E09_Carcasa_Perno", "Carcasa del pasador de altura · Ø42×26", make_cyl(p_lock, p_lock + MV * 26.0, 21.0), "alu_dark")
     add(E09, "E09_Perno_Altura", "Pasador de bloqueo Ø12,6 · acero inox", make_cyl(p_lock - MV * 24.0, p_lock + MV * 55.0, 6.3), "stainless")
     spr = []
@@ -880,7 +877,7 @@ def build_spreadsheet():
         ("Anchura total (asas)", P["overall_width"], "mm", "Barra pronada ancha, empuñaduras Ø33"),
         ("Altura total (mostrada)", P["overall_height"], "mm", "Parte superior de la pala, ajuste 0"),
         ("Anchura entre patas", P["frame_width"], "mm", "2 pletinas de anclaje continuas, huella 550 mm"),
-        ("Perfil principal", "100×50×3", "mm", "RHS S355: largueros, vigas base laterales y travesaños"),
+        ("Perfil principal", "100×50×3", "mm", "RHS S355: largueros, travesaño superior, vigas base y refuerzos"),
         ("Carga máxima nominal", 250, "kg", "Carga de discos + usuario (referencia L7YX)"),
         ("Peso oficial L7YX (referencia)", 88, "kg", "Referencia fabricante; el CAD supera este valor por ejes Ø40 y refuerzos"),
         ("CINEMÁTICA Y BIOMECÁNICA", "", "", ""),
@@ -889,7 +886,7 @@ def build_spreadsheet():
         ("Carrera lineal", P["stroke"], "mm", "Guías Ø40, 4 cojinetes LM40UU"),
         ("Carrera del carro (actual)", "=Carro_Set_mm", "mm", "0..360 · editable en fila 20"),
         ("Altura de pala (actual)", "=Pala_Set_mm", "mm", "-120..+40 en pasos de 20 · editable en fila 21"),
-        ("Posiciones de altura de pala", 9, "uds", "Pasador Ø12,6 en el nodo guía, paso 20 mm"),
+        ("Posiciones de altura de pala", 9, "uds", "Pasador Ø12,6 en el travesaño superior, paso 20 mm"),
         ("Estatura cubierta", "150–200", "cm", "Verificado por modelo antropométrico"),
         ("Factor de carga (sin 60°)", round(SA, 4), "—", "86.6% del peso de disco como resistencia"),
         ("AJUSTES RÁPIDOS (EDITABLES)", "", "", ""),
@@ -979,7 +976,7 @@ def finalize():
     m_plates = 150.0
     normal_150 = (m_plates + moving_mass) * g * 0.5 / 4.0     # per bearing, static
     normal_250 = (250.0) * g * 0.5 / 4.0
-    E = 210e3; I = math.pi * 40.0 ** 4 / 64.0; L_span = 846.0  # mm (support centres: lower crossbar s=50, top crossbeam s=896)
+    E = 210e3; I = math.pi * 40.0 ** 4 / 64.0; L_span = P["shaft_s1"] - P["shaft_s0"]  # 840 mm (s=50 to top crossbar rear face s=890)
     F_shaft_150 = (m_plates + moving_mass) * g * 0.5 / 2.0        # N per shaft (normal component)
     F_shaft_250 = 250.0 * g * 0.5 / 2.0
     defl_150 = F_shaft_150 * L_span ** 3 / (48.0 * E * I)          # mm
@@ -1001,7 +998,7 @@ def finalize():
             (25, "Masa móvil (carrito + asas + cuerno)", round(moving_mass, 1), "kg", "Masa que desplaza a lo largo del riel"),
             (26, "Resistencia inicial equivalente", round(moving_mass * SA, 1), "kg-eq", "Masa móvil × sin 60° (sin fricción)"),
             (27, "Carga normal por cojinete @ 150 kg placas", round(normal_150, 0), "N", "LM40UU: C=2160 N, C0=4020 N"),
-            (28, "Deflexión máx. eje @ 150 kg placas", round(defl_150, 2), "mm", "Eje Ø40, luz 950 mm, carga centrada"),
+            (28, "Deflexión máx. eje @ 150 kg placas", round(defl_150, 2), "mm", "Eje Ø40, luz 840 mm, carga centrada"),
             (29, "FS dinámico cojinete @ 150 kg (2,5 g)", round(2160.0 / (normal_150 * 2.5), 1), "—", "Frente a C = 2160 N"),
             (30, "FS estático cojinete @ 250 kg", round(4020.0 / normal_250, 1), "—", "Frente a C0 = 4020 N"),
         ]

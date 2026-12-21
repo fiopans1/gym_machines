@@ -10,8 +10,8 @@
   "width": 1100.0,
   "height": 1241.15
  },
- "n_objects": 233,
- "n_features": 58,
+ "n_objects": 229,
+ "n_features": 54,
  "expressions": {
   "car360": [
    180.0,
@@ -34,65 +34,65 @@
   {
    "pad_set": -120,
    "hole_index": -6,
-   "hole_s_nominal": 1032,
+   "hole_s_nominal": 1032.0,
    "inside_post": true,
-   "aligned_s": 912
+   "aligned_s": 912.0
   },
   {
    "pad_set": -100,
    "hole_index": -5,
-   "hole_s_nominal": 1012,
+   "hole_s_nominal": 1012.0,
    "inside_post": true,
-   "aligned_s": 912
+   "aligned_s": 912.0
   },
   {
    "pad_set": -80,
    "hole_index": -4,
-   "hole_s_nominal": 992,
+   "hole_s_nominal": 992.0,
    "inside_post": true,
-   "aligned_s": 912
+   "aligned_s": 912.0
   },
   {
    "pad_set": -60,
    "hole_index": -3,
-   "hole_s_nominal": 972,
+   "hole_s_nominal": 972.0,
    "inside_post": true,
-   "aligned_s": 912
+   "aligned_s": 912.0
   },
   {
    "pad_set": -40,
    "hole_index": -2,
-   "hole_s_nominal": 952,
+   "hole_s_nominal": 952.0,
    "inside_post": true,
-   "aligned_s": 912
+   "aligned_s": 912.0
   },
   {
    "pad_set": -20,
    "hole_index": -1,
-   "hole_s_nominal": 932,
+   "hole_s_nominal": 932.0,
    "inside_post": true,
-   "aligned_s": 912
+   "aligned_s": 912.0
   },
   {
    "pad_set": 0,
    "hole_index": 0,
-   "hole_s_nominal": 912,
+   "hole_s_nominal": 912.0,
    "inside_post": true,
-   "aligned_s": 912
+   "aligned_s": 912.0
   },
   {
    "pad_set": 20,
    "hole_index": 1,
-   "hole_s_nominal": 892,
+   "hole_s_nominal": 892.0,
    "inside_post": true,
-   "aligned_s": 912
+   "aligned_s": 912.0
   },
   {
    "pad_set": 40,
    "hole_index": 2,
-   "hole_s_nominal": 872,
+   "hole_s_nominal": 872.0,
    "inside_post": true,
-   "aligned_s": 912
+   "aligned_s": 912.0
   }
  ],
  "envelope_car360_pad40": {

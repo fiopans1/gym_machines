@@ -170,11 +170,16 @@ print("A30 vs A00 positions with hits:", {k: len(v) for k, v in res["A30_vs_A00"
 
 # ---------------------------------------------------------------- pin alignment
 pin_ok = []
+P = json.load(open(os.path.join(HERE, "model_data.json")))["params"]
+s_post_top = P["s_post_nom"] - P["crown_len"]
+s_post_bot = s_post_top - P["post_len"]
+s_loc = P["s_lock"]
 for pad in (-120, -100, -80, -60, -40, -20, 0, 20, 40):
     # post holes in world: rail-s = (s_pin - k*20) + pad ; aligned when equals s_pin -> k = pad/20
     k = int(round(pad / 20.0))
-    sh_nom = 912 - k * 20
-    pin_ok.append(dict(pad_set=pad, hole_index=k, hole_s_nominal=sh_nom, inside_post=bool(840 + 12 <= sh_nom <= 1074 - 12),
+    sh_nom = s_loc - k * 20
+    pin_ok.append(dict(pad_set=pad, hole_index=k, hole_s_nominal=sh_nom,
+                       inside_post=bool(s_post_bot + 12 <= sh_nom <= s_post_top - 12),
                        aligned_s=sh_nom + pad))
 res["pin_alignment"] = pin_ok
 print("pin alignment:", pin_ok)

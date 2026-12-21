@@ -220,9 +220,10 @@ def chamfer_edges(shape, dist, selector=None):
         return shape
 
 
-def rhs_along(p0, p1, width, height, wall=3.0, xhint=None, fillet=1.5, hollow=True):
+def rhs_along(p0, p1, width, height, wall=3.0, xhint=None, fillet=1.5, hollow=True, closed_ends=False):
     """Hollow rectangular tube from p0 to p1.
-    width is along local x (xhint, projected), height along local y."""
+    width is along local x (xhint, projected), height along local y.
+    closed_ends=True leaves solid end caps of 'wall' thickness at both tube ends."""
     p0 = Vector(p0); p1 = Vector(p1)
     d = p1 - p0
     L = d.Length
@@ -237,8 +238,12 @@ def rhs_along(p0, p1, width, height, wall=3.0, xhint=None, fillet=1.5, hollow=Tr
         except Exception:
             pass
     if hollow and wall > 0:
-        inner = Part.makeBox(width - 2 * wall, height - 2 * wall, L + 2.0)
-        inner.translate(Vector(-width / 2.0 + wall, -height / 2.0 + wall, -1.0))
+        if closed_ends:
+            inner = Part.makeBox(width - 2 * wall, height - 2 * wall, L - 2.0 * wall)
+            inner.translate(Vector(-width / 2.0 + wall, -height / 2.0 + wall, wall))
+        else:
+            inner = Part.makeBox(width - 2 * wall, height - 2 * wall, L + 2.0)
+            inner.translate(Vector(-width / 2.0 + wall, -height / 2.0 + wall, -1.0))
         try:
             outer = outer.cut(inner)
         except Exception as exc:
