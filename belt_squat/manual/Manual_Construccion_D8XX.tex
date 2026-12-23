@@ -1,0 +1,138 @@
+% ===========================================================================
+%  D8XX Belt Squat Machine — Manual de construcción paso a paso
+%  Compilar con:  tectonic -X compile Manual_Construccion_D8XX.tex
+% ===========================================================================
+\documentclass[10pt,a4paper]{article}
+\input{preambulo}
+
+\hypersetup{
+  pdftitle={D8XX Belt Squat Machine — Manual de construcción},
+  pdfauthor={Proyecto belt\_squat},
+  pdfsubject={Despiece ilustrado, fabricación de piezas y montaje paso a paso},
+  pdfkeywords={D8XX, belt squat, FreeCAD, manual de construcción, soldadura, montaje}
+}
+
+\begin{document}
+
+% ===========================================================================
+%  PORTADA
+% ===========================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[ink] (current page.north west) rectangle ([xshift=6mm]current page.south west);
+  \fill[accent] ([xshift=6mm]current page.north west) rectangle ([xshift=8.2mm]current page.south west);
+  \fill[paper] ([xshift=8.2mm,yshift=-250mm]current page.north west) rectangle (current page.south east);
+\end{tikzpicture}
+
+\vspace*{3mm}
+{\sffamily\bfseries\fontsize{8.4}{10.5}\selectfont\color{accent}\MakeUppercase{Proyecto belt\_squat \,·\, Guía de fabricación y montaje}}\\[2.5mm]
+{\displayfont\fontsize{38}{41}\selectfont D8XX Belt Squat\\[1.5mm]{\displayfontbold\color{accent}Manual de construcción}}\\[3mm]
+{\fontsize{12.2}{15.5}\selectfont\color{graphite} Cómo fabricar y montar la máquina paso a paso: piezas necesarias, plantillas de corte, secuencia de ensamblaje y verificaciones.}\\[4mm]
+
+\begin{tcolorbox}[enhanced,colback=white,colframe=lightsteel,boxrule=0.5pt,arc=3mm,left=2mm,right=2mm,top=2mm,bottom=2mm,halign=center]
+  \includegraphics[width=0.80\linewidth,height=102mm,keepaspectratio]{figuras/hero_foto.png}
+\end{tcolorbox}
+
+\vspace{1.5mm}
+\begin{minipage}[t]{0.235\textwidth}
+  \begin{tcolorbox}[enhanced,colback=white,colframe=lightsteel,boxrule=0.5pt,arc=2mm,top=2mm,bottom=2mm,before skip=0pt,after skip=0pt]
+    {\displayfontbold\fontsize{9.9}{12}\selectfont 1210\,×\,1580\,×\,1175}\\[0.5mm]
+    {\sffamily\scriptsize\color{steel}Envolvente (ancho × fondo × alto, mm)}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.235\textwidth}
+  \begin{tcolorbox}[enhanced,colback=white,colframe=lightsteel,boxrule=0.5pt,arc=2mm,top=2mm,bottom=2mm,before skip=0pt,after skip=0pt]
+    {\displayfontbold\fontsize{14}{15}\selectfont 500 kg}\\[0.5mm]
+    {\sffamily\scriptsize\color{steel}Carga máxima en discos de 50 mm}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.235\textwidth}
+  \begin{tcolorbox}[enhanced,colback=white,colframe=lightsteel,boxrule=0.5pt,arc=2mm,top=2mm,bottom=2mm,before skip=0pt,after skip=0pt]
+    {\displayfontbold\fontsize{13}{15}\selectfont 79 piezas}\\[0.5mm]
+    {\sffamily\scriptsize\color{steel}CAD · 5 conjuntos y 6 etapas de montaje}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.235\textwidth}
+  \begin{tcolorbox}[enhanced,colback=white,colframe=lightsteel,boxrule=0.5pt,arc=2mm,top=2mm,bottom=2mm,before skip=0pt,after skip=0pt]
+    {\displayfontbold\fontsize{13}{15}\selectfont 2 brazos}\\[0.5mm]
+    {\sffamily\scriptsize\color{steel}Horquilla RHS 120×40×3; hueco central de 60 mm}
+  \end{tcolorbox}
+\end{minipage}
+
+\vspace{3mm}
+{\footnotesize\color{steel}
+\textbf{Documento:} Manual de construcción paso a paso \,·\, Rev. 1.0 \,·\, Diciembre 2026\par
+\textbf{Modelo base:} \texttt{D8XX\_Belt\_Squat\_Original.FCStd} (FreeCAD 26.3) \,·\, \textbf{Fuente:} \texttt{manual/Manual\_Construccion\_D8XX.tex}\par
+\textbf{Ilustraciones:} renders del modelo 3D y esquemas TikZ \,·\, \textbf{Medidas:} milímetros}\\[3mm]
+
+{\scriptsize\color{steel}\textbf{Aviso importante.} Este manual describe la fabricación de un prototipo a partir de un diseño conceptual en FreeCAD. Antes de construir o usar la máquina deben revisarse las soldaduras, el cálculo estructural y la prueba de carga indicada en el capítulo 7. La soldadura, el corte y el levantamiento de piezas pesadas entrañan riesgos: trabajar con equipo de protección y personal cualificado. El cinturón, la cadena, los mosquetones y los discos no forman parte de este manual.}
+
+\end{titlepage}
+\setcounter{page}{2}
+
+% ===========================================================================
+%  CONTENIDO Y MODO DE EMPLEO
+% ===========================================================================
+\clearpage
+\thispagestyle{fancy}
+\markboth{Contenido y modo de empleo}{}
+\kicker{Guía de uso}
+{\displayfont\fontsize{25}{28}\selectfont Contenido y modo de empleo}\par\vspace{2mm}
+{\color{accent}\rule{24mm}{1.2mm}}\par\vspace{3.5mm}
+
+\setcounter{tocdepth}{1}
+\renewcommand{\contentsname}{}
+\tableofcontents
+\vspace{3mm}
+
+\begin{minipage}[t]{0.49\textwidth}
+  \vspace{0pt}
+  \begin{tcolorbox}[enhanced,colback=paper,colframe=lightsteel,boxrule=0.5pt,arc=2mm,left=3.4mm,right=3.4mm,top=2.8mm,bottom=2.8mm,title={\sffamily\bfseries Cómo usar este manual},coltitle=ink,colbacktitle=paper,fonttitle=\sffamily\bfseries,attach title to upper={\par\vspace{1.2mm}\hrule height 0.4pt\vspace{1.6mm}}]
+  \small
+  El manual sigue el orden de un taller: primero se conocen las piezas y se preparan los materiales (capítulos 1 a 3); después se fabrican y sueldan los subconjuntos (capítulo 4); luego se ensambla todo paso a paso (capítulo 5) y se ajusta, prueba y usa (capítulos 6 a 8).
+  \begin{itemize}
+    \item \textbf{Códigos:} cada pieza tiene un código (\texttt{T01}, \texttt{C03}, \texttt{I02}\dots) que se repite en las listas de corte, en las figuras y en los pasos de montaje.
+    \item \textbf{Cotas:} todas las medidas están en milímetros. Eje \textbf{Y}: de atrás (0) hacia el usuario (1580). Eje \textbf{Z}: altura desde el suelo. Eje \textbf{X}: lateral, 0 en el centro.
+    \item \textbf{Colores en las etapas:} las piezas ya montadas se muestran en \textcolor{mist}{gris claro} y las que se añaden en cada paso, en su color real.
+    \item \textbf{Antes de cortar:} comprobar dos veces cada cota. Cortar con 1--2 mm de margen y ajustar al final en los apoyos.
+  \end{itemize}
+  \end{tcolorbox}
+  \vspace{1.5mm}
+  \begin{tcolorbox}[enhanced,colback=accentlt,colframe=accent,boxrule=0.5pt,arc=2mm,left=3.4mm,right=3.4mm,top=2.8mm,bottom=2.8mm,title={\sffamily\bfseries Antes de encender la soldadora},coltitle=ink,colbacktitle=accentlt,fonttitle=\sffamily\bfseries,attach title to upper={\par\vspace{1.2mm}\hrule height 0.4pt\vspace{1.6mm}}]
+  \small
+  Reúne EPI (pantalla, guantes, polainas, mascarilla), extintor, escuadras magnéticas y un lugar ventilado. No sueldes sobre madera, goma ni pintura. Trabaja con una segunda persona cuando manipules piezas pesadas.
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \vspace{0pt}
+  \begin{tcolorbox}[enhanced,colback=accent2lt,colframe=accent2,boxrule=0.5pt,arc=2mm,left=3.4mm,right=3.4mm,top=2.8mm,bottom=2.8mm,title={\sffamily\bfseries Ruta rápida},coltitle=ink,colbacktitle=accent2lt,fonttitle=\sffamily\bfseries,attach title to upper={\par\vspace{1.2mm}\hrule height 0.4pt\vspace{1.6mm}}]
+  \small
+  \textbf{1.} Comprar y cortar perfiles, chapas, inox y tornillería (capítulo 3).\par
+  \textbf{2.} Fabricar plataformas, horquilla, peine, mástil, soporte y balancín (capítulo 4).\par
+  \textbf{3.} Consultar plantillas y esquemas acotados (capítulo 6).\par
+  \textbf{4.} Montar en 6 etapas (capítulo 5).\par
+  \textbf{5.} Pintar, ajustar, engrasar y probar (capítulo 7).
+  \end{tcolorbox}
+  \vspace{1.5mm}
+  \begin{tcolorbox}[enhanced,colback=paper,colframe=lightsteel,boxrule=0.5pt,arc=2mm,left=3.4mm,right=3.4mm,top=2.8mm,bottom=2.8mm,title={\sffamily\bfseries Qué vas a construir},coltitle=ink,colbacktitle=paper,fonttitle=\sffamily\bfseries,attach title to upper={\par\vspace{1.2mm}\hrule height 0.4pt\vspace{1.6mm}}]
+  \small
+  Una \textbf{belt squat de palanca} con dos plataformas gemelas, una palanca en horquilla de dos brazos, un mástil central con asidero en T y dos portadiscos inoxidables. El cinturón se engancha en uno de los cuatro ganchos en G del peine; al subir, la horquilla gira sobre el eje trasero y el mástil se apoya en el balancín inferior.
+  \end{tcolorbox}
+  \vspace{1.5mm}
+  \begin{tcolorbox}[enhanced,colback=ink,colframe=ink,boxrule=0.5pt,arc=2mm,left=3.2mm,right=3.2mm,top=2.4mm,bottom=2.4mm,title={\sffamily\bfseries\color{white}Qué necesitas tener a mano},coltitle=white,colbacktitle=ink,fonttitle=\sffamily\bfseries,attach title to upper={\par\vspace{1.2mm}\hrule height 0.4pt\color{white}\vspace{1.6mm}}]
+  {\small\color{white}Modelo FreeCAD \texttt{D8XX\_Belt\_Squat\_Original.FCStd}, este manual impreso, metro y escuadra, soldadora, taladro, llaves y EPI. Las medidas del modelo y las de este manual están coordinadas; si cambias una cota, actualiza también la pieza enfrentada.}
+  \end{tcolorbox}
+\end{minipage}
+
+\clearpage
+\input{secciones/01_antes_de_empezar}
+\input{secciones/02_la_maquina}
+\input{secciones/03_despiece}
+\input{secciones/04_fabricacion}
+\input{secciones/05_montaje}
+\input{secciones/06_planos}
+\input{secciones/07_acabado}
+\input{secciones/08_anexos}
+
+\end{document}

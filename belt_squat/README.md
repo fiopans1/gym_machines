@@ -34,6 +34,20 @@ Modelo 3D de la **D8XX Belt Squat Machine (Gym Factory)** reconstruido a partir 
 
 La pose guardada en el FCStd es la pose de catálogo (posición baja). La posición alta se obtiene ejecutando `render_d8xx.py` dentro de FreeCAD o aplicando `solve_pose(10)`.
 
+
+## Manual de construcción
+
+- **`Manual_Construccion_D8XX.pdf`** — manual de construcción paso a paso (31 páginas): seguridad, ficha técnica, listas de corte, fabricación de subconjuntos, montaje en 6 etapas, plantillas acotadas, prueba de carga y mantenimiento.
+- **`manual/Manual_Construccion_D8XX.tex`** — fuente LaTeX del manual (secciones en `manual/secciones/`, preámbulo en `manual/preambulo.tex`).
+- **`manual/render_manual.py`** y **`manual/figuras/`** — script e ilustraciones generadas desde FreeCAD (piezas, conjuntos y etapas de montaje).
+
+Para compilar el manual:
+
+```bash
+cd manual
+tectonic -X compile Manual_Construccion_D8XX.tex
+```
+
 ## Reproducir
 
 ```python

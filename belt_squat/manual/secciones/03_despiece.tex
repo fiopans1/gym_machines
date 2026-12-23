@@ -1,0 +1,198 @@
+\clearpage
+\section{Despiece: piezas que necesitas}\label{sec:despiece}
+\kicker{Fase 1 \,·\, Corte y aprovisionamiento}
+\lead{Todas las piezas del modelo están aquí, agrupadas por material y formato. Cada una lleva un código que se usa en las figuras y en los pasos de montaje. Las longitudes son las del modelo CAD; añade siempre 1--2 mm de margen en los cortes y ajusta en el montaje.}
+
+\begin{tipbox}[Cómo leer las listas de corte]
+\begin{itemize}
+  \item \textbf{Tubos (T):} perfiles huecos de acero S235JR. La longitud indicada es la longitud de corte; los extremos se cortan a escuadra salvo que se indique inglete.
+  \item \textbf{Chapas y pletinas (C):} piezas cortadas de chapa o pletina de acero S235. Las dimensiones son las del contorno; los taladros se hacen antes de soldar.
+  \item \textbf{Inox (I):} acero inoxidable AISI 304 y ejes. Evita mezclar discos de amolar de acero al carbono con inoxidable para no contaminar la superficie.
+  \item \textbf{Gomas y tornillería (G y F):} elementos comerciales. Compra un 10\,\% de tornillos y arandelas de más.
+\end{itemize}
+\end{tipbox}
+
+\subsection{Tubos y perfiles de acero S235JR (lista de corte)}
+
+\begin{longtable}{L{0.8cm} L{1.85cm} L{4.0cm} R{1.35cm} C{0.8cm} L{5.5cm}}
+\rowcolor{ink}\THD{Cód.} & \THD{Perfil} & \THD{Pieza} & \THD{Corte (mm)} & \THD{Cant.} & \THD{Notas de corte / uso}\\
+\endfirsthead
+\rowcolor{ink}\THD{Cód.} & \THD{Perfil} & \THD{Pieza} & \THD{Corte (mm)} & \THD{Cant.} & \THD{Notas de corte / uso}\\
+\endhead
+\hline
+\texttt{T01} & RHS 120×80×3 & Pata trasera & 350 & 2 & Cortar a 90°; soldar a los lados de la viga central (T02).\\
+\hline
+\texttt{T02} & RHS 120×80×3 & Viga central & 980 & 1 & De Y = 40 a 1020; es la columna vertebral de la base.\\
+\hline
+\texttt{T03} & RHS 120×80×3 & Travesaño de unión de plataformas & 1080 & 1 & Se presenta a Y = 1020, entre zócalos; soldar en los apoyos.\\
+\hline
+\texttt{T04} & RHS 120×80×3 & Poste trasero & 478 & 2 & Verticales sobre patas T01; llevan tapa C02 y placa C01.\\
+\hline
+\texttt{T05} & RHS 80×50×3 & Larguero de zócalo de plataforma & 560 & 4 & 2 por plataforma, en los bordes largos (exterior e interior).\\
+\hline
+\texttt{T06} & RHS 80×50×3 & Travesaño de zócalo de plataforma & 430 & 4 & 2 por plataforma, entre los largueros T05.\\
+\hline
+\texttt{T07} & RHS 100×50×3 & Larguero de caja de plataforma & 560 & 4 & 2 por plataforma; forman el marco superior de 500×560.\\
+\hline
+\texttt{T08} & RHS 100×50×3 & Travesaño de caja de plataforma & 400 & 4 & 2 por plataforma, entre los largueros T07.\\
+\hline
+\texttt{T09} & RHS 100×50×3 & Nervio central de caja & 460 & 2 & 1 por plataforma, longitudinal en el centro.\\
+\hline
+\texttt{T10} & RHS 120×40×3 & Brazo de horquilla & 900 & 2 & Uno izquierdo y uno derecho; taladrar A y B antes de soldar.\\
+\hline
+\texttt{T11} & RHS 50×40×3 & Mástil: tramo inferior D--B & 480 & 1 & Extremo inferior a inglete; ver plantilla del mástil (\S\ref{sec:mastil}).\\
+\hline
+\texttt{T12} & RHS 50×40×3 & Mástil: tramo intermedio B--K & 165 & 1 & Unión soldada a inglete con T11 y T13.\\
+\hline
+\texttt{T13} & RHS 50×40×3 & Mástil: tramo superior K--T & 420 & 1 & Extremo superior a escuadra; taladro para la barra en T.\\
+\hline
+\end{longtable}
+
+\begin{minipage}[t]{0.49\textwidth}
+\vspace{0pt}
+\begin{databox}{Compra orientativa de perfiles}
+\small
+\begin{tabularx}{\linewidth}{L{2.6cm} R{1.5cm} X}
+\textbf{Perfil} & \textbf{Total} & \textbf{Comprar}\\
+\hline
+RHS 120×80×3 & 3716 mm & 1 barra de 4,2--4,5 m\\
+RHS 80×50×3 & 3960 mm & 1 barra de 4,2--4,5 m\\
+RHS 100×50×3 & 4760 mm & 1 barra de 5,0 m\\
+RHS 120×40×3 & 1800 mm & 1 barra de 2,0 m\\
+RHS 50×40×3 & 1065 mm & 1 barra de 1,2 m\\
+\end{tabularx}
+\end{databox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}
+\vspace{0pt}
+\begin{tipbox}[Sobre los perfiles normalizados]
+El modelo CAD usa algunos cajones nominales (por ejemplo, patas de 70 mm de fondo o el travesaño T03 de 75 mm). Si el proveedor solo tiene RHS 120×80×3, córtalo a 80 mm de fondo y ajusta el apoyo o la longitud de los tornillos; las cotas funcionales (separación de postes, hueco de 150 mm entre plataformas y ejes A, B, D y E) no cambian.
+\end{tipbox}
+\end{minipage}
+
+\subsection{Chapas, pletinas y bloques de acero S235JR}
+
+\begin{longtable}{L{0.85cm} L{2.2cm} L{4.2cm} C{0.85cm} L{6.5cm}}
+\rowcolor{ink}\THD{Cód.} & \THD{Material} & \THD{Pieza / contorno} & \THD{Cant.} & \THD{Operaciones antes de soldar}\\
+\endfirsthead
+\rowcolor{ink}\THD{Cód.} & \THD{Material} & \THD{Pieza / contorno} & \THD{Cant.} & \THD{Operaciones antes de soldar}\\
+\endhead
+\hline
+\texttt{C01} & Chapa 12 mm & Placa de anclaje 120×124 & 2 & Taladro central Ø34 y 4 taladros Ø10,5 en cuadro de 68×68 mm (plantilla \S\ref{sec:plantillas}).\\
+\hline
+\texttt{C02} & Chapa 8 mm & Tapa superior de poste 96×132 & 2 & 2 taladros Ø9 para pernos M8.\\
+\hline
+\texttt{C03} & Pletina 58×8 & Cartela diagonal, L$\approx$378 & 2 & Cortar a inglete los extremos para apoyar en poste y viga; chaflanar bordes.\\
+\hline
+\texttt{C04} & Chapa 12 mm & Placa base de soporte del balancín 116×110 & 1 & 4 taladros Ø11 para pernos M10 (2 a cada lado de las orejas).\\
+\hline
+\texttt{C05} & Chapa 12 mm & Oreja de soporte, perfil 102×172 & 2 & Parte superior redondeada R46; taladro Ø21 centrado a 46 mm del borde superior.\\
+\hline
+\texttt{C06} & Chapa 10 mm & Brazo de balancín, 40×196 & 2 & Extremos redondeados R20; taladros Ø21 (E) y Ø23 (D) a 186 mm entre centros.\\
+\hline
+\texttt{C07} & Chapa 8 mm & Puente de yugo 140×80 & 2 & Uno superior y uno inferior; taladros opcionales de aligeramiento.\\
+\hline
+\texttt{C08} & Chapa 8 mm & Placa lateral de yugo 120×88 & 2 & Se sueldan por fuera de los brazos, en la punta.\\
+\hline
+\texttt{C09} & Bloque S235 & Travesaño trasero de horquilla 140×22×120 & 1 & Alternativa: caja de chapa 12 mm soldada; chaflanar aristas.\\
+\hline
+\texttt{C10} & Bloque S235 & Bloque central de yugo 60×80×120 & 1 & Ranura central de 9 mm para el peine y 2 taladros Ø11 para pernos M10. Alternativa: RHS 120×60×3 con placas.\\
+\hline
+\texttt{C11} & Disco chapa 16 mm & Brida portadiscos Ø108 & 2 & Centro taladrado Ø20 opcional para desahogo; soldar a la cara exterior de cada brazo.\\
+\hline
+\texttt{C12} & Disco chapa 8 mm & Cubo de pivote Ø84, taladro Ø30,6 & 2 & Se soldan en la cara exterior de cada brazo, centrados en el eje A.\\
+\hline
+\texttt{C13} & Disco chapa 9 mm & Cubo de pin B Ø70, taladro Ø20,8 & 2 & Se soldan en la cara exterior de cada brazo, centrados en B.\\
+\hline
+\texttt{C14} & Chapa 8 mm & Pata delantera de plataforma 70×60×59 & 4 & Caja de chapa plegada y soldada; 2 por plataforma.\\
+\hline
+\texttt{C15} & Chapa 8 mm & Pata trasera de plataforma 70×80×59 & 4 & Caja de chapa plegada y soldada; 2 por plataforma.\\
+\hline
+\end{longtable}
+
+\subsection{Acero inoxidable AISI 304, ejes y barras}
+
+\begin{longtable}{L{0.85cm} L{2.4cm} L{4.3cm} C{0.85cm} L{6.2cm}}
+\rowcolor{ink}\THD{Cód.} & \THD{Material} & \THD{Pieza / medida} & \THD{Cant.} & \THD{Operaciones / acabado}\\
+\endfirsthead
+\rowcolor{ink}\THD{Cód.} & \THD{Material} & \THD{Pieza / medida} & \THD{Cant.} & \THD{Operaciones / acabado}\\
+\endhead
+\hline
+\texttt{I01} & Inox 304, chapa 3 mm & Tapa de plataforma 500×560 & 2 & 16 taladros Ø5 avellanados según plantilla \S\ref{sec:plataforma}; bordes redondeados y cepillado satinado.\\
+\hline
+\texttt{I02} & Inox 304, chapa 8 mm & Peine de ganchos, perfil 388×122 & 1 & Corte según plantilla \S\ref{sec:peine}; 2 taladros Ø11; desbarbar y pulir las muescas.\\
+\hline
+\texttt{I03} & Inox 304, tubo Ø50×10 & Manguito portadiscos, L = 475 & 2 & Corte a 90°; chaflán exterior de 2 mm en el extremo; soldar a brida C11.\\
+\hline
+\texttt{I04} & Inox 304, barra Ø30 & Eje pivote A, L = 400 & 1 & Rectificar/pulir; chaflán en ambos extremos.\\
+\hline
+\texttt{I05} & Inox 304, barra Ø37 & Mango torneado, L = 205 & 2 & Torneado, moleteado fino y acabado claro marfil; extremos redondeados.\\
+\hline
+\texttt{I06} & Acero S235, barra Ø31 & Barra en T, L = 850 & 1 & Taladro pasante Ø20 en el centro del mástil o soldadura; acabado negro.\\
+\hline
+\texttt{I07} & Acero inox/bonificado Ø20 & Pin B, L = 160 + cabezas Ø30×10 & 1 & Mecanizar cabeza en un extremo y rosca M20 o pasador en el otro; ver \S\ref{sec:mastil}.\\
+\hline
+\texttt{I08} & Acero inox/bonificado Ø22 & Pin D, L = 116 + topes Ø34×10 & 1 & Cabezas o topes para retener el balancín; alojamiento Ø22 en mástil y balancín.\\
+\hline
+\texttt{I09} & Acero inox Ø20 & Pin E, L = 116 + tuercas M20 & 1 & Pasador con tuerca y contratuerca; alojamiento Ø21 en orejas y balancín.\\
+\hline
+\texttt{I10} & Bronce & Arandela de empuje Ø36/Ø21×10 & 2 & Una a cada lado del mástil en el pin B; bruñir y engrasar.\\
+\hline
+\texttt{I11} & Acero inox/goma & Tapón semiesférico Ø50 & 2 & Extremo redondeado del manguito portadiscos, soldado o encajado a presión.\\
+\hline
+\end{longtable}
+
+\subsection{Gomas, topes y piezas comerciales}
+
+\begin{longtable}{L{0.85cm} L{4.0cm} L{4.1cm} C{0.85cm} L{5.0cm}}
+\rowcolor{ink}\THD{Cód.} & \THD{Pieza} & \THD{Medida} & \THD{Cant.} & \THD{Uso}\\
+\endfirsthead
+\rowcolor{ink}\THD{Cód.} & \THD{Pieza} & \THD{Medida} & \THD{Cant.} & \THD{Uso}\\
+\endhead
+\hline
+\texttt{G01} & Banda antideslizante EPDM/SBR & 132×80×2 & 30 & 15 por plataforma, en retícula 3×5; pegar con adhesivo de poliuretano.\\
+\hline
+\texttt{G02} & Apoyo de goma trasero & 80×62×14 & 4 & Bajo las patas traseras T01.\\
+\hline
+\texttt{G03} & Apoyo de goma de plataforma & 62×60×14 & 8 & 4 por plataforma, bajo el zócalo.\\
+\hline
+\texttt{G04} & Tapón de extremo de asidero & Ø37×15 & 2 & Extremos de los mangos I05.\\
+\hline
+\texttt{G05} & Tope de goma del pin D & Ø16×4 & 2 & Arandelas de goma/uretano en los extremos del pin D.\\
+\hline
+\texttt{G06} & Collar separador de asidero & Ø34×8 & 2 & Entre el mango y la barra en T; negro.\\
+\hline
+\texttt{G07} & Tope de goma bajo la horquilla (opcional) & 50×30×20 & 1 & Apoyo de la horquilla en posición baja sobre la viga central.\\
+\end{longtable}
+
+\subsection{Tornillería y pequeños herrajes}
+
+\begin{longtable}{L{0.85cm} L{4.1cm} L{3.9cm} C{0.85cm} L{4.9cm}}
+\rowcolor{ink}\THD{Cód.} & \THD{Tornillo / herraje} & \THD{Calidad / medida} & \THD{Cant.} & \THD{Dónde se usa}\\
+\endfirsthead
+\rowcolor{ink}\THD{Cód.} & \THD{Tornillo / herraje} & \THD{Calidad / medida} & \THD{Cant.} & \THD{Dónde se usa}\\
+\endhead
+\hline
+\texttt{F01} & Tornillo avellanado inox & M5×12 + tuerca & 32 & Tapas de plataforma I01 (16 por plataforma).\\
+\hline
+\texttt{F02} & Perno hexagonal + tuerca + 2 arandelas & M10×30, clase 8.8 & 12 & 8 en placas de anclaje C01 + 4 en placa del soporte C04.\\
+\hline
+\texttt{F03} & Perno hexagonal + tuerca + arandela & M8×20, clase 8.8 & 4 & Tapas superiores de poste C02.\\
+\hline
+\texttt{F04} & Perno hexagonal + tuerca + 2 arandelas & M10×80, clase 8.8 & 2 & Fijación del peine I02 al bloque central C10.\\
+\hline
+\texttt{F05} & Perno hexagonal + tuerca + 2 arandelas & M12×30, clase 8.8 & 2 & Pernos visibles de unión en la ranura central de la base.\\
+\hline
+\texttt{F06} & Arandela de pivote & Ø56/Ø30,5×6 & 2 & Entre tapa de pivote y placa de anclaje.\\
+\hline
+\texttt{F07} & Tapa embellecedora de pivote & Ø44×10 & 2 & Extremos exteriores del eje A.\\
+\hline
+\texttt{F08} & Pasador de aleta o circlip & Ø5 / Ø20 & 3 & Retención opcional de los ejes B, D y E.\\
+\hline
+\texttt{F09} & Tope de rosca o contratuerca & M20 & 2 & Fijación del pin E en las orejas C05.\\
+\hline
+\end{longtable}
+
+\begin{warnbox}[No mezcles aceros sin pensar]
+Los ejes A, B, D y E trabajan con giro o deslizamiento: usa acero inoxidable o bonificado y engrásalos. Las arandelas de bronce I10 del pin B deben quedar entre el mástil y los brazos; nunca sustituyas el bronce por arandelas de acero sin volver a comprobar holguras.
+\end{warnbox}

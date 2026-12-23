@@ -1,0 +1,173 @@
+\clearpage
+\section{Uso, seguridad y archivos del proyecto}\label{sec:anexos}
+\kicker{Cierre \,·\, Uso y trazabilidad}
+\lead{Una vez superada la prueba de carga, la máquina está lista para entrenar. Este capítulo resume el uso previsto, las reglas de seguridad que deben quedar visibles en el gimnasio y los archivos que permiten reproducir o modificar el diseño.}
+
+\subsection{Uso básico de la belt squat}
+\begin{minipage}[t]{0.48\textwidth}
+\vspace{0pt}
+\begin{databox}{Procedimiento de serie}
+\begin{enumerate}
+  \item \textbf{Carga.} Coloca los discos por igual en ambos manguitos, con la horquilla en la posición baja. Usa collarines de seguridad. No superes 500 kg totales.
+  \item \textbf{Subida.} Entra de frente por la abertura frontal, con una mano en el asidero, y coloca un pie en cada plataforma, con la punta hacia el mástil.
+  \item \textbf{Cinturón.} Ajusta el cinturón de cadera con el aro en D centrado. Elige un gancho G (empezar por G2), engancha un eslabón en la muesca y comprueba que la cadena queda tensa sin levantar la horquilla.
+  \item \textbf{Ejecución.} Sujeta la barra en T solo para equilibrar. Desciende flexionando caderas y rodillas, con el torso lo más vertical posible, hasta acercarte a la posición baja. Empuja el suelo para subir.
+  \item \textbf{Final.} Termina con la horquilla abajo, descarga la cadena y retira los discos. No sueltes nunca la horquilla cargada desde arriba.
+\end{enumerate}
+\end{databox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\vspace{0pt}
+\begin{databox}{Ejercicios y ajustes}
+\begin{itemize}
+  \item \textbf{Sentadilla con cinturón:} ejercicio principal; el recorrido de la horquilla y la altura del gancho se eligen según la estatura y la movilidad.
+  \item \textbf{Peso muerto rumano:} sustituye el cinturón por un mango o correa corta enganchada al gancho (no incluido).
+  \item \textbf{Gemelos y sentadilla búlgara:} usa una sola plataforma y el asidero como apoyo; reduce la carga.
+  \item \textbf{Progresión:} añade discos o cambia de G4 hacia G1 para más carga efectiva con los mismos discos.
+  \item \textbf{Limpieza:} seca el sudor de las tapas inox y de la barra; el magnesio acumulado reduce el agarre.
+\end{itemize}
+\end{databox}
+\end{minipage}
+
+\subsection{Reglas de seguridad}
+\begin{warnbox}[Coloca estas advertencias en un lugar visible]
+\begin{itemize}
+  \item No superar los \textbf{500 kg de discos} ni cargar un solo lado. La carga efectiva en el cinturón es aproximadamente el 41--48\,\% del peso de los discos según el gancho.
+  \item Mantener manos, pelo, ropa y pies lejos de la horquilla, el yugo, los manguitos y la zona de giro del balancín mientras la máquina esté en movimiento.
+  \item No usar el asidero para colgarse, hacer dominadas ni anclar suspensores o bandas elásticas.
+  \item Usar discos olímpicos de 50 mm en buen estado y collarines; comprobar que no sobresalen hacia el usuario.
+  \item La máquina debe apoyar sobre suelo firme y nivelado. No anclarla al suelo sin revisar el proyecto; no empujar lateralmente el asidero.
+  \item Antes de cada sesión: revisar soldaduras, pernos, ejes, topes y gomas. Ante cualquier holgura, ruido anormal o fisura, dejar de usar y revisar.
+  \item La máquina no incluye cinturón, cadena, mosquetones ni discos. El usuario debe usar un cinturón de belt squat adecuado y revisar la cadena antes de cada serie.
+\end{itemize}
+\end{warnbox}
+
+\subsection{Archivos del proyecto y modelo FreeCAD}
+El modelo se ha desarrollado en FreeCAD 26.3 y se entrega junto con este manual. La tabla relaciona los archivos con su contenido.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{L{5.6cm} X}
+\rowcolor{ink}\THD{Archivo} & \THD{Contenido}\\
+\hline
+\texttt{D8XX\_Belt\_Squat\_Original.FCStd} & Modelo 3D completo: 79 piezas en 5 conjuntos, hoja de parámetros y colores.\\
+\hline
+\texttt{D8XX\_Belt\_Squat\_Original.step} & Exportación STEP del conjunto en pose de catálogo.\\
+\hline
+\texttt{construir\_d8xx\_original.py} & Script reproducible que genera el modelo FreeCAD desde cero.\\
+\hline
+\texttt{render\_d8xx.py} & Cinemática de las 4 barras y generación de vistas del conjunto.\\
+\hline
+\texttt{manual/} & Fuente LaTeX de este manual (\texttt{Manual\_Construccion\_D8XX.tex}).\\
+\hline
+\texttt{manual/render\_manual.py} & Script que genera las ilustraciones de piezas y etapas dentro de FreeCAD.\\
+\hline
+\texttt{manual/figuras/} & Ilustraciones del manual: conjuntos, piezas, etapas y vistas.\\
+\hline
+\texttt{references/} & Fotos y plano técnico de la D8XX original usados como referencia.\\
+\end{tabularx}
+\end{center}
+
+\begin{tipbox}[Cómo mover la palanca en FreeCAD]
+{\small\RaggedRight
+Los grupos \texttt{03\_Palanca\_Portadiscos\_y\_Peine}, \texttt{04\_Mastil\_Central\_y\_Asidero\_T} y \texttt{05\_Balancin\_Inferior} son los conjuntos móviles. La pose guardada es la de catálogo ($\theta=5{,}75^\circ$). Para representar la posición alta se aplica un giro de $+10^\circ$ a la horquilla y se recolocan el mástil y el balancín según el cálculo de cuatro barras incluido en \texttt{render\_d8xx.py}.\par}
+\end{tipbox}
+
+\clearpage
+\subsection*{Anexo. Lista de verificación de piezas y operaciones}
+Marca cada casilla cuando la pieza esté cortada, taladrada y lista. Esta hoja resume el capítulo \ref{sec:despiece} y sirve como control de taller.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{1.6mm}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{C{1.0cm} L{5.55cm} C{1.0cm} C{1.3cm} C{1.3cm} C{1.4cm} C{1.4cm}}
+\rowcolor{ink}\THD{Cód.} & \THD{Pieza} & \THD{Cant.} & \THD{Cortado} & \THD{Taladrado} & \THD{Soldado} & \THD{Montado}\\
+\endfirsthead
+\rowcolor{ink}\THD{Cód.} & \THD{Pieza} & \THD{Cant.} & \THD{Cortado} & \THD{Taladrado} & \THD{Soldado} & \THD{Montado}\\
+\endhead
+\hline
+\texttt{T01} & Pata trasera & 2 & $\square$ & $\square$ & $\square$ & $\square$\\
+\hline
+\texttt{T02} & Viga central & 1 & $\square$ & $\square$ & $\square$ & $\square$\\
+\hline
+\texttt{T03} & Travesaño de unión de plataformas & 1 & $\square$ & $\square$ & $\square$ & $\square$\\
+\hline
+\texttt{T04} & Poste trasero & 2 & $\square$ & $\square$ & $\square$ & $\square$\\
+\hline
+\texttt{T05} & Larguero de zócalo & 4 & $\square$ & $\square$ & $\square$ & $\square$\\
+\hline
+\texttt{T06} & Travesaño de zócalo & 4 & $\square$ & $\square$ & $\square$ & $\square$\\
+\hline
+\texttt{T07} & Larguero de caja & 4 & $\square$ & $\square$ & $\square$ & $\square$\\
+\hline
+\texttt{T08} & Travesaño de caja & 4 & $\square$ & $\square$ & $\square$ & $\square$\\
+\hline
+\texttt{T09} & Nervio central de caja & 2 & $\square$ & $\square$ & $\square$ & $\square$\\
+\hline
+\texttt{T10} & Brazo de horquilla & 2 & $\square$ & $\square$ & $\square$ & $\square$\\
+\hline
+\texttt{T11--T13} & Tramos del mástil (D--B, B--K, K--T) & 1+1+1 & $\square$ & $\square$ & $\square$ & $\square$\\
+\hline
+\texttt{C01} & Placa de anclaje & 2 & $\square$ & $\square$ & $\square$ & $\square$\\
+\hline
+\texttt{C02} & Tapa de poste & 2 & $\square$ & $\square$ & $\square$ & $\square$\\
+\hline
+\texttt{C03} & Cartela diagonal & 2 & $\square$ & $\square$ & $\square$ & $\square$\\
+\hline
+\texttt{C04} & Placa base del soporte & 1 & $\square$ & $\square$ & $\square$ & $\square$\\
+\hline
+\texttt{C05} & Oreja de soporte & 2 & $\square$ & $\square$ & $\square$ & $\square$\\
+\hline
+\texttt{C06} & Brazo de balancín & 2 & $\square$ & $\square$ & $\square$ & $\square$\\
+\hline
+\texttt{C07} & Puente de yugo & 2 & $\square$ & $\square$ & $\square$ & $\square$\\
+\hline
+\texttt{C08} & Placa lateral de yugo & 2 & $\square$ & $\square$ & $\square$ & $\square$\\
+\hline
+\texttt{C09--C10} & Travesaño trasero y bloque central del yugo & 1+1 & $\square$ & $\square$ & $\square$ & $\square$\\
+\hline
+\texttt{C11} & Brida portadiscos Ø108 & 2 & $\square$ & $\square$ & $\square$ & $\square$\\
+\hline
+\texttt{C12} & Cubo de pivote A Ø84 & 2 & $\square$ & $\square$ & $\square$ & $\square$\\
+\hline
+\texttt{C13} & Cubo de pin B Ø70 & 2 & $\square$ & $\square$ & $\square$ & $\square$\\
+\hline
+\texttt{C14--C15} & Patas de plataforma (delanteras y traseras) & 4+4 & $\square$ & $\square$ & $\square$ & $\square$\\
+\hline
+\texttt{I01} & Tapa inox de plataforma & 2 & $\square$ & $\square$ & --- & $\square$\\
+\hline
+\texttt{I02} & Peine inox de 4 ganchos & 1 & $\square$ & $\square$ & --- & $\square$\\
+\hline
+\texttt{I03} & Manguito inox Ø50×10 & 2 & $\square$ & $\square$ & $\square$ & $\square$\\
+\hline
+\texttt{I04} & Eje de pivote A Ø30 & 1 & $\square$ & $\square$ & --- & $\square$\\
+\hline
+\texttt{I05} & Mango torneado Ø37 & 2 & $\square$ & $\square$ & --- & $\square$\\
+\hline
+\texttt{I06} & Barra en T Ø31 & 1 & $\square$ & $\square$ & $\square$ & $\square$\\
+\hline
+\texttt{I07--I09} & Pines B, D y E & 1+1+1 & $\square$ & $\square$ & --- & $\square$\\
+\hline
+\texttt{I10} & Arandela de bronce & 2 & --- & $\square$ & --- & $\square$\\
+\hline
+\texttt{I11} & Tapón semiesférico Ø50 & 2 & --- & --- & $\square$ & $\square$\\
+\hline
+\texttt{G01} & Bandas de goma 132×80×2 & 30 & --- & --- & --- & $\square$\\
+\hline
+\texttt{G02--G07} & Apoyos, tapones, topes y collares & --- & --- & --- & --- & $\square$\\
+\hline
+\texttt{F01--F09} & Tornillería, arandelas y herrajes & --- & --- & --- & --- & $\square$\\
+\hline
+\end{longtable}
+\end{center}
+
+\begin{tcolorbox}[enhanced,colback=paper,colframe=lightsteel,boxrule=0.5pt,arc=2mm,left=4mm,right=4mm,top=3mm,bottom=3mm]
+\small
+\textbf{Registro de montaje}\\[1.5mm]
+\begin{tabularx}{\linewidth}{L{4.2cm} X L{3.2cm}}
+Fecha de inicio: & \hrulefill & Firma: \\[3mm]
+Fecha de prueba de carga: & \hrulefill & Firma: \\[3mm]
+Observaciones: & \hrulefill & \\
+\end{tabularx}
+\end{tcolorbox}

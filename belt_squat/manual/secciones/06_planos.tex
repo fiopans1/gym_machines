@@ -1,0 +1,172 @@
+\clearpage
+\section{Planos y plantillas}\label{sec:plantillas}
+\kicker{Fase 4 \,·\, Patrones de corte y montaje}
+\lead{Las plantillas de este capítulo resumen las cotas que más errores concentran: la horquilla de dos brazos, la tapa de plataforma, el peine de ganchos y la placa de anclaje. Están dibujadas a partir de las coordenadas del modelo CAD; si se imprimen, comprobar siempre con una regla que la escala no se ha deformado y priorizar las cotas numéricas sobre la medida directa en papel.}
+
+\subsection{Esquema acotado de la horquilla}\label{sec:plano_horquilla}
+\begin{center}
+\begin{tikzpicture}[x=0.0112cm,y=0.031cm,>=Latex,font=\footnotesize]
+  % Ejes: horizontal = u (longitudinal); vertical = x (lateral, ampliado x3 aprox.)
+  % Bridas Ø108 (u = 446..554, x = 70..86) y manguitos Ø50 truncados (x = 86..195)
+  \foreach \s in {-1,1} {
+    \fill[paper] (446,{70*\s}) rectangle (554,{86*\s});
+    \draw[steel,line width=0.5pt] (446,{70*\s}) rectangle (554,{86*\s});
+    \fill[lightsteel!85] (475,{86*\s}) rectangle (195,{111*\s});
+    \draw[steel,line width=0.5pt] (475,{86*\s}) rectangle (195,{111*\s});
+    \fill[lightsteel!55] (505,{86*\s}) rectangle (178,{111*\s});
+    \draw[steel,line width=0.45pt] (505,{86*\s}) rectangle (178,{111*\s});
+    % corte/break en el manguito (span total 1170)
+    \draw[white,line width=3.2pt] (166,{83*\s}) -- (166,{114*\s});
+    \draw[steel,line width=0.6pt] (163,{83*\s}) -- (167,{114*\s});
+    \draw[steel,line width=0.6pt] (169,{83*\s}) -- (173,{114*\s});
+  }
+  \node[steel,font=\scriptsize,anchor=south] at (260,113) {manguito Ø50×10 (span total 1170)};
+  \node[steel,font=\scriptsize,anchor=north] at (500,-122) {brida Ø108};
+
+  % Brazo derecho e izquierdo
+  \fill[ink] (-40,30) rectangle (860,70);
+  \fill[ink] (-40,-30) rectangle (860,-70);
+  % Travesaño trasero
+  \fill[graphite] (-40,-70) rectangle (-18,70);
+  \draw[white!60,line width=0.3pt] (-40,-70) rectangle (-18,70);
+  % Yugo: bloque central + puentes + placas laterales
+  \fill[graphite] (860,-30) rectangle (940,30);
+  \fill[graphite] (860,-70) rectangle (940,70);
+  \fill[ink] (852,-78) rectangle (940,-70);
+  \fill[ink] (852,70) rectangle (940,78);
+  % Cubos A y B (discos vistos como rectangulos en X)
+  \fill[graphite] (-42,70) rectangle (42,78);
+  \fill[graphite] (-42,-78) rectangle (42,-70);
+  \fill[graphite] (574,70) rectangle (644,79);
+  \fill[graphite] (574,-79) rectangle (644,-70);
+  % Peine
+  \fill[lightsteel!80] (890,-4) rectangle (1278,4);
+  \draw[steel,line width=0.4pt] (890,-4) rectangle (1278,4);
+  % Mástil (seccion 50 u x 40 x) en el hueco, entre brazos
+  \fill[accent2!18] (584,-20) rectangle (634,20);
+  \draw[accent2,line width=0.8pt,dashed] (584,-20) rectangle (634,20);
+  \node[accent2,font=\scriptsize,anchor=west] at (655,102) {mástil 50×40 en el hueco (10 mm por lado)};
+  % Arandelas de bronce (x=20..30) a ambos lados del mastil
+  \fill[accent!75] (591,20) rectangle (627,30);
+  \fill[accent!75] (591,-30) rectangle (627,-20);
+  \node[accent,font=\scriptsize,anchor=west] at (760,-114) {arandelas de bronce de 10 mm};
+  % Ejes A y B (lineas gruesas verticales)
+  \draw[accent,line width=1.6pt] (0,-92) -- (0,92);
+  \node[accent,font=\scriptsize\bfseries,anchor=south] at (0,95) {eje A Ø30};
+  \draw[accent,line width=1.6pt] (609,-92) -- (609,92);
+  \node[accent,font=\scriptsize\bfseries,anchor=west] at (642,-94) {pin B Ø20};
+  % Linea de taladros M10 del peine (u=910) y centro de la ranura
+  \draw[accent2,dashed,line width=0.5pt] (910,-75) -- (910,75);
+  \node[accent2,font=\scriptsize,anchor=south] at (912,77) {2×M10 (v=±28)};
+  % Cotas horizontales (u)
+  \draw[<->,steel,line width=0.45pt] (-40,-150) -- (860,-150) node[midway,below,text=ink,font=\scriptsize] {900 (brazo)};
+  \draw[<->,steel,line width=0.45pt] (0,-185) -- (609,-185) node[midway,below,text=ink,font=\scriptsize] {609 (A--B)};
+  \draw[<->,steel,line width=0.45pt] (0,-215) -- (500,-215) node[midway,below,text=ink,font=\scriptsize] {500 (A--brida)};
+  \draw[<->,steel,line width=0.45pt] (860,125) -- (940,125) node[midway,above,text=ink,font=\scriptsize] {80};
+  \draw[<->,steel,line width=0.45pt] (609,192) -- (910,192) node[midway,above,text=ink,font=\scriptsize] {301};
+  \draw[<->,steel,line width=0.45pt] (-40,155) -- (1278,155) node[midway,above,text=ink,font=\scriptsize] {longitud total de la horquilla con peine: 1318 (de $-40$ a $1278$)};
+  % Cotas verticales (x)
+  \draw[<->,steel,line width=0.45pt] (-120,-30) -- (-120,30) node[midway,left,text=ink,font=\scriptsize] {60};
+  \draw[<->,steel,line width=0.45pt] (-155,30) -- (-155,70) node[midway,left,text=ink,font=\scriptsize] {40};
+  \draw[<->,steel,line width=0.45pt] (1010,-78) -- (1010,78) node[midway,right,text=ink,font=\scriptsize] {156 (yugo)};
+  \node[steel,font=\scriptsize,anchor=north] at (500,-245) {esquema en planta (vista desde arriba); eje transversal ampliado para mayor claridad};
+\end{tikzpicture}
+\end{center}
+\vspace{-1mm}
+{\footnotesize\color{steel}\textbf{Figura 6.1.} Horquilla de la palanca en vista de planta (sin escala uniforme). La zona central se ha ampliado en el eje transversal para ver el hueco de 60 mm, el mástil de 40 mm y las arandelas de bronce. Los manguitos se muestran cortados; su longitud real es 475 mm por lado y el span total entre extremos es 1170 mm.}
+
+\subsection{Plantilla de la tapa de plataforma}\label{sec:plantilla_plataforma}
+\begin{center}
+\begin{tikzpicture}[x=0.023cm,y=-0.023cm,>=Latex,font=\footnotesize]
+  % Marco exterior 500x560 (y crece hacia abajo: borde de ataque arriba)
+  \fill[paper] (0,0) rectangle (500,560);
+  \draw[ink,line width=0.8pt] (0,0) rectangle (500,560);
+  % 15 bandas de goma
+  \foreach \cx in {35,184,333} {
+    \foreach \cy in {36,138,240,342,444} {
+      \fill[graphite] (\cx,\cy) rectangle ++(132,80);
+  }}
+  % 16 tornillos
+  \foreach \cy in {20,540} {
+    \foreach \cx in {20,175.5,324.5,480} { \fill[accent] (\cx,\cy) circle[radius=4.2]; }
+  }
+  \foreach \cx in {20,480} {
+    \foreach \cy in {127,229,331,433} { \fill[accent] (\cx,\cy) circle[radius=4.2]; }
+  }
+  % cotas superiores
+  \node[ink,font=\scriptsize,anchor=south] at (250,-98) {borde de ataque (Y = 1020)};
+  \draw[<->,steel] (0,-64) -- (132,-64) node[midway,above,text=ink,font=\scriptsize] {132};
+  \draw[<->,steel] (132,-64) -- (149,-64) node[midway,above,text=steel,font=\scriptsize] {17};
+  \draw[<->,steel] (0,-28) -- (500,-28) node[midway,above,text=ink] {500};
+  % cota izquierda
+  \draw[<->,steel] (-32,0) -- (-32,560) node[midway,above,rotate=90,text=ink] {560};
+  % cotas inferiores
+  \draw[<->,steel] (0,592) -- (35,592) node[midway,below,text=ink,font=\scriptsize] {35};
+  \draw[<->,steel] (35,592) -- (167,592) node[midway,below,text=ink,font=\scriptsize] {132};
+  \draw[<->,steel] (167,592) -- (184,592) node[midway,below,text=steel,font=\scriptsize] {17};
+  \node[ink,font=\scriptsize,anchor=north] at (250,628) {borde del usuario (Y = 1580)};
+  % leyenda derecha
+  \draw[<->,steel] (672,36) -- (672,116) node[midway,right,text=ink,font=\scriptsize] {80};
+  \node[steel,font=\scriptsize,anchor=west] at (555,32) {margen 35};
+  \node[steel,font=\scriptsize,anchor=west] at (555,82) {banda 132×80};
+  \node[steel,font=\scriptsize,anchor=west] at (555,138) {separación 17 / 22};
+  \node[steel,font=\scriptsize,anchor=west] at (555,200) {margen 36};
+  \node[accent,font=\scriptsize,anchor=west,align=left] at (555,262) {\textbf{16 tornillos Ø5}\\ (marcados en naranja)};
+\end{tikzpicture}
+\end{center}
+{\footnotesize\color{steel}\textbf{Figura 6.2.} Plantilla de la tapa inox de cada plataforma (500×560 mm). Las bandas de goma son de 132×80×2 mm, con 35 mm de margen lateral y 36 mm en los extremos; los 16 tornillos M5 avellanados se reparten en los bordes y en los cruces de la retícula. Se necesitan dos tapas iguales, una por plataforma.}
+
+\subsection{Plantilla del peine de ganchos}\label{sec:plano_peine}
+\begin{center}
+\begin{tikzpicture}[x=0.035cm,y=0.035cm,>=Latex,font=\footnotesize]
+  % Placa base (perfil), y positivo hacia arriba: 0 = borde inferior, 122 = borde superior
+  \fill[lightsteel!75] (0,20) -- (50,0) -- (358,0) -- (388,29) -- (388,76) -- (110,76) -- (110,116) -- (0,116) -- cycle;
+  \draw[ink,line width=0.7pt] (0,20) -- (50,0) -- (358,0) -- (388,29) -- (388,76) -- (110,76) -- (110,116) -- (0,116) -- cycle;
+  % Ganchos en G: vástago, brazo superior y labio retenedor
+  \foreach \a in {122,182,242,302} {
+    \fill[lightsteel!75] (\a,76) rectangle (\a+13,122);
+    \fill[lightsteel!75] (\a+13,103) rectangle (\a+49,122);
+    \fill[lightsteel!75] (\a+36,90) rectangle (\a+49,122);
+    \draw[ink,line width=0.6pt] (\a,76) -- (\a,122) -- (\a+49,122) -- (\a+49,90) -- (\a+36,90) -- (\a+36,103) -- (\a+13,103) -- (\a+13,76);
+  }
+  % Taladros Ø11
+  \foreach \h in {42,98} { \fill[white] (20,\h) circle[radius=5.5]; \draw[ink,line width=0.5pt] (20,\h) circle[radius=5.5]; }
+  \node[ink,font=\tiny,anchor=west] at (27,44) {2×Ø11};
+  % Cotas
+  \draw[<->,steel] (0,-26) -- (388,-26) node[midway,below,text=ink] {388};
+  \draw[<->,steel] (-22,0) -- (-22,122) node[midway,above,rotate=90,text=ink] {122};
+  \draw[<->,steel] (410,0) -- (410,76) node[midway,right,text=ink] {76};
+  \draw[<->,steel] (432,90) -- (432,122) node[midway,right,text=ink] {32};
+  \draw[<->,steel] (110,140) -- (122,140) node[midway,above,text=ink,font=\scriptsize] {12};
+  \draw[<->,steel] (122,160) -- (182,160) node[midway,above,text=ink,font=\scriptsize] {60};
+  \draw[<->,steel] (167,181) -- (216,181) node[midway,above,text=ink,font=\scriptsize] {49};
+  \draw[<->,steel] (182,202) -- (242,202) node[midway,above,text=ink,font=\scriptsize] {paso 60};
+  \draw[<->,steel] (0,223) -- (110,223) node[midway,above,text=ink,font=\scriptsize] {110 (lengüeta)};
+  \node[steel,font=\scriptsize,anchor=north] at (194,-52) {Plantilla del peine I02: chapa inox AISI 304 de 8 mm. Cuatro ganchos cada 60 mm; el labio deja una boca de 14 mm.};
+\end{tikzpicture}
+\end{center}
+{\footnotesize\color{steel}\textbf{Figura 6.3.} Plantilla del peine (coordenadas locales en mm, origen en la esquina inferior izquierda del rectángulo de 388×122). Las cuatro muescas en G están entre x = 122 y x = 351; los taladros Ø11 están en (20, 42) y (20, 98).}
+
+\subsection{Plantilla de la placa de anclaje}
+\begin{center}
+\begin{tikzpicture}[x=0.062cm,y=-0.062cm,>=Latex,font=\footnotesize]
+  % placa 120 (ancho Y) x 124 (alto Z)
+  \fill[paper] (0,0) rectangle (120,124);
+  \draw[ink,line width=0.8pt] (0,0) rectangle (120,124);
+  \draw[ink,line width=0.5pt] (60,62) circle[radius=17];
+  \foreach \dy in {-34,34} { \foreach \dz in {-34,34} {
+    \fill[white] (60+\dy,62+\dz) circle[radius=5.2];
+    \draw[ink,line width=0.5pt] (60+\dy,62+\dz) circle[radius=5.2];
+  }}
+  \draw[<->,steel] (0,-20) -- (120,-20) node[midway,above,text=ink] {120};
+  \draw[<->,steel] (-22,0) -- (-22,124) node[midway,above,rotate=90,text=ink] {124};
+  \draw[<->,steel] (26,62) -- (94,62) node[midway,above,text=ink,font=\scriptsize] {68};
+  \draw[<->,steel] (106,28) -- (106,96) node[midway,right,text=ink,font=\scriptsize] {68};
+  \draw[mist,line width=0.25pt] (94,28) -- (108,28); \draw[mist,line width=0.25pt] (94,96) -- (108,96);
+  \node[steel,font=\scriptsize,anchor=west] at (130,35) {4×Ø10,5 para M10};
+  \node[steel,font=\scriptsize,anchor=west] at (130,62) {centro en (Y=62, Z=540)};
+  \node[steel,font=\scriptsize,anchor=west] at (130,48) {Ø34 eje A};
+  \node[steel,font=\scriptsize,anchor=west] at (130,89) {espesor 12 mm; 2 uds.};
+\end{tikzpicture}
+\end{center}
+{\footnotesize\color{steel}\textbf{Figura 6.4.} Plantilla de la placa de anclaje C01 (120×124×12 mm). El agujero central Ø34 aloja el cubo del pivote A; los cuatro agujeros Ø10,5 forman un cuadrado de 68×68 mm centrado en la placa.}

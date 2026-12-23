@@ -1,0 +1,186 @@
+\clearpage
+\section{La máquina y su funcionamiento}\label{sec:maquina}
+\kicker{Conoce el conjunto}
+\lead{Antes de fabricar las piezas conviene entender cómo se mueven y qué hace cada conjunto. La D8XX es una máquina de palanca: el usuario pisa las dos plataformas, se agarra a la barra en T y tira del cinturón enganchado en el peine. La carga de los discos se transmite por la horquilla hasta el eje trasero, mientras el mástil central se apoya en un balancín inferior.}
+
+\begin{minipage}[t]{0.57\textwidth}
+\vspace{0pt}
+\begin{databox}{Ficha técnica de la máquina}
+\small
+\begin{tabularx}{\linewidth}{L{4.4cm} X}
+\textbf{Envolvente (pose de catálogo)} & 1210 ancho × 1580 fondo × 1175 alto (mm)\\
+\hline
+\textbf{Pose de trabajo} & Baja o de catálogo ($\theta=5{,}75^\circ$); alta $+10^\circ$\\
+\hline
+\textbf{Perfil principal} & RHS 120×80×3; horquilla RHS 120×40×3; mástil RHS 50×40×3\\
+\hline
+\textbf{Plataformas} & 2 × 500×560 mm; cota acero 256 mm; goma 258 mm\\
+\hline
+\textbf{Bandas de goma} & 15 por plataforma (3 columnas × 5 filas), 132×80×2 mm\\
+\hline
+\textbf{Portadiscos} & Tubo inox Ø50×10, 474 mm por lado; brida Ø108×16; span 1170 mm\\
+\hline
+\textbf{Peine} & Inox AISI 304 de 8 mm; 4 ganchos en G; paso 60 mm\\
+\hline
+\textbf{Asidero} & Barra Ø31×850 mm; mangos Ø37×205 mm\\
+\hline
+\textbf{Ejes} & A Ø30×400; B Ø20×160; D Ø22×116; E Ø20×136\\
+\hline
+\textbf{Carga máxima} & 500 kg en discos de 50 mm (250 kg por lado)\\
+\end{tabularx}
+\end{databox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\textwidth}
+\vspace{0pt}
+\begin{tcolorbox}[enhanced,colback=white,colframe=lightsteel,boxrule=0.5pt,arc=2mm,left=1.4mm,right=1.4mm,top=1.4mm,bottom=2mm,halign=center]
+\includegraphics[width=\linewidth,height=72mm,keepaspectratio]{figuras/iso_delantero.png}\\[1mm]
+{\footnotesize\color{steel}\textbf{Figura 2.1.} Conjunto completo en pose de catálogo.}
+\end{tcolorbox}
+\end{minipage}
+
+\subsection{Cómo funciona: el mecanismo de cuatro barras}
+El movimiento se entiende con cuatro puntos, todos ellos en el plano lateral de la máquina (coordenadas $Y$ = fondo, $Z$ = altura, en mm):
+
+\begin{center}
+\small
+\begin{tabular}{C{1.6cm} C{3.2cm} L{9.4cm}}
+\rowcolor{ink}\THD{Punto} & \THD{Coordenadas (Y, Z)} & \THD{Qué es}\\
+\hline
+\textbf{\textcolor{accent}{A}} & (62, 540) & Eje pivote trasero de la horquilla, dentro de las placas de anclaje de los postes.\\
+\hline
+\textbf{\textcolor{accent}{B}} & (668, 601) & Pin que une el mástil con los dos brazos de la horquilla; el mástil pasa por el hueco central de 60 mm.\\
+\hline
+\textbf{\textcolor{accent}{D}} & (761, 137) & Pin inferior del mástil, unido al balancín.\\
+\hline
+\textbf{\textcolor{accent}{E}} & (900, 260) & Eje fijo del balancín en el soporte soldado a la viga central.\\
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[x=0.0092cm,y=0.0092cm,>=Latex,font=\footnotesize]
+  % suelo y referencias
+  \draw[mist,line width=0.4pt] (-40,0) -- (1640,0);
+  \foreach \x/\l in {0/0,200/200,400/400,600/600,800/800,1000/1000,1200/1200,1400/1400,1600/1600} {
+    \draw[mist!60,line width=0.25pt] (\x,0) -- (\x,-22);
+    \node[below,text=mist,font=\scriptsize] at (\x,-30) {\l};
+  }
+  \node[mist,font=\scriptsize,anchor=west] at (1640,20) {Y (mm)};
+  \node[mist,font=\scriptsize,anchor=south,rotate=90] at (-70,600) {Z (mm)};
+
+  % base y pedestal (gris)
+  \fill[paper] (0,14) rectangle (1020,134);
+  \draw[lightsteel,line width=0.5pt] (0,14) rectangle (1020,134);
+  \fill[paper] (0,14) rectangle (350,134);
+  \draw[lightsteel,line width=0.5pt] (0,14) rectangle (350,134);
+  \draw[lightsteel,line width=0.8pt] (10,134) rectangle (130,620);
+  \fill[lightsteel] (4,620) rectangle (136,628);
+  \draw[mist,line width=0.5pt] (4,628) rectangle (136,620);
+  % plataforma
+  \fill[paper] (1020,0) rectangle (1580,256);
+  \draw[lightsteel,line width=0.6pt] (1020,0) rectangle (1580,256);
+  \draw[lightsteel,line width=0.4pt] (1020,134) rectangle (1580,250);
+  \node[text=mist,font=\scriptsize] at (1300,205) {plataforma};
+  \node[text=mist,font=\scriptsize] at (1300,95) {zócalo y patas};
+
+  % soporte balancin
+  \fill[lightsteel!80] (842,134) rectangle (952,146);
+  \draw[mist,line width=0.4pt] (842,134) rectangle (952,146);
+  \fill[lightsteel!60] (846,134) -- (948,134) -- (948,260) arc[start angle=0,end angle=180,radius=46] -- (846,260) -- cycle;
+  \draw[mist,line width=0.4pt] (846,134) -- (948,134) -- (948,260) arc[start angle=0,end angle=180,radius=46] -- (846,260) -- cycle;
+
+  % comb esquematico (perfil simplificado)
+  \begin{scope}[shift={(1015,666)},rotate=5.75]
+    \fill[lightsteel!70] (0,-50) -- (48,-70) -- (358,-70) -- (388,-41) -- (388,6) -- (108,6) -- (108,46) -- (0,46) -- cycle;
+    \draw[steel,line width=0.4pt] (0,-50) -- (48,-70) -- (358,-70) -- (388,-41) -- (388,6) -- (108,6) -- (108,46) -- (0,46) -- cycle;
+  \end{scope}
+  \node[steel,font=\scriptsize,align=center] at (1290,560) {peine de\\4 ganchos en G};
+
+  % posicion fantasma +10 grados (solo linea central)
+  \draw[accent,dashed,line width=0.6pt] (62,540) -- ++(5.75+10:900);
+  \node[accent,font=\scriptsize,anchor=west] at (1010,805) {posición alta ($+10^\circ$)};
+
+  % horquilla (linea central, 2 brazos superpuestos)
+  \draw[ink,line width=3.2pt,line cap=round] (62,540) -- ++(5.75:900);
+  % brida portadiscos u=500
+  \draw[ink,line width=1.1pt] (559,590) circle[radius=54];
+  \draw[ink,fill=white,line width=0.7pt] (559,590) circle[radius=25];
+  \node[ink,font=\scriptsize,align=center,fill=white,inner sep=1.2pt] at (520,682) {brida Ø108\\$u=500$};
+
+  % mastil D-B-K-T
+  \draw[ink,line width=2.3pt,line cap=round,line join=round] (761,137) -- (668,601) -- (655,760) -- (687,1171);
+  % T barra (vista lateral: circulo)
+  \draw[ink,line width=1.1pt] (686,1156) circle[radius=15.5];
+  \node[ink,font=\scriptsize,anchor=west] at (730,1150) {barra en T Ø31};
+
+  % balancin D-E
+  \draw[accent,line width=2.2pt,line cap=round] (761,137) -- (900,260);
+  \draw[accent,line width=0.7pt] (900,260) circle[radius=10];
+
+  % pivotes A, B, D, E
+  \foreach \px/\py/\pr in {62/540/15,668/601/10,761/137/11,900/260/10} {
+    \fill[white] (\px,\py) circle[radius=\pr+4];
+    \draw[ink,line width=0.8pt] (\px,\py) circle[radius=\pr+4];
+    \fill[accent] (\px,\py) circle[radius=3.3];
+  }
+  \node[accent,font=\small\bfseries] at (62,675) {A};
+  \node[accent,font=\scriptsize,anchor=north,fill=white,inner sep=1.2pt] at (62,650) {pivote A (62, 540)};
+  \node[accent,font=\scriptsize\bfseries,anchor=west,fill=white,inner sep=1.2pt] at (696,640) {B \,$\cdot$\, pin (668, 601)};
+  \node[accent,font=\small\bfseries,anchor=east] at (748,166) {D};
+  \node[ink,font=\scriptsize,anchor=north east] at (745,122) {pin D (761, 137)};
+  \node[accent,font=\small\bfseries,anchor=south] at (900,305) {E};
+  \node[ink,font=\scriptsize,anchor=west] at (942,288) {pivote fijo E (900, 260)};
+  \node[accent,font=\scriptsize,anchor=west,rotate=40] at (795,170) {balancín};
+
+  % cotas generales
+  \draw[<->,mist,line width=0.4pt] (0,-120) -- (1580,-120) node[midway,below,text=steel,font=\scriptsize] {1580};
+  \draw[<->,mist,line width=0.4pt] (1608,0) -- (1608,1175) node[midway,right,text=steel,font=\scriptsize,rotate=-90,anchor=south] {1175};
+  \node[steel,font=\scriptsize,anchor=west] at (1510,275) {256};
+  \draw[mist,line width=0.3pt] (1580,256) -- (1610,256);
+
+  % leyenda
+  \node[anchor=north west,draw=lightsteel,rounded corners=1.5mm,fill=white,inner sep=4pt,font=\scriptsize] at (-20,1180) {
+    \tikz\draw[ink,line width=2.4pt] (0,0) -- (0.45,0); horquilla de 2 brazos\quad
+    \tikz\draw[ink,line width=1.8pt] (0,0) -- (0.45,0); mástil central\quad
+    \tikz\draw[accent,line width=2pt] (0,0) -- (0.45,0); balancín};
+\end{tikzpicture}
+\end{center}
+\vspace{-2mm}
+{\footnotesize\color{steel}\textbf{Figura 2.2.} Esquema lateral del mecanismo. La línea naranja discontinua indica la posición de la horquilla al elevarse $+10^\circ$ respecto a la pose de catálogo. La horquilla está formada por dos brazos paralelos: en la vista lateral se superponen y parecen una sola línea.}
+
+\subsection{La horquilla de dos brazos: la clave funcional}
+El mástil central \textbf{no atraviesa ninguna viga}. La palanca es una horquilla con dos brazos RHS 120×40×3 separados entre sí:
+
+\begin{itemize}
+  \item \textbf{Brazo derecho:} x = 30 a 70 mm; \textbf{brazo izquierdo:} x = $-70$ a $-30$ mm.
+  \item \textbf{Hueco central libre:} 60 mm. El mástil RHS 50×40×3 (40 mm de ancho) pasa por el centro con \textbf{10 mm de holgura a cada lado}.
+  \item \textbf{Pin B:} eje Ø20 que atraviesa los cubos de ambos brazos y el mástil. Entre el mástil y cada brazo hay una arandela de bronce de 10 mm que hace de superficie de empuje.
+  \item \textbf{Yugo de punta:} en los últimos 80 mm, un bloque central, dos puentes y dos placas laterales unen los dos brazos. El bloque central lleva la ranura de 9 mm donde entra el peine, fijado con dos pernos M10.
+  \item \textbf{Portadiscos:} cada brazo lleva su propia brida Ø108 soldada a la cara exterior y su manguito inox Ø50. No hay tubo pasante entre brazos, por lo que el hueco central queda completamente libre para el mástil y el balancín.
+\end{itemize}
+
+\begin{tcolorbox}[enhanced,colback=white,colframe=lightsteel,boxrule=0.5pt,arc=2mm,left=1.4mm,right=1.4mm,top=1.4mm,bottom=2mm,halign=center]
+\includegraphics[width=0.74\linewidth,height=74mm,keepaspectratio]{figuras/detalle_horquilla.png}\\[0.8mm]
+{\footnotesize\color{steel}\textbf{Figura 2.3.} Detalle real del modelo: se ve el brazo exterior, el mástil saliendo por el hueco, el pin B con su tapa, la brida portadiscos y el yugo de punta con el peine.}
+\end{tcolorbox}
+
+\subsection{Los cinco conjuntos del modelo}
+El archivo FreeCAD organiza las 79 piezas en cinco grupos. Durante el montaje seguiremos este mismo orden, añadiendo un conjunto en cada etapa:
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{L{4.7cm} C{1.5cm} X}
+\rowcolor{ink}\THD{Conjunto en el FCStd} & \THD{Piezas} & \THD{Contenido principal}\\
+\hline
+\textbf{01 Estructura base y pedestal} & 36 & Patas traseras, viga central, travesaño, postes, tapas, placas de anclaje, cartelas, soporte del balancín, ejes y tornillería.\\
+\hline
+\textbf{02 Plataformas gemelas} & 14 & Zócalos, cajas, patas, apoyos de goma, tapas inox, bandas y tornillos de tapa (7 por plataforma).\\
+\hline
+\textbf{03 Palanca, portadiscos y peine} & 13 & Horquilla de dos brazos con yugo, arandelas de bronce, peine de 4 ganchos, pernos, bridas, manguitos y tapones.\\
+\hline
+\textbf{04 Mástil central y asidero en T} & 10 & Cuerpo acodado del mástil, cabezal inferior, pin B, barra en T, mangos, collares y tapones.\\
+\hline
+\textbf{05 Balancín inferior} & 6 & Dos brazos de balancín, pernos D y E con topes y topes de goma.\\
+\hline
+\multicolumn{2}{r}{\textbf{Total}} & \textbf{79 piezas CAD} (la tornillería pequeña se agrupa en la lista de compras).\\
+\end{tabularx}
+\end{center}

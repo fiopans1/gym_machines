@@ -1,0 +1,91 @@
+\clearpage
+\section{Antes de empezar}\label{sec:antes}
+\kicker{Fase 0 \,·\, Preparación}
+\lead{Este manual convierte el modelo FreeCAD \texttt{D8XX\_Belt\_Squat\_Original.FCStd} en una guía de taller. Antes de cortar la primera pieza, dedica unos minutos a leer las advertencias, preparar las herramientas y organizar los materiales. Un montaje limpio empieza por un corte limpio.}
+
+\subsection{Alcance y nivel de riesgo}
+La máquina es una \textbf{belt squat de palanca} pensada para entrenar piernas con carga en la cadera. Trabaja con perfiles de acero soldados, ejes, pasadores, gomas y tornillería. El montaje exige cortar, taladrar, soldar, pintar y manipular conjuntos de varios kilos. No es un proyecto para hacer sin herramientas adecuadas ni sin espacio ventilado.
+
+\begin{warnbox}[Lee esto antes de comprar material]
+\begin{itemize}
+  \item \textbf{Diseño conceptual:} el modelo CAD y este manual son una guía de preingeniería. Antes de fabricar, un profesional competente debe revisar el cálculo de soldaduras y resistencias, y antes de usar la máquina hay que hacer la prueba de carga del capítulo \ref{sec:acabado}.
+  \item \textbf{Soldadura:} utiliza soldadora MIG/MAG o electrodo, máscara homologada, guantes de soldador, polainas, ropa de algodón o cuero y extintor cerca. No sueldes en espacios cerrados ni sobre materiales inflamables.
+  \item \textbf{Corte y taladrado:} usa gafas, protección auditiva y guantes; sujeta las piezas con sargentos o mordaza, nunca con la mano. Las virutas y bordes cortados cortan.
+  \item \textbf{Piezas pesadas:} los conjuntos de base, plataformas y horquilla pueden pesar entre 15 y 30 kg cada uno. Levántalos entre dos personas o con ayuda mecánica.
+  \item \textbf{Carga máxima:} 500 kg de discos en los manguitos, en uso normal y bien repartidos. No superes nunca esa carga ni cargues un solo lado.
+\end{itemize}
+\end{warnbox}
+
+\subsection{Herramientas y puesto de trabajo}
+No hace falta un taller industrial, pero sí herramientas adecuadas para acero. La tabla indica lo mínimo recomendable y para qué se usa en cada fase.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\linewidth}{L{4.1cm} X}
+\rowcolor{ink}\THD{Herramienta / equipo} & \THD{Uso en este proyecto}\\
+\hline
+Sierra de cinta o tronzadora de metal & Cortar perfiles RHS, pletinas y varillas a escuadra. Para cortes a inglete, usar guía o ingletadora.\\
+\hline
+Amoladora angular con discos de corte y desbaste & Ajustar cortes, chaflanar, eliminar cordones y preparar bordes antes de soldar.\\
+\hline
+Taladro de columna o taladro potente con brocas HSS-Co & Taladros Ø5,5; Ø10,5; Ø11; Ø21; Ø30,5 y Ø34 mm en acero. Usar taladrina y velocidad baja.\\
+\hline
+Soldadora MIG/MAG (hilo ER70S-6, Ø0,8--1,0 mm) o electrodo & Uniones estructurales de base, postes, horquilla, yugo, mástil y bridas. WPS y soldador cualificado recomendados.\\
+\hline
+Escuadras magnéticas, sargentos y gatos & Presentar y mantener escuadras y paralelismos durante el punteado y la soldadura.\\
+\hline
+Metro, cinta métrica, nivel de burbuja y plomada & Trazar, comprobar cotas, horizontalidad del bastidor y verticalidad de postes.\\
+\hline
+Granete, punta de trazar, rotulador permanente y cinta de carrocero & Marcar centros de taladros y líneas de corte.\\
+\hline
+Llaves fijas y de vaso (10, 13, 17, 19, 22, 24, 30 y 46 mm), dinamométrica & Apretar pernos M5--M12 y tuercas de ejes. La dinamométrica evita pasarse de par.\\
+\hline
+Torno o servicio de mecanizado & Bridas Ø108, casquillos, eje Ø30, pin B y mangos Ø37. También se pueden encargar hechos.\\
+\hline
+Lijadora, cepillo de alambre y desengrasante & Preparar superficies antes de imprimación y pintura.\\
+\hline
+Gatos o borriquetas bajas & Apoyar la horquilla y el mástil durante el montaje y las pruebas.\\
+\hline
+\end{tabularx}
+\caption{Herramientas mínimas y su uso. Las medidas de broca son orientativas: comprobar siempre el diámetro real de cada eje antes de taladrar.}
+\end{table}
+
+\begin{tipbox}[Organiza las piezas por etapas]
+Usa cajas o bandejas rotuladas con los cinco grupos del modelo: \textbf{01 Estructura}, \textbf{02 Plataformas}, \textbf{03 Palanca}, \textbf{04 Mástil} y \textbf{05 Balancín}. Si separas las piezas por etapas desde el principio, el montaje del capítulo \ref{sec:montaje} fluye sin confusiones.
+\end{tipbox}
+
+\subsection{Resumen de materiales}
+El despiece completo, con longitudes de corte, códigos y operaciones, está en el capítulo \ref{sec:despiece}. Como referencia rápida, el proyecto se compone de:
+
+\begin{minipage}[t]{0.48\textwidth}
+\vspace{0pt}
+\begin{databox}{Perfiles y chapas de acero S235JR}
+\begin{itemize}
+  \item Tubos RHS 120×80×3, 80×50×3, 120×40×3 y 50×40×3.
+  \item Chapas de 8, 10, 12 y 16 mm para placas, orejas, balancín, yugo y bridas.
+  \item Pletinas de 58×8 mm para las cartelas diagonales.
+\end{itemize}
+\end{databox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\vspace{0pt}
+\begin{databox}{Inox, gomas y tornillería}
+\begin{itemize}
+  \item Inox AISI 304: tapas de plataforma de 3 mm, peine de 8 mm, manguitos Ø50×10 y eje Ø30.
+  \item Gomas: 30 bandas de 132×80×2 mm, apoyos de 14 mm y tapones.
+  \item Tornillería M5, M8, M10 y M12; arandelas de bronce; pasadores y topes.
+\end{itemize}
+\end{databox}
+\end{minipage}
+
+\vspace{2mm}
+\begin{checklist}[Lista de comprobación antes de cortar]
+\begin{itemize}
+  \item Tengo el plano de conjunto y el despiece impresos o abiertos en el móvil/tablet.
+  \item He comprobado las medidas de los perfiles que me han vendido (ancho, canto y espesor reales).
+  \item El puesto de trabajo está despejado, iluminado y ventilado; el extintor está accesible.
+  \item Dispongo de EPI para corte, taladrado, soldadura y pintura.
+  \item He avisado a alguien de que voy a trabajar con soldadura y piezas pesadas.
+\end{itemize}
+\end{checklist}
